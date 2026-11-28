@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "skills": {
+    "auto-updater": {
+      "source": "anthropics/claude-for-legal",
+      "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+      "sourceType": "github",
+      "skillPath": "legal-builder-hub/skills/auto-updater/SKILL.md",
+      "computedHash": "cfb62bf2b53f8074915e6b19ae765d18e70d941ea51a5601c05b906cbff2d55d"
+    },
+    "claude-automation-recommender": {
+      "source": "anthropics/claude-plugins-official",
+      "commit": "6985b2d88dc08b4a0d202f5f0301f02e360b9cb1",
+      "sourceType": "github",
+      "skillPath": "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "computedHash": "77eacdf8f94c87706f3d840ddd94aa246a0d9b83201d6249dce2d7584112afe5"
+    },
+    "command-development": {
+      "source": "anthropics/claude-plugins-official",
+      "commit": "6985b2d88dc08b4a0d202f5f0301f02e360b9cb1",
+      "sourceType": "github",
+      "skillPath": "plugins/plugin-dev/skills/command-development/SKILL.md",
+      "computedHash": "b7ecf4efba5731f07942ccd4caf6773a540c802f190ce3c86210265f6bb78679"
+    },
+    "debug": {
+      "source": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/debug/SKILL.md",
+      "computedHash": "999969754b1ae08a2dd8036e901174e0ec71b1dbead9bc955f9bd893ed770d64"
+    },
+    "debug-plugins": {
+      "source": "anthropics/claude-tag-plugins",
+      "commit": "b6ee25f8f00a291cbdf31eb75bd7cc1a987d6782",
+      "sourceType": "github",
+      "skillPath": "claude-tag-troubleshoot/skills/debug-plugins/SKILL.md",
+      "computedHash": "41e18ae3c7bd16f36c9e13360338566d012cfba8a60f9d1daef28d23a2699f41"
+    },
+    "doc-extract": {
+      "source": "anthropics/healthcare",
+      "commit": "8cefe4cc729cf388ba3591510faa080df89ede4f",
+      "sourceType": "github",
+      "skillPath": "plugins/healthcare/skills/doc-extract/SKILL.md",
+      "computedHash": "b85368a1a349c2183053fb054fbac93274ad9735e184812423e0933e2f7773eb"
+    },
+    "documentation": {
+      "source": "anthropics/knowledge-work-plugins",
+      "commit": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "sourceType": "github",
+      "skillPath": "engineering/skills/documentation/SKILL.md",
+      "computedHash": "d401429502dcfb37aadfbeddcc3577a9618c393555d305c56821800570dcd1ed"
+    },
+    "docx": {
+      "source": "anthropics/claude-agent-sdk-demos",
+      "commit": "826b268506a5f3707623c9e6140b200befcbebae",
+      "sourceType": "github",
+      "skillPath": "resume-generator/.claude/skills/docx/SKILL.md",
+      "computedHash": "f7b64eba735791648f35c4cc10522740977326d8395ec498487d946e1aeba6b4"
+    }
+  }
+}

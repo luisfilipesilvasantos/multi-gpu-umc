@@ -1,0 +1,184 @@
+{
+  "pdfs": {
+    "01_intro-03.pdf": {
+      "pages": 47,
+      "text_length": 6618
+    },
+    "01-CUDA-C-Basics.pdf": {
+      "pages": 32,
+      "text_length": 9600
+    },
+    "1029_gtc09.pdf": {
+      "pages": 52,
+      "text_length": 20542
+    },
+    "CUDA_C_Programming_Guide.pdf": {
+      "pages": 598,
+      "text_length": 1238632
+    },
+    "sc11-multi-gpu.pdf": {
+      "pages": 44,
+      "text_length": 17519
+    }
+  },
+  "index": {
+    "cuda_basics": [
+      [
+        "kernel",
+        "01_intro-03.pdf"
+      ],
+      [
+        "device",
+        "01_intro-03.pdf"
+      ],
+      [
+        "host",
+        "01_intro-03.pdf"
+      ],
+      [
+        "shared memory",
+        "01-CUDA-C-Basics.pdf"
+      ],
+      [
+        "block",
+        "01-CUDA-C-Basics.pdf"
+      ],
+      [
+        "grid",
+        "01-CUDA-C-Basics.pdf"
+      ],
+      [
+        "__global__",
+        "01-CUDA-C-Basics.pdf"
+      ],
+      [
+        "global memory",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "constant memory",
+        "1029_gtc09.pdf"
+      ]
+    ],
+    "memory_management": [
+      [
+        "shared memory",
+        "01-CUDA-C-Basics.pdf"
+      ],
+      [
+        "local storage",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "global memory",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "coalescing",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "bank conflicts",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "throughput",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "latency",
+        "1029_gtc09.pdf"
+      ]
+    ],
+    "unified_memory": [
+      [
+        "unified virtual address",
+        "CUDA_C_Programming_Guide.pdf"
+      ],
+      [
+        "migration",
+        "CUDA_C_Programming_Guide.pdf"
+      ],
+      [
+        "page fault",
+        "CUDA_C_Programming_Guide.pdf"
+      ]
+    ],
+    "streams": [
+      [
+        "stream",
+        "01_intro-03.pdf"
+      ],
+      [
+        "concurrent",
+        "01_intro-03.pdf"
+      ],
+      [
+        "overlap",
+        "01_intro-03.pdf"
+      ],
+      [
+        "default stream",
+        "01_intro-03.pdf"
+      ]
+    ],
+    "multi_gpu": [
+      [
+        "peer-to-peer",
+        "CUDA_C_Programming_Guide.pdf"
+      ],
+      [
+        "unified addressing",
+        "CUDA_C_Programming_Guide.pdf"
+      ]
+    ],
+    "kernel_optimization": [
+      [
+        "register spilling",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "occupancy",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "coalesced",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "bank conflicts",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "loop unrolling",
+        "CUDA_C_Programming_Guide.pdf"
+      ]
+    ],
+    "performance_tuning": [
+      [
+        "optimization",
+        "01-CUDA-C-Basics.pdf"
+      ],
+      [
+        "occupancy",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "bandwidth",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "throughput",
+        "1029_gtc09.pdf"
+      ],
+      [
+        "baseline",
+        "CUDA_C_Programming_Guide.pdf"
+      ],
+      [
+        "bottleneck",
+        "CUDA_C_Programming_Guide.pdf"
+      ]
+    ]
+  }
+}

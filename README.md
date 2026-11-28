@@ -1,4 +1,10 @@
-# UMC v4 — técnicas Strata aplicadas ao UMC (ComfyUI)
+# UMC v4 - Unified Multi-GPU Memory Coordinator
+
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![CUDA](https://img.shields.io/badge/CUDA-12.6-orange)](https://developer.nvidia.com/cuda-toolkit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Multi-GPU memory management for ComfyUI Windows Portable - enables efficient utilization of multiple GPUs in heterogeneous configurations through virtual VRAM management, smart model placement, and canary-based integrity verification.
 
 Pasta **nova e separada**: o UMC v2 (`ARRANQUE_UMC_v2_FIX.bat`, `ComfyUI\umc\`)
 continua intacto e a funcionar como dantes. Esta versão aplica ao UMC as
@@ -166,3 +172,75 @@ medimos o resultado de fora: detecção + réplica em disco + self-heal.
 - Os avisos `[UMC v2] ...` no arranque vêm do `.dll` nativo (printf próprio),
   não do Python — iguais aos do v2.
 # multi-gpu-umc
+
+UMC v4 - Unified Multi-GPU Memory Coordinator for ComfyUI Windows Portable
+
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![CUDA](https://img.shields.io/badge/CUDA-12.6-orange)](https://developer.nvidia.com/cuda-toolkit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Multi-GPU memory management for ComfyUI Windows Portable. This project enables efficient utilization of multiple GPUs in heterogeneous configurations through virtual VRAM management, smart model placement, and canary-based integrity verification.
+
+## Quick Links
+
+- 📖 [Documentation](UMC_v4_strata/README.md) - Full documentation
+- ⚙️ [Installation Guide](install_umc_v4.py) - Run the installer
+- 🏗️ [Architecture](UMC_v4_strata/AGENTS.md) - Development guidelines
+- 🧪 [Testing](UMC_v4_strata/tests/) - Test scripts
+
+## Features
+
+- **Virtual VRAM Management**: Unified memory pool with spillover to RAM/pagefile
+- **Multi-GPU Placement**: Smart distribution across heterogeneous GPUs
+- **Canary Verification**: VRAM integrity detection with self-heal (Phase 3)
+- **Heat-Based Eviction**: LRU + cost-aware with exponential decay
+- **Native CUDA Integration**: DLL hooks for low-level memory control
+
+## GPU Support
+
+Tested configurations:
+- RTX 3060 12GB + RTX 5060 Ti 16GB (primary + secondary)
+- Single GPU configurations
+- Heterogeneous VRAM configurations
+
+## Installation
+
+```bash
+# Clone and install
+python_embeded\python.exe install_umc_v4.py
+```
+
+## Usage
+
+```bash
+# Launch with auto-detected settings
+.\python_embeded\python.exe -s .\UMC_v4_strata\src\start_umc_v4.py --comfyui-dir ComfyUI
+
+# Or double-click ARRANQUE_UMC_V4.bat
+```
+
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [README.md](UMC_v4_strata/README.md) | Project overview and usage |
+| [AGENTS.md](UMC_v4_strata/AGENTS.md) | Development guidelines |
+
+## Contributing
+
+1. Fork repository
+2. Create feature branch
+3. Run tests
+4. Submit PR
+
+Please read [AGENTS.md](UMC_v4_strata/AGENTS.md) for coding standards.
+
+## License
+
+MIT License
+
+---
+
+**Author**: Luis Filipe Santos  
+**Co-Author**: Claude Code  
+**Version**: 4.0

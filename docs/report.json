@@ -1,0 +1,991 @@
+{
+  "root": "D:\\ComfyUI_windows_portable_nvidia_cu126\\ComfyUI_windows_portable\\UMC_v4_strata\\docs",
+  "mode": "dry-run",
+  "summary": {
+    "binary": 16,
+    "already_clean": 24,
+    "needs_work": 30
+  },
+  "artifacts": [
+    {
+      "path": ".\\01-CUDA-C-Basics.pdf",
+      "bytes_in": 6516436,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\01_intro-03.pdf",
+      "bytes_in": 7090562,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\1029_gtc09.pdf",
+      "bytes_in": 1182840,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\3703305.pdf",
+      "bytes_in": 7300218,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\ALL_CUDA_DOCS.clean.md",
+      "bytes_in": 6535067,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 1098
+      },
+      "bytes_out": 6535067,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\ALL_CUDA_DOCS.clean.md.bak",
+      "bytes_in": 6678223,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 1098
+      },
+      "bytes_out": 6678223,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\ALL_CUDA_DOCS.md",
+      "bytes_in": 6592275,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "solidus_as_slash": 13690,
+        "unmapped_glyph": 2146,
+        "pua_glyph": 3158,
+        "c1_control": 170,
+        "nbsp": 2986,
+        "smart_quote": 2264,
+        "dash": 719,
+        "non_ascii_total": 31947
+      },
+      "bytes_out": 6535103,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\ALL_CUDA_DOCS.md.bak",
+      "bytes_in": 6735440,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "solidus_as_slash": 13690,
+        "unmapped_glyph": 2146,
+        "pua_glyph": 3158,
+        "embedded_nul": 9,
+        "c1_control": 170,
+        "nbsp": 2986,
+        "smart_quote": 2264,
+        "dash": 719,
+        "non_ascii_total": 31956
+      },
+      "bytes_out": 6678259,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\Advanced_CUDA_Programming.md",
+      "bytes_in": 35081,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 32,
+        "non_ascii_total": 787
+      },
+      "bytes_out": 35003,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\An Introduction to CUDA-Aware MPI _ NVIDIA Technical Blog.pdf",
+      "bytes_in": 1621493,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\CUDA C++ Programming Guide \u2014 CUDA C++ Programming Guide.pdf",
+      "bytes_in": 16569855,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\CUDA_C_Programming_Guide (1).pdf",
+      "bytes_in": 2888639,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\CUDA_C_Programming_Guide.pdf",
+      "bytes_in": 4660774,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\Implementing Parallelized CUDA Programs From Scratch Using CUDA Programming.pdf",
+      "bytes_in": 2414986,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\Multi-GPU programming with CUDA. A complete guide to NVLink. _ GPGPU.pdf",
+      "bytes_in": 646545,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\NVIDIA_CUDA_Programming_Guide_0.8.2.pdf",
+      "bytes_in": 932971,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\_enc_check.py",
+      "bytes_in": 475,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 475,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\_enc_report.py",
+      "bytes_in": 1800,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 1800,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\_enc_scan.py",
+      "bytes_in": 729,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 729,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\_utf8fix.py",
+      "bytes_in": 3492,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 3492,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\architecture_summary.md",
+      "bytes_in": 8939,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 154
+      },
+      "bytes_out": 8939,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\consolidated_knowledge_base.md",
+      "bytes_in": 22036,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 181
+      },
+      "bytes_out": 22024,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\cuda-multiple-gpus.pdf",
+      "bytes_in": 182916,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\cuda-programming-guide (1).pdf",
+      "bytes_in": 12784076,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\cuda-programming-guide.pdf",
+      "bytes_in": 12784076,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\design_UMC_HOOK_MULTI_GPU.md",
+      "bytes_in": 7377,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 108
+      },
+      "bytes_out": 7377,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\extract_all_pdfs.py",
+      "bytes_in": 505,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 1
+      },
+      "bytes_out": 505,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\phase2_diagnostic_report.md",
+      "bytes_in": 6435,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 6435,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\phase3_design_document.md",
+      "bytes_in": 12170,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 771
+      },
+      "bytes_out": 12151,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\report.json",
+      "bytes_in": 26880,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 36,
+        "non_ascii_total": 47
+      },
+      "bytes_out": 26806,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\sanitize_corpus.py",
+      "bytes_in": 8228,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 8228,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\sc11-multi-gpu (1).pdf",
+      "bytes_in": 692777,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\sc11-multi-gpu.pdf",
+      "bytes_in": 692777,
+      "encoding_in": "pdf-binary",
+      "bom_in": false,
+      "kind": "binary",
+      "utf16_text_layers": 0,
+      "needs": "none (binary container)"
+    },
+    {
+      "path": ".\\.claude\\settings.json",
+      "bytes_in": 132,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 132,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\.remember\\.gitignore",
+      "bytes_in": 2,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 2,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\.remember\\now.md",
+      "bytes_in": 1206,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 1,
+        "non_ascii_total": 1
+      },
+      "bytes_out": 1204,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\.remember\\now.md.bak",
+      "bytes_in": 1209,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 1,
+        "non_ascii_total": 1
+      },
+      "bytes_out": 1207,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\.remember\\today-2026-11-25.md",
+      "bytes_in": 1149,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 3,
+        "non_ascii_total": 3
+      },
+      "bytes_out": 1143,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\.remember\\today-2026-11-25.md.bak",
+      "bytes_in": 1159,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 3,
+        "non_ascii_total": 3
+      },
+      "bytes_out": 1153,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\.remember\\logs\\hook-errors.log",
+      "bytes_in": 0,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 0,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\.remember\\logs\\memory-2026-11-25.log",
+      "bytes_in": 66665,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 1,
+        "non_ascii_total": 22
+      },
+      "bytes_out": 66645,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\.remember\\tmp\\last-ndc.ts",
+      "bytes_in": 11,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 11,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\.remember\\tmp\\last-save-ts",
+      "bytes_in": 11,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 11,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\.remember\\tmp\\last-save.json",
+      "bytes_in": 65,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 65,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\cuda-programming-guide.md",
+      "bytes_in": 6316,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 6316,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\cuda_basics.md",
+      "bytes_in": 3693,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 3693,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\cuda_c_programming_guide.md",
+      "bytes_in": 6768,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 1,
+        "non_ascii_total": 1
+      },
+      "bytes_out": 6766,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\cuda_memory_pools.md",
+      "bytes_in": 7342,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 7
+      },
+      "bytes_out": 7338,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\cuda_multi_gpu.md",
+      "bytes_in": 5426,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 6
+      },
+      "bytes_out": 5421,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\gtc09-multi-gpu.md",
+      "bytes_in": 5438,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 5438,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\high_impact_features.md",
+      "bytes_in": 8648,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 8648,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\nvidia-technical-mpi.md",
+      "bytes_in": 7931,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {},
+      "bytes_out": 7931,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\nvml_python_integration.md",
+      "bytes_in": 10446,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 2
+      },
+      "bytes_out": 10444,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\pdf_concept_mapping.md",
+      "bytes_in": 9943,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 3
+      },
+      "bytes_out": 9943,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\knowledge\\sc11-multi-gpu.md",
+      "bytes_in": 4965,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 2
+      },
+      "bytes_out": 4963,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\umc_cuda_api_reference.md",
+      "bytes_in": 13920,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 4
+      },
+      "bytes_out": 13916,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\umc_cuda_integration_plan.md",
+      "bytes_in": 28697,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 26,
+        "non_ascii_total": 76
+      },
+      "bytes_out": 28632,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\umc_module_specifications.md",
+      "bytes_in": 22547,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 65
+      },
+      "bytes_out": 22533,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\umc_multigpu_design_patterns.md",
+      "bytes_in": 21295,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 3
+      },
+      "bytes_out": 21293,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\umc_multigpu_reference.md",
+      "bytes_in": 15886,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 11
+      },
+      "bytes_out": 15876,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\knowledge\\unified_memory.md",
+      "bytes_in": 8595,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 180
+      },
+      "bytes_out": 8595,
+      "changed": false,
+      "needs": "none"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_01_GPU_DIAGNOSTICS_SPEC.md",
+      "bytes_in": 17876,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 10,
+        "non_ascii_total": 69
+      },
+      "bytes_out": 17854,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_02_CUDA_RUNTIME_SPEC.md",
+      "bytes_in": 22621,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 3,
+        "non_ascii_total": 72
+      },
+      "bytes_out": 22611,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_03_TOPOLOGY_SPEC.md",
+      "bytes_in": 15279,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 2,
+        "non_ascii_total": 98
+      },
+      "bytes_out": 15273,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_04_SCHEDULER_METRICS_SPEC.md",
+      "bytes_in": 29757,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 7,
+        "non_ascii_total": 127
+      },
+      "bytes_out": 29737,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_05_TRANSFER_MANAGER_SPEC.md",
+      "bytes_in": 25451,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 2,
+        "non_ascii_total": 160
+      },
+      "bytes_out": 25434,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_06_MEMORY_PRESSURE_SPEC.md",
+      "bytes_in": 23229,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 2,
+        "non_ascii_total": 152
+      },
+      "bytes_out": 23220,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\roadmap\\PHASE_07_PLACEMENT_VALIDATION_SPEC.md",
+      "bytes_in": 24287,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 2,
+        "non_ascii_total": 435
+      },
+      "bytes_out": 24266,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\superpowers\\plans\\2026-11-24-scail2-testing-plan.md",
+      "bytes_in": 18721,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "non_ascii_total": 18
+      },
+      "bytes_out": 18717,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    },
+    {
+      "path": ".\\superpowers\\specs\\2026-11-25-umc-engineering-api-design.md",
+      "bytes_in": 32794,
+      "encoding_in": "utf-8",
+      "bom_in": false,
+      "artefacts": {
+        "dash": 17,
+        "non_ascii_total": 533
+      },
+      "bytes_out": 32752,
+      "changed": true,
+      "needs": "re-encode + clean artefacts"
+    }
+  ],
+  "embedded_segments": [
+    {
+      "doc": "01-CUDA-C-Basics.pdf",
+      "lines": "3-384",
+      "n_lines": 382,
+      "bytes": 9658,
+      "artefacts": {
+        "smart_quote": 10,
+        "non_ascii_total": 16
+      }
+    },
+    {
+      "doc": "01_intro-03.pdf",
+      "lines": "385-709",
+      "n_lines": 325,
+      "bytes": 6669,
+      "artefacts": {
+        "smart_quote": 1,
+        "non_ascii_total": 15
+      }
+    },
+    {
+      "doc": "1029_gtc09.pdf",
+      "lines": "710-1777",
+      "n_lines": 1068,
+      "bytes": 21168,
+      "artefacts": {
+        "smart_quote": 7,
+        "dash": 159,
+        "non_ascii_total": 303
+      }
+    },
+    {
+      "doc": "3703305.pdf",
+      "lines": "1778-2915",
+      "n_lines": 1138,
+      "bytes": 25024,
+      "artefacts": {
+        "smart_quote": 11,
+        "dash": 9,
+        "non_ascii_total": 97
+      }
+    },
+    {
+      "doc": "An Introduction to CUDA-Aware MPI _ NVIDIA Technical Blog.pdf",
+      "lines": "2916-3270",
+      "n_lines": 355,
+      "bytes": 16413,
+      "artefacts": {
+        "pua_glyph": 19,
+        "nbsp": 8,
+        "smart_quote": 10,
+        "non_ascii_total": 44
+      }
+    },
+    {
+      "doc": "CUDA C++ Programming Guide \u2014 CUDA C++ Programming Guide.pdf",
+      "lines": "3271-26168",
+      "n_lines": 22898,
+      "bytes": 1122112,
+      "artefacts": {
+        "pua_glyph": 929,
+        "nbsp": 1361,
+        "smart_quote": 391,
+        "dash": 19,
+        "non_ascii_total": 2820
+      }
+    },
+    {
+      "doc": "cuda-multiple-gpus.pdf",
+      "lines": "26169-26386",
+      "n_lines": 218,
+      "bytes": 6847,
+      "artefacts": {
+        "non_ascii_total": 29
+      }
+    },
+    {
+      "doc": "cuda-programming-guide (1).pdf",
+      "lines": "26387-63967",
+      "n_lines": 37581,
+      "bytes": 1734905,
+      "artefacts": {
+        "solidus_as_slash": 5000,
+        "unmapped_glyph": 872,
+        "pua_glyph": 904,
+        "smart_quote": 536,
+        "dash": 109,
+        "non_ascii_total": 9778
+      }
+    },
+    {
+      "doc": "cuda-programming-guide.pdf",
+      "lines": "63968-101548",
+      "n_lines": 37581,
+      "bytes": 1734901,
+      "artefacts": {
+        "solidus_as_slash": 5000,
+        "unmapped_glyph": 872,
+        "pua_glyph": 904,
+        "smart_quote": 536,
+        "dash": 109,
+        "non_ascii_total": 9778
+      }
+    },
+    {
+      "doc": "CUDA_C_Programming_Guide (1).pdf",
+      "lines": "101549-109379",
+      "n_lines": 7831,
+      "bytes": 381271,
+      "artefacts": {
+        "nbsp": 1612,
+        "smart_quote": 64,
+        "dash": 27,
+        "non_ascii_total": 2082
+      }
+    },
+    {
+      "doc": "CUDA_C_Programming_Guide.pdf",
+      "lines": "109380-135490",
+      "n_lines": 26111,
+      "bytes": 1250394,
+      "artefacts": {
+        "solidus_as_slash": 3690,
+        "unmapped_glyph": 402,
+        "pua_glyph": 402,
+        "smart_quote": 402,
+        "dash": 38,
+        "non_ascii_total": 5890
+      }
+    },
+    {
+      "doc": "Implementing Parallelized CUDA Programs From Scratch Using CUDA Programming.pdf",
+      "lines": "135491-135875",
+      "n_lines": 385,
+      "bytes": 18283,
+      "artefacts": {
+        "smart_quote": 11,
+        "dash": 5,
+        "non_ascii_total": 22
+      }
+    },
+    {
+      "doc": "Multi-GPU programming with CUDA. A complete guide to NVLink. _ GPGPU.pdf",
+      "lines": "135876-136671",
+      "n_lines": 796,
+      "bytes": 44727,
+      "artefacts": {
+        "nbsp": 5,
+        "smart_quote": 170,
+        "dash": 13,
+        "non_ascii_total": 200
+      }
+    },
+    {
+      "doc": "NVIDIA_CUDA_Programming_Guide_0.8.2.pdf",
+      "lines": "136672-141587",
+      "n_lines": 4916,
+      "bytes": 183650,
+      "artefacts": {
+        "c1_control": 170,
+        "smart_quote": 33,
+        "dash": 13,
+        "non_ascii_total": 255
+      }
+    },
+    {
+      "doc": "sc11-multi-gpu (1).pdf",
+      "lines": "141588-142373",
+      "n_lines": 786,
+      "bytes": 18121,
+      "artefacts": {
+        "smart_quote": 41,
+        "dash": 109,
+        "non_ascii_total": 309
+      }
+    },
+    {
+      "doc": "sc11-multi-gpu.pdf",
+      "lines": "142374-143157",
+      "n_lines": 784,
+      "bytes": 18115,
+      "artefacts": {
+        "smart_quote": 41,
+        "dash": 109,
+        "non_ascii_total": 309
+      }
+    }
+  ],
+  "corpus": ".\\ALL_CUDA_DOCS.md"
+}
