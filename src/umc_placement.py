@@ -61,13 +61,18 @@ _deferred = False
 
 # ===== Multi-GPU state =====
 _DEVICE_PATCH_ACTIVE = False   # Must be initialized before _patch_device_selection uses it
+_DLPACK_PATCH_ACTIVE = False  # Idempotent flag for DLPack device guard
 
 _hooks = {"load": False, "free": False, "execute": False}
 _stats = {"loads": 0, "frees": 0, "prefetch_ok": 0, "prefetch_skip": 0, "prefetch_err": 0, "evictions": 0}
 _phys_reserve_bytes = 0  # Physical VRAM reserve threshold (MiB)
 
 # ===== Additional state for hooks (v3 compatibility) =====
-_orig_execute = None
+# CRITICAL: Capture the REAL original execution.execute at module load time,
+# BEFORE any other patches (like comfyui-enhancement-utils) can modify it.
+# This prevents infinite recursion cycles between UMC v4 and other hooks.
+_ORIGINAL_EXECUTE = None
+_orig_execute = None  # Kept for backward compatibility with existing code
 _protected = set()       # ids dos patchers carregados recentemente (anti-evicção)
 _skip_seen = None      # para notas de skip (evita repetir mesma nota)
 
@@ -745,11 +750,75 @@ def _skip_note(prompt_id, key, msg):
 async def _hooked_execute(*args, **kwargs):
     """Hook para execution.execute com prefetch preditivo.
 
-    Assinatura (v0.34): server, dynprompt, caches, current_item, extra_data,
-                        executed, prompt_id, execution_list, pending_subgraph_results,
-                        pending_async_nodes, ui_outputs
+    Usa inspect.signature para binding por nome em vez de índices posicionais
+    hardcoded, sobrevivendo a reordenações de parâmetros entre versões do
+    ComfyUI (v0.34 -> 0.46.0 adicionou asset_manager no final).
     """
-    prompt_id = args[6] if len(args) > 6 else kwargs.get("prompt_id")
+    # Bind args to the original execution.execute signature by name
+    # This survives signature changes (additions, removals, reorderings)
+    # e.g., 0.46.0 added asset_manager at index 11, but all old indices remain valid
+    if _ORIGINAL_EXECUTE is not None:
+        try:
+            sig = inspect.signature(_ORIGINAL_EXECUTE)
+            bound = sig.bind(*args, **kwargs)
+            bound.apply_defaults()
+            args_dict = bound.arguments
+        except Exception:
+            # Fallback to positional extraction if signature binding fails
+            # Include asset_manager for 0.46.0 compatibility
+            args_dict = {}
+            if len(args) > 0:
+                args_dict["server"] = args[0]
+            if len(args) > 1:
+                args_dict["dynprompt"] = args[1]
+            if len(args) > 2:
+                args_dict["caches"] = args[2]
+            if len(args) > 3:
+                args_dict["current_item"] = args[3]
+            if len(args) > 4:
+                args_dict["extra_data"] = args[4]
+            if len(args) > 5:
+                args_dict["executed"] = args[5]
+            if len(args) > 6:
+                args_dict["prompt_id"] = args[6]
+            if len(args) > 7:
+                args_dict["execution_list"] = args[7]
+            if len(args) > 8:
+                args_dict["pending_subgraph_results"] = args[8]
+            if len(args) > 9:
+                args_dict["pending_async_nodes"] = args[9]
+            if len(args) > 10:
+                args_dict["ui_outputs"] = args[10]
+            if len(args) > 11:
+                args_dict["asset_manager"] = args[11]
+    else:
+        args_dict = {}
+        if len(args) > 0:
+            args_dict["server"] = args[0]
+        if len(args) > 1:
+            args_dict["dynprompt"] = args[1]
+        if len(args) > 2:
+            args_dict["caches"] = args[2]
+        if len(args) > 3:
+            args_dict["current_item"] = args[3]
+        if len(args) > 4:
+            args_dict["extra_data"] = args[4]
+        if len(args) > 5:
+            args_dict["executed"] = args[5]
+        if len(args) > 6:
+            args_dict["prompt_id"] = args[6]
+        if len(args) > 7:
+            args_dict["execution_list"] = args[7]
+        if len(args) > 8:
+            args_dict["pending_subgraph_results"] = args[8]
+        if len(args) > 9:
+            args_dict["pending_async_nodes"] = args[9]
+        if len(args) > 10:
+            args_dict["ui_outputs"] = args[10]
+        if len(args) > 11:
+            args_dict["asset_manager"] = args[11]
+
+    prompt_id = args_dict.get("prompt_id")
 
     # Handle new prompt - epoch do calor, integridade e LOW físico
     if prompt_id is not None and prompt_id != _last_prompt:
@@ -760,27 +829,34 @@ async def _hooked_execute(*args, **kwargs):
 
     if _prefetch_on:
         try:
-            # Assinatura posicional de execution.execute (v0.34):
-            # server, dynprompt, caches, current_item, extra_data, executed,
-            # prompt_id, execution_list, pending_subgraph_results,
-            # pending_async_nodes, ui_outputs
-            dynprompt = args[1] if len(args) > 1 else kwargs.get("dynprompt")
-            caches = args[2] if len(args) > 2 else kwargs.get("caches")
-            current_item = args[3] if len(args) > 3 else kwargs.get("current_item")
-            execution_list = args[7] if len(args) > 7 else kwargs.get("execution_list")
+            dynprompt = args_dict.get("dynprompt")
+            caches = args_dict.get("caches")
+            current_item = args_dict.get("current_item")
+            execution_list = args_dict.get("execution_list")
             if None not in (dynprompt, caches, execution_list):
-                await _prefetch_now(dynprompt, caches, execution_list, current_item, prompt_id)
+                _prefetch_now(dynprompt, caches, execution_list, current_item, prompt_id)
         except Exception as e:  # noqa: BLE001
             _stats["prefetch_err"] += 1
             log("place", "prefetch falhou: {!r}".format(e))
 
-    # Chama a funcao original (necessario para async)
-    if _orig_execute is not None:
-        return await _orig_execute(*args, **kwargs)
+    # ALWAYS call the captured original execution.execute (captured at module load)
+    # This prevents infinite recursion with other hooks (e.g., comfyui-enhancement-utils)
+    # that also patch execution.execute. If _ORIGINAL_EXECUTE is None (import failed),
+    # fall back to minimal processing without calling execution.execute to avoid
+    # infinite recursion cycles.
+    if _ORIGINAL_EXECUTE is not None:
+        return await _ORIGINAL_EXECUTE(*args, **kwargs)
     else:
-        # Fallback se o hook nao foi instalado - chama execution.execute diretamente
-        import execution
-        return await execution.execute(*args, **kwargs)
+        # Fallback: minimal processing when original execute is unavailable.
+        # Do NOT call execution.execute directly to avoid infinite recursion.
+        # Simply handle new prompt detection and return.
+        prompt_id = args_dict.get("prompt_id") if 'args_dict' in dir() else None
+        if prompt_id is not None and prompt_id != _last_prompt:
+            try:
+                _on_new_prompt(prompt_id)
+            except Exception as e:  # noqa: BLE001 - a tique nunca parte a execucao
+                log("place", "on_new_prompt ERRO: {!r}".format(e))
+        return None
 
 
 def _prefetch_now(dynprompt, caches, execution_list, current_item, prompt_id):
@@ -839,6 +915,7 @@ def _collect_patchers(dynprompt, caches, roots):
     """
     patchers = []
     seen = set()
+    visited = set()  # Track all visited nodes to prevent RecursionError on circular graphs
 
     for root_id in roots:
         # Get the output of this root node
@@ -853,22 +930,54 @@ def _collect_patchers(dynprompt, caches, roots):
             continue
 
         # Walk backwards through inputs to find model patchers
+        # Iterative version using explicit stack to avoid RecursionError on circular graphs
         def walk_inputs(node_or_output):
             if node_or_output is None:
                 return
+            if id(node_or_output) in visited:
+                return
+            visited.add(id(node_or_output))
             if hasattr(node_or_output, "model"):
                 # This is a ModelPatcher
                 if id(node_or_output) not in seen:
                     seen.add(id(node_or_output))
                     patchers.append(node_or_output)
                 return
-            if hasattr(node_or_output, "input"):
+            # Use explicit stack instead of recursion to avoid RecursionError
+            stack = [node_or_output]
+            while stack:
+                current = stack.pop()
+                if current is None:
+                    continue
+                if id(current) in visited:
+                    continue
+                visited.add(id(current))
+                if hasattr(current, "model"):
+                    # This is a ModelPatcher
+                    if id(current) not in seen:
+                        seen.add(id(current))
+                        patchers.append(current)
+                    # Traverse input after handling ModelPatcher
+                    if hasattr(current, "input"):
+                        stack.append(current.input)
+                    # Check for inputs attribute (for node-like objects)
+                    if hasattr(current, "inputs"):
+                        inputs_val = current.inputs
+                        if hasattr(inputs_val, "values"):
+                            for inp in inputs_val.values():
+                                stack.append(inp)
                 # Traverse input
-                walk_inputs(node_or_output.input)
-            # Check for inputs attribute (for node-like objects)
-            if hasattr(node_or_output, "inputs"):
-                for inp in node_or_output.inputs.values() if hasattr(node_or_output.inputs, "values") else []:
-                    walk_inputs(inp)
+                if hasattr(current, "input"):
+                    stack.append(current.input)
+                # Check for inputs attribute (for node-like objects)
+                if hasattr(current, "inputs"):
+                    inputs_val = current.inputs
+                    if hasattr(inputs_val, "values"):
+                        for inp in inputs_val.values():
+                            stack.append(inp)
+
+        # Walk inputs from this root node
+        walk_inputs(outputs)
 
     return patchers
 
@@ -1250,6 +1359,15 @@ def _free_vram(device_idx):
             log("DEBUG", "[GPU{}] ERROR in _free_vram: {}".format(device_idx, e))
         return None
 
+# ===== CRITICAL: Capture original execution.execute at module load time =====
+# This MUST happen before any other code can patch execution.execute
+# (e.g., comfyui-enhancement-utils profiler hooks)
+try:
+    import execution
+    _ORIGINAL_EXECUTE = execution.execute
+except Exception:
+    _ORIGINAL_EXECUTE = None
+
 # Initialize GPU priority and VRAM per GPU at module load
 _GPU_PRIORITY = []
 _VRAM_PER_GPU = []
@@ -1380,13 +1498,31 @@ def _do_install():
 
     try:
         import execution
-        _orig_execute = execution.execute
-        execution.execute = _hooked_execute
-        _hooks["execute"] = True
-        log("place", "hook execution.execute instalado (prefetch={})".format(
-            "ligado" if _prefetch_on else "desligado"))
+
+        # IDEMPOTENCE CHECK: Prevent re-patching if UMC already patched
+        # This prevents conflicts with other hooks (e.g., comfyui-enhancement-utils)
+        # that may have already wrapped execution.execute
+        if getattr(execution.execute, "_umc_patched", False):
+            log("place", "execution.execute already patched by UMC v4 - skipping re-install")
+            _hooks["execute"] = True
+        else:
+            # Store reference to current execute (which may be another hook's wrapper)
+            # but our _hooked_execute will ALWAYS call _ORIGINAL_EXECUTE captured at module load
+            _orig_execute = execution.execute
+            execution.execute = _hooked_execute
+            # Mark as patched by UMC to prevent re-patching
+            execution.execute._umc_patched = True
+            _hooks["execute"] = True
+            log("place", "hook execution.execute instalado (prefetch={})".format(
+                "ligado" if _prefetch_on else "desligado"))
     except Exception as e:  # noqa: BLE001 - sem prefetch ComfyUI arranca na mesma
         log("place", "hook execution.execute FALHOU (sem prefetch): {!r}".format(e))
+
+    # CRITICAL: Patch DLPack device guard for multi-GPU safety
+    # This prevents BufferError when exporting tensors across GPU boundaries
+    # Only patch when we have multi-GPU configured
+    if _MULTI_GPU and len(_GPU_PRIORITY) > 1:
+        _patch_dlpack_device_guard()
 
     _installed = True
     return True
@@ -1484,7 +1620,28 @@ def uninstall():
     if not _installed and not _DEVICE_PATCH_ACTIVE:
         return True
 
+    # Restore original execution.execute if UMC patched it
+    try:
+        import execution
+        if getattr(execution.execute, "_umc_patched", False) and _ORIGINAL_EXECUTE is not None:
+            execution.execute = _ORIGINAL_EXECUTE
+            log("place", "Restored original execution.execute")
+    except Exception:
+        pass
+
     _unpatch_device_selection()
+    # Symmetric restore: reset DLPack device guard
+    global _DLPACK_PATCH_ACTIVE
+    try:
+        import torch
+        if hasattr(torch.Tensor, "_DLPACK_PATCH_ACTIVE") and _DLPACK_PATCH_ACTIVE:
+            # Restore original __dlpack__ if we saved it
+            if hasattr(torch.Tensor, "_ORIG_DLINK"):
+                torch.Tensor.__dlpack__ = torch.Tensor._ORIG_DLINK
+            _DLPACK_PATCH_ACTIVE = False
+            log("place", "DLPack device guard restored on uninstall")
+    except Exception:
+        pass
     _installed = False
     log("place", "Hooks de placement desinstalados")
     return True
@@ -1494,6 +1651,64 @@ def summary():
     """Resumo do estado atual dos hooks."""
     return "hooks={} adiado={} stats={}".format(
         {k: v for k, v in _hooks.items()}, _deferred and not _installed, _stats)
+
+
+def _patch_dlpack_device_guard():
+    """Monkeypatch torch.Tensor.__dlpack__ to prevent cross-device CUDA export errors.
+
+    This is a safety net for DLPack tensor exports across GPU boundaries.
+    When a tensor on one GPU is exported via DLPack and attempted to be imported
+    on a different GPU, BufferError can occur. This wrapper ensures tensors are
+    on the correct device before DLPack export.
+
+    Idempotent: uses _DLPACK_PATCH_ACTIVE flag to prevent re-patching.
+    """
+    global _DLPACK_PATCH_ACTIVE
+
+    if _DLPACK_PATCH_ACTIVE:
+        return
+
+    import torch
+
+    global _ORIG_DLINK
+    _ORIG_DLINK = getattr(torch.Tensor, "__dlpack__", None)
+
+    def _dlpack_wrapper(self, *args, **kwargs):
+        """Wrapper for __dlpack__ that ensures tensor is on correct device."""
+        # If tensor is CUDA and not on current device, move it temporarily
+        if torch.cuda.is_available() and hasattr(self, "device") and self.device.type == "cuda":
+            try:
+                current_device = torch.cuda.current_device()
+                if self.device.index != current_device:
+                    log(
+                        "place",
+                        "__dlpack_guard: tensor on cuda:{} moving to cuda:{} for DLPack export".format(
+                            self.device.index, current_device
+                        )
+                    )
+                    with torch.cuda.device(current_device):
+                        if _ORIG_DLINK is not None:
+                            return _ORIG_DLINK(self, *args, **kwargs)
+                        return None
+                else:
+                    if _ORIG_DLINK is not None:
+                        return _ORIG_DLINK(self, *args, **kwargs)
+                    return None
+            except Exception as e:  # noqa: BLE001 - guard never crashes
+                log("place", "__dlpack_guard error: {!r}".format(e))
+                if _ORIG_DLINK is not None:
+                    return _ORIG_DLINK(self, *args, **kwargs)
+                return None
+        else:
+            # Non-CUDA tensor or no CUDA available - call original directly
+            if _ORIG_DLINK is not None:
+                return _ORIG_DLINK(self, *args, **kwargs)
+            return None
+
+    # Apply the monkeypatch globally on torch.Tensor
+    torch.Tensor.__dlpack__ = _dlpack_wrapper
+    _DLPACK_PATCH_ACTIVE = True
+    log("place", "DLPack device guard monkeypatched on torch.Tensor")
 
 
 if __name__ == "__main__":

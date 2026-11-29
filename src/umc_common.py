@@ -23,15 +23,24 @@ def package_dir():
 
 
 def log_dir():
-    d = os.environ.get("UMC_V4_LOG_DIR")
-    if not d:
-        if getattr(sys, "frozen", False):
-            d = os.path.join(package_dir(), "UMC_v4_logs")
-        else:
-            base = package_dir()
-            # src/ -> UMC_v4_strata/logs
-            parent = os.path.dirname(base) if os.path.basename(base).lower() == "src" else base
-            d = os.path.join(parent, "logs")
+    """Return log directory.
+
+    Priority:
+    1. UMC_V4_LOG_DIR env var (set by exe_main.py for frozen mode, or user)
+    2. Frozen mode: exe directory + UMC_v4_logs
+    3. Normal mode: falls back to package-relative path (may recurse in edge cases)
+    """
+    # 1. Check env var first — this is safe as it's set before LogInterceptor active
+    if "UMC_V4_LOG_DIR" in os.environ:
+        d = os.environ["UMC_V4_LOG_DIR"]
+    # 2. Frozen mode (PyInstaller) — use exe directory
+    elif getattr(sys, "frozen", False):
+        d = os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "UMC_v4_logs")
+    # 3. Normal mode — use __file__ but only if safe
+    else:
+        base = os.path.dirname(os.path.abspath(__file__))
+        parent = os.path.dirname(base) if os.path.basename(base).lower() == "src" else base
+        d = os.path.join(parent, "logs")
     try:
         os.makedirs(d, exist_ok=True)
     except OSError:
@@ -42,7 +51,8 @@ def log_dir():
 def log(tag, msg, also_print=True):
     line = "[UMC v4][{}][{}] {}".format(tag, time.strftime("%H:%M:%S"), msg)
     if also_print:
-        print(line)  # noqa: T201 - código local, fora do lint do repo ComfyUI/
+        # Use __stdout__ to bypass LogInterceptor and avoid recursion with comfyui_manager
+        sys.__stdout__.write(line + "\n")  # noqa: T201 - código local, fora do lint do repo ComfyUI/
     try:
         with open(os.path.join(log_dir(), LOG_NAME), "a", encoding="utf-8", errors="replace") as fh:
             fh.write(line + "\n")
