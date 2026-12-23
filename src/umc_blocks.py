@@ -1,0 +1,71 @@
+"""UMC Fase 8 - registo de blocos em memoria com heat (Strata).
+
+So stdlib. Sem threads, sem ficheiros, sem GPU.
+Cada bloco: id, size_mb, tier, heat, acessos, ultimo_acesso,
+checksum, pinned.
+"""
+
+import time
+
+TIERS = ("gpu0", "gpu1", "ram", "frozen")
+
+_blocks = {}
+
+
+def register(id, size_mb, tier, checksum=None, pinned=False):
+    """Regista um bloco novo. Recusa id duplicado e size_mb <= 0."""
+    if id in _blocks:
+        raise ValueError("id duplicado: %r" % (id,))
+    if size_mb <= 0:
+        raise ValueError("size_mb tem de ser > 0: %r" % (size_mb,))
+    if tier not in TIERS:
+        raise ValueError("tier invalido: %r (validos: %s)" % (tier, TIERS))
+    bloco = {
+        "id": id,
+        "size_mb": int(size_mb),
+        "tier": tier,
+        "heat": 0.0,
+        "acessos": 0,
+        "ultimo_acesso": 0.0,
+        "checksum": checksum,
+        "pinned": bool(pinned),
+    }
+    _blocks[id] = bloco
+    return dict(bloco)
+
+
+def touch(id, peso=1.0):
+    """Marca um acesso: acessos +1, heat += peso, ultimo_acesso = agora."""
+    bloco = _blocks[id]
+    bloco["acessos"] += 1
+    bloco["heat"] += float(peso)
+    bloco["ultimo_acesso"] = time.time()
+    return dict(bloco)
+
+
+def decay(fator=0.5):
+    """Multiplica o heat de todos os blocos por fator (0 < fator < 1)."""
+    if not 0 < fator < 1:
+        raise ValueError("fator tem de ser 0 < fator < 1: %r" % (fator,))
+    for bloco in _blocks.values():
+        bloco["heat"] *= fator
+
+
+def get(id):
+    """Devolve uma copia do bloco. KeyError se nao existir."""
+    return dict(_blocks[id])
+
+
+def remove(id):
+    """Remove um bloco. Recusa bloco pinned."""
+    bloco = _blocks[id]
+    if bloco["pinned"]:
+        raise ValueError("bloco pinned nao removivel: %r" % (id,))
+    del _blocks[id]
+
+
+def snapshot():
+    """Lista de dicts ordenada por heat descendente, desempate por id."""
+    blocos = [dict(b) for b in _blocks.values()]
+    blocos.sort(key=lambda b: (-b["heat"], b["id"]))
+    return blocos

@@ -19,9 +19,13 @@ import shutil
 import sys
 import threading
 import time
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
+
+import torch
+
+import umc_transport
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -156,6 +160,45 @@ PORT = 8745  # UMC service port
 _monitor = NVMLMonitor()
 _state = {"status": "running", "started_at": time.time()}
 
+# /transport-test: um transporte de cada vez.
+_transport_lock = threading.Lock()
+SIZE_MIB_MAX = 64
+DESTINOS_TRANSPORTE = ("gpu0", "gpu1")
+
+
+def _alloc_apos(destino):
+    """MB alocados no device CUDA de `destino`, depois de libertar
+    referencias e empty_cache(). Serve para provar que nao ficou lixo."""
+    idx = {"gpu0": 0, "gpu1": 1}.get(destino)
+    if idx is None:
+        return None
+    torch.cuda.empty_cache()
+    return torch.cuda.memory_allocated(idx) // (1024 * 1024)
+
+
+def _run_transport(size_mib, destino):
+    """Gera tensor uint8 de size_mib MiB em cpu, leva a destino e
+    volta a ram. Devolve o corpo JSON da resposta (sem 'ok')."""
+    tensor = torch.zeros(size_mib * 1024 * 1024, dtype=torch.uint8)
+    baseline = _alloc_apos(destino)
+
+    tensor_destino, rel_ida = umc_transport.migrate_tensor(tensor, destino)
+    del tensor
+
+    tensor_volta, rel_volta = umc_transport.migrate_tensor(
+        tensor_destino, "ram")
+    del tensor_destino, tensor_volta
+
+    return {
+        "size_mib": size_mib,
+        "destino": destino,
+        "mib_s_ida": rel_ida["mib_s"],
+        "mib_s_volta": rel_volta["mib_s"],
+        "checksum_ok": bool(rel_ida["ok"] and rel_volta["ok"]),
+        "alloc_apos": _alloc_apos(destino),
+        "alloc_apos_baseline": baseline,
+    }
+
 
 class APIHandler(BaseHTTPRequestHandler):
     """Minimal localhost REST API."""
@@ -205,12 +248,68 @@ class APIHandler(BaseHTTPRequestHandler):
             threading.Thread(target=self.server.shutdown).start()
             self._send(200, {"status": "shutting_down"})
 
+        elif path == "/transport-test":
+            self._transport_test()
+
         else:
             self._send(404, {"error": "not found", "path": path})
 
+    def _transport_test(self):
+        """Valida o corpo, corre um ida-e-volta pelo transport e devolve
+        os numeros. Recusa entrada invalida com 400 sem matar o servidor."""
+        n = int(self.headers.get("Content-Length") or 0)
+        bruto = self.rfile.read(n) if n > 0 else b""
+        try:
+            corpo = json.loads(bruto.decode("utf-8"))
+        except Exception as exc:
+            log.error("/transport-test: JSON invalido: %s", exc)
+            self._send(400, {"ok": False, "erro": "JSON invalido: %s" % exc})
+            return
+
+        if not isinstance(corpo, dict):
+            log.error("/transport-test: corpo nao e objeto JSON")
+            self._send(400, {"ok": False, "erro": "corpo tem de ser objeto"})
+            return
+
+        size_mib = corpo.get("size_mib")
+        if not isinstance(size_mib, int) or isinstance(size_mib, bool):
+            log.error("/transport-test: size_mib invalido: %r", size_mib)
+            self._send(400, {"ok": False, "erro":
+                             "size_mib tem de ser inteiro de 1 a %d" % SIZE_MIB_MAX})
+            return
+        if not 1 <= size_mib <= SIZE_MIB_MAX:
+            log.error("/transport-test: size_mib fora do intervalo: %d", size_mib)
+            self._send(400, {"ok": False, "erro":
+                             "size_mib tem de ser 1 a %d, recebido %d" % (SIZE_MIB_MAX, size_mib)})
+            return
+
+        destino = corpo.get("destino")
+        if destino not in DESTINOS_TRANSPORTE:
+            log.error("/transport-test: destino invalido: %r", destino)
+            self._send(400, {"ok": False, "erro":
+                             "destino tem de ser %s, recebido %r"
+                             % (DESTINOS_TRANSPORTE, destino)})
+            return
+
+        if not _transport_lock.acquire(blocking=False):
+            log.error("/transport-test: transporte em curso")
+            self._send(409, {"ok": False, "erro": "transporte em curso"})
+            return
+
+        try:
+            resposta = _run_transport(size_mib, destino)
+            resposta["ok"] = True
+            self._send(200, resposta)
+        except Exception as exc:
+            log.error("/transport-test: falha %s->%s size=%dMB: %s",
+                      destino, destino, size_mib, exc)
+            self._send(400, {"ok": False, "erro": str(exc)})
+        finally:
+            _transport_lock.release()
+
 
 def run_server():
-    server = HTTPServer((HOST, PORT), APIHandler)
+    server = ThreadingHTTPServer((HOST, PORT), APIHandler)
     log.info("UMC service listening on http://%s:%d", HOST, PORT)
     log.info("Pools: GPU0=%d MB | GPU1=%d MB | RAM=%d MB | total=%d MB",
              POOLS["gpu0"]["capacity_mb"],
