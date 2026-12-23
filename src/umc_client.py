@@ -16,18 +16,26 @@ cliente no mesmo processo ve os mesmos blocos e os mesmos tensores
 que o primeiro registou (self.tensores e o proprio dict de tensors
 que o executor recebe e substitui).
 
-So stdlib, torch e modulos umc_*. Sem HTTP, sem threads, sem
-ficheiros, sem acesso a rede.
+So stdlib, torch e modulos umc_*, mais urllib para aplicar um
+perfil declarativo ao servico gestor. Sem threads, sem ficheiros
+e sem acesso a rede: o unico trafego e esse POST /apply-profile
+para 127.0.0.1, e so quando a app pede.
 """
 
 import hashlib
+import json
 import math
+import urllib.error
+import urllib.request
 
 import torch
 
 import umc_blocks
 import umc_strata
 import umc_executor
+
+# URL do servico gestor para aplicar perfis declarativos.
+URL_SERVICO = "http://127.0.0.1:8745"
 
 
 CAPACIDADES_OMISSAO = {
@@ -68,6 +76,7 @@ class UmcClient:
     def __init__(self, capacidades=None):
         self.capacidades = dict(capacidades or CAPACIDADES_OMISSAO)
         self.tensores = {}
+        self.perfil_ativo = None
 
     def register(self, id, tensor, tier="ram", pinned=False):
         """Regista o tensor no registo global e guarda-o em
@@ -110,6 +119,66 @@ class UmcClient:
     def snapshot(self):
         """Snapshot global dos blocos, por heat descendente."""
         return umc_blocks.snapshot()
+
+    def aplicar_perfil(self, nome, perfil, url=URL_SERVICO):
+        """Pede um perfil declarativo ao servico gestor e usa as
+        quotas devolvidas como capacidades deste client.
+
+        So faz isto: valida no servico (que valida contra a
+        capacidade util, nominal menos margem de packing), guarda o
+        perfil em self.perfil_ativo e substitui self.capacidades.
+        NAO movimenta nenhum tensor e NAO corre migracoes: plan() e
+        execute() continuam separados e explicitos.
+
+        Servico fora de aire, 400 ou resposta mal formada: levanta
+        ValueError e deixa self.capacidades e self.perfil_ativo
+        exatamente como estavam.
+
+        Args:
+            nome: nome do perfil, 1 a 64 caracteres.
+            perfil: dict {quotas_mb, prioridade, scheduler}.
+            url: base do servico gestor, por o momento a mesma
+                instancia de antes.
+        Returns:
+            dict {nome, orcamento_mb, capacidades}.
+        """
+        if not isinstance(nome, str) or not nome:
+            raise ValueError("nome tem de ser texto nao vazio, recebido %r"
+                             % (nome,))
+        if not isinstance(perfil, dict):
+            raise ValueError("perfil tem de ser dict, recebido %s"
+                             % type(perfil).__name__)
+
+        corpo = json.dumps({"nome": nome, "perfil": perfil}).encode("utf-8")
+        pedido = urllib.request.Request(url.rstrip("/") + "/apply-profile",
+                                       data=corpo, method="POST")
+        pedido.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(pedido, timeout=10) as resp:
+                dados = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raise ValueError("servico recusou o perfil %r: HTTP %d %s"
+                             % (nome, exc.code, exc.read().decode(
+                                 "utf-8", "replace")[:200]))
+        except Exception as exc:
+            raise ValueError("servico gestor indisponivel em %s: %s: %s"
+                             % (url, type(exc).__name__, exc))
+
+        if not dados.get("ok"):
+            raise ValueError("servico gestor nao aceitou o perfil %r: %r"
+                             % (nome, dados.get("erro")))
+
+        novas = dados.get("capacidades")
+        if not isinstance(novas, dict) or not novas:
+            raise ValueError("servico gestor devolveu capacidades vazias "
+                             "para o perfil %r" % (nome,))
+
+        # Capacidades novas apenas depois de a resposta estar completa.
+        self.capacidades = {tier: int(novas[tier]) for tier in novas}
+        self.perfil_ativo = {"nome": nome,
+                             "orcamento_mb": dados.get("orcamento_total_mb"),
+                             "capacidades": dict(self.capacidades)}
+        return dict(self.perfil_ativo)
 
     def close(self):
         """Liberta os tensores guardados. O registo global de
