@@ -110,9 +110,9 @@ como o `/pools` mostra.
 
 ## Limites honestos
 
-- O placement é **só plano**: ainda não executa migração automática
-  a partir do plano, nem há bridge ComfyUI/PyTorch a pedir memória
-  ao serviço
+- Na Fase 8 o placement era **só plano**; a execução de migrações a
+  partir do plano chegou na Fase 9 (`src/umc_executor.py`). Ainda
+  não há bridge ComfyUI/PyTorch a pedir memória ao serviço
 - Sem journaling do registo nem recuperação após queda do serviço a
   meio de uma migração; o lock serializa transportes dentro deste
   serviço, mas não há locking entre aplicações

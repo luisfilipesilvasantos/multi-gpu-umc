@@ -64,6 +64,17 @@ def remove(id):
     del _blocks[id]
 
 
+def set_tier(id, tier):
+    """Muda o tier atual de um bloco depois de uma migracao real.
+    Recusa id inexistente e tier invalido. Devolve copia do bloco."""
+    if id not in _blocks:
+        raise KeyError("bloco nao registado: %r" % (id,))
+    if tier not in TIERS:
+        raise ValueError("tier invalido: %r (validos: %s)" % (tier, TIERS))
+    _blocks[id]["tier"] = tier
+    return dict(_blocks[id])
+
+
 def snapshot():
     """Lista de dicts ordenada por heat descendente, desempate por id."""
     blocos = [dict(b) for b in _blocks.values()]
