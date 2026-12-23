@@ -164,8 +164,16 @@ verifica("sem nao_tentados", rel["nao_tentados"] == [],
 verifica("2 blocos movidos (t-c e t-p saltam, destino==atual)",
          len(rel["movidos"]) == 2, "movidos=%d" % len(rel["movidos"]))
 verifica("os movidos sao t-a e t-b",
-         [m["id"] for m in rel["movidos"]] == ["t-a", "t-b"],
+         sorted(m["id"] for m in rel["movidos"]) == ["t-a", "t-b"],
          "movidos=%s" % [m["id"] for m in rel["movidos"]])
+
+# Regra de ordem do executor: destino mais frio primeiro, para
+# libertar VRAM antes de a encher. t-b vai para gpu1 (mais frio que
+# gpu0), portanto tem de ser movido antes de t-a.
+destinos = [m["para"] for m in rel["movidos"]]
+verifica("gpu1 (mais frio) esvaziado antes de gpu0",
+         destinos == ["gpu1", "gpu0"],
+         "ordem dos destinos=%s (esperado=['gpu1', 'gpu0'])" % destinos)
 
 # ---------------------------------------------------------------------------
 print("\n[5] onde cada tensor foi parar")

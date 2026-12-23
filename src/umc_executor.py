@@ -61,7 +61,14 @@ def execute_plan(blocos, plano, tensores):
     falhou = []
     nao_tentados = []
 
-    pendentes = list(mapa)
+    # Ordem: destino mais frio primeiro (libertar VRAM antes de a
+    # encher), e dentro do mesmo destino heat descendente.
+    # A ordem do mapa e so o desempate final.
+    ORDEM_DESTINO = {"frozen": 0, "ram": 1, "gpu1": 2, "gpu0": 3}
+    pendentes = sorted(
+        mapa,
+        key=lambda id: (ORDEM_DESTINO[mapa[id]],
+                        -blocos[id]["heat"], id))
     for id in pendentes:
         destino = mapa[id]
         bloco = blocos.get(id)
