@@ -17,9 +17,10 @@ que o primeiro registou (self.tensores e o proprio dict de tensors
 que o executor recebe e substitui).
 
 So stdlib, torch e modulos umc_*, mais urllib para aplicar um
-perfil declarativo ao servico gestor. Sem threads, sem ficheiros
-e sem acesso a rede: o unico trafego e esse POST /apply-profile
-para 127.0.0.1, e so quando a app pede.
+perfil declarativo ao servico gestor. Sem threads e sem acesso a
+rede excepto esse POST /apply-profile para 127.0.0.1, e so quando
+a app pede. Um ficheiro JSON atomico de journal e escrito antes de
+execute() e limpo ou mantido apos ela (ver umc_journal).
 """
 
 import hashlib
@@ -33,6 +34,7 @@ import torch
 import umc_blocks
 import umc_strata
 import umc_executor
+import umc_journal
 
 # URL do servico gestor para aplicar perfis declarativos.
 URL_SERVICO = "http://127.0.0.1:8745"
@@ -100,11 +102,20 @@ class UmcClient:
         return umc_strata.plan_placement(umc_blocks.snapshot(),
                                           self.capacidades)
 
-    def execute(self):
-        """Executa o plano do client: corre plan(), depois
-        execute_plan com o registro global indexado por id, o dict
-        interno 'plano' e self.tensores. Devolve o relatorio do
-        executor.
+    def execute(self, journal_path=None):
+        """Executa o plano do client com journal atomico.
+
+        Sequencia:
+          1. plan() -> plano e blocos
+          2. journal registado ANTES de qualquer movimento
+             (estado=pendente)
+          3. execute_plan()
+          4. sucesso -> journal limpo (apagado)
+             falha   -> journal mantido com movidos/falhados/
+                        nao_tentados
+
+        journal_path: caminho do ficheiro de journal. None usa
+            UMC_JOURNAL_PATH ou o default (driver-umc/journal_umc.json).
 
         execute_plan espera blocos como dict {id: bloco}; o
         snapshot() devolve lista ordenada por heat. A lista fica
@@ -112,9 +123,34 @@ class UmcClient:
         executar e preciso o mapa por id."""
         plano = self.plan()
         blocos = {b["id"]: b for b in umc_blocks.snapshot()}
-        return umc_executor.execute_plan(blocos,
-                                          plano["plano"],
-                                          self.tensores)
+        mapa = plano["plano"]
+
+        tiers_anteriores = {id: blocos[id]["tier"] for id in mapa
+                            if id in blocos}
+        checksums = {id: blocos[id]["checksum"] for id in mapa
+                     if id in blocos and blocos[id].get("checksum")}
+
+        umc_journal.registrar_antes(mapa, tiers_anteriores, checksums,
+                                    caminho=journal_path)
+        try:
+            rel = umc_executor.execute_plan(blocos, mapa, self.tensores)
+        except ValueError as exc:
+            # Pre-validacao falhou (ex: frozen sem transporte):
+            # mantem o journal com estado=pendente (nao houve
+            # movimento nenhum para registar como falha parcial).
+            raise
+        except Exception as exc:
+            # Falha inesperada em execute_plan: mantem o journal.
+            raise
+
+        if rel["falhou"]:
+            umc_journal.registar_falha(
+                rel["movidos"], rel["falhou"], rel["nao_tentados"],
+                caminho=journal_path)
+        else:
+            umc_journal.limpar(caminho=journal_path)
+
+        return rel
 
     def snapshot(self):
         """Snapshot global dos blocos, por heat descendente."""
@@ -184,3 +220,15 @@ class UmcClient:
         """Liberta os tensores guardados. O registo global de
         umc_blocks nao e tocado: continua a viver no processo."""
         self.tensores = {}
+
+    def reportar_journal(self, caminho=None):
+        """Verifica se existe um journal do arranque anterior e
+        devolve o que encontrou, sem mover nada.
+
+        Devolve None se nao ha ficheiro. Se ha um journal pendente
+        (execucao anterior interrompida), devolve
+        {"estado": "pendente", "timestamp_utc": ..., "plano": ...,
+         "n_blocos": N} e o chamador decide o que fazer.
+        Se o ficheiro esta corrompido, devolve
+        {"estado": "corrompido", "erro": ...} sem crash."""
+        return umc_journal.reportar_pendente(caminho)
