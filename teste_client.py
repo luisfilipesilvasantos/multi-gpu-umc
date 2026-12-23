@@ -155,8 +155,11 @@ verifica("sem nao_tentados", rel["nao_tentados"] == [],
 verifica("2 blocos movidos (t-c e t-p saltam, destino==atual)",
          len(rel["movidos"]) == 2, "movidos=%d" % len(rel["movidos"]))
 verifica("os movidos sao t-a e t-b",
-         [m["id"] for m in rel["movidos"]] == ["t-a", "t-b"],
+         sorted(m["id"] for m in rel["movidos"]) == ["t-a", "t-b"],
          "movidos=%s" % [m["id"] for m in rel["movidos"]])
+verifica("regra frio-primeiro: destinos na ordem dos movidos == ['gpu1','gpu0']",
+         [m["para"] for m in rel["movidos"]] == ["gpu1", "gpu0"],
+         "destinos=%s" % [m["para"] for m in rel["movidos"]])
 
 
 # ---------------------------------------------------------------------------
