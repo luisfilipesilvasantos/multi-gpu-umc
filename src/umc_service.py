@@ -27,6 +27,7 @@ import torch
 
 import umc_transport
 import umc_strata
+import umc_perfis
 from umc_blocks import TIERS
 
 # ---------------------------------------------------------------------------
@@ -183,6 +184,17 @@ APP_MAX_LEN = 128
 _placements = {}
 _placements_lock = threading.Lock()
 
+# ---------------------------------------------------------------------------
+# Declarative profiles (Fase 10 step 2)
+# ---------------------------------------------------------------------------
+# A profile is a per-tier budget the caller asks for, validated by
+# src/umc_perfis.py against util capacity (nominal minus packing
+# margin). Applying one only stores it in memory and echoes the budget
+# back: no tensor, no migration, no allocation happens here. The
+# numbers are an ORCAMENTO, never VRAM that was handed out.
+perfil_ativo = None
+_perfil_lock = threading.Lock()
+
 
 def _alloc_apos(destino):
     """MB alocados no device CUDA de `destino`, depois de libertar
@@ -328,6 +340,12 @@ class APIHandler(BaseHTTPRequestHandler):
             self._send(200, {"ok": True, "count": len(copia),
                              "placements": copia})
 
+        elif path == "/perfil-ativo":
+            self._perfil_ativo()
+
+        elif path == "/assert-profile":
+            self._assert_profile(parse_qs(urlparse(self.path).query))
+
         elif path == "/status":
             snap = _monitor.snapshot()
             free_total = sum(p["free_mb"] for p in snap.values())
@@ -357,6 +375,12 @@ class APIHandler(BaseHTTPRequestHandler):
 
         elif path == "/report-placement":
             self._report_placement()
+
+        elif path == "/apply-profile":
+            self._apply_profile()
+
+        elif path == "/validar-perfil":
+            self._validar_perfil()
 
         else:
             self._send(404, {"error": "not found", "path": path})
@@ -515,6 +539,123 @@ class APIHandler(BaseHTTPRequestHandler):
                  len(plano))
         self._send(200, {"ok": True, "app": app, "n_blocos": len(plano),
                          "reportado_utc": agora})
+
+    def _validar_perfil(self):
+        """POST /validar-perfil: valida {nome, perfil} com umc_perfis
+        e devolve as quotas. NAO guarda nada em memoria: o perfil
+        ativo nao muda com esta chamada."""
+        corpo, erro = _ler_corpo(self)
+        if corpo is None:
+            log.error("/validar-perfil: %s", erro)
+            self._send(400, {"ok": False, "erro": erro})
+            return
+
+        nome, perfil = corpo.get("nome"), corpo.get("perfil")
+        if not isinstance(nome, str) or not nome:
+            msg = ("nome tem de ser texto nao vazio, recebido %r" % (nome,))
+            log.error("/validar-perfil: %s", msg)
+            self._send(400, {"ok": False, "erro": msg})
+            return
+
+        documento = {"version": 1, "perfis": {nome: perfil}}
+        try:
+            dados = umc_perfis.carregar(documento)
+        except umc_perfis.PerfilInvalido as exc:
+            log.error("/validar-perfil: perfil %r invalido: %s", nome, exc)
+            self._send(400, {"ok": False, "erro": str(exc)})
+            return
+
+        validado = dados["perfis"][nome]
+        log.info("/validar-perfil: perfil %r valido (nao aplicado)", nome)
+        self._send(200, {"ok": True, "validado": True, "aplicado": False,
+                         "nome": nome, "perfil": validado,
+                         "capacidades": _capacidades(validado),
+                         "orcamento_total_mb": _orcamento(validado),
+                         "capacidade_util": dados["capacidade_util"]})
+
+    def _apply_profile(self):
+        """POST /apply-profile: valida, guarda o perfil ativo em
+        memoria e devolve orcamento/quotas. NAO executa migracao
+        nenhuma: o plano e so o que o cliente deve usar no plan()."""
+        corpo, erro = _ler_corpo(self)
+        if corpo is None:
+            log.error("/apply-profile: %s", erro)
+            self._send(400, {"ok": False, "erro": erro})
+            return
+
+        nome, perfil = corpo.get("nome"), corpo.get("perfil")
+        if not isinstance(nome, str) or not nome:
+            msg = ("nome tem de ser texto nao vazio, recebido %r" % (nome,))
+            log.error("/apply-profile: %s", msg)
+            self._send(400, {"ok": False, "erro": msg})
+            return
+
+        documento = {"version": 1, "perfis": {nome: perfil}}
+        try:
+            dados = umc_perfis.carregar(documento)
+        except umc_perfis.PerfilInvalido as exc:
+            log.error("/apply-profile: perfil %r invalido: %s", nome, exc)
+            self._send(400, {"ok": False, "erro": str(exc)})
+            return
+
+        validado = dados["perfis"][nome]
+        agora = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        with _perfil_lock:
+            global perfil_ativo
+            perfil_ativo = validado
+
+        log.info("/apply-profile: perfil %r aplicado em memoria, "
+                 "orcamento %d MB", nome, _orcamento(validado))
+        self._send(200, {"ok": True, "aplicado": True, "nome": nome,
+                         "perfil": validado,
+                         "capacidades": _capacidades(validado),
+                         "orcamento_total_mb": _orcamento(validado),
+                         "aplicado_utc": agora,
+                         "nota": ("orcamento por tier; nenhuma memoria "
+                                  "foi alocada ou movida")})
+
+    def _perfil_ativo(self):
+        """GET /perfil-ativo: o perfil guardado, ou null se nenhum."""
+        with _perfil_lock:
+            copia = dict(perfil_ativo) if perfil_ativo else None
+        if copia is None:
+            self._send(200, {"ok": True, "perfil_ativo": None,
+                             "nota": "nenhum perfil aplicado"})
+            return
+        self._send(200, {"ok": True, "perfil_ativo": copia,
+                         "capacidades": _capacidades(copia),
+                         "orcamento_total_mb": _orcamento(copia)})
+
+    def _assert_profile(self, query):
+        """GET /assert-profile?nome=X: 200 se X e o perfil ativo,
+        409 se nao e. 400 se o query vem sem nome."""
+        valores = query.get("nome") or []
+        nome = valores[0] if valores else None
+        if not isinstance(nome, str) or not nome:
+            log.error("/assert-profile: nome ausente na query %r", query)
+            self._send(400, {"ok": False, "erro": "query precisa de ?nome=X"})
+            return
+
+        with _perfil_lock:
+            atual = perfil_ativo["nome"] if perfil_ativo else None
+        if atual == nome:
+            self._send(200, {"ok": True, "assert": True, "nome": nome,
+                             "perfil_ativo": atual})
+        else:
+            log.info("/assert-profile: nome %r != ativo %r", nome, atual)
+            self._send(409, {"ok": False, "assert": False, "nome": nome,
+                             "perfil_ativo": atual})
+
+
+def _orcamento(perfil_validado):
+    """Soma das quotas do perfil, em MB. Chamado so depois de
+    umc_perfis.carregar() ter validado o perfil."""
+    return sum(perfil_validado["quotas_mb"].values())
+
+
+def _capacidades(perfil_validado):
+    """Capacidades a usar no plan() local, com frozen=0."""
+    return umc_perfis.capacidades_do_perfil(perfil_validado)
 
 
 def run_server():
