@@ -26,6 +26,8 @@ from urllib.parse import urlparse, parse_qs
 import torch
 
 import umc_transport
+import umc_strata
+from umc_blocks import TIERS
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -165,6 +167,22 @@ _transport_lock = threading.Lock()
 SIZE_MIB_MAX = 64
 DESTINOS_TRANSPORTE = ("gpu0", "gpu1")
 
+# ---------------------------------------------------------------------------
+# Coordinator state (layers 2 and 3)
+# ---------------------------------------------------------------------------
+# This service coordinates the 60 GB pool across applications: it
+# computes placement plans and keeps each app's last reported
+# placement. It never moves another app's tensors — migration runs in
+# the owning process through src/umc_client.py. That is why there is
+# deliberately no POST /execute-plan here.
+PLANS_MAX_BLOCOS = 10000
+APP_MAX_LEN = 128
+
+# Last report per app, guarded by _placements_lock because this is a
+# ThreadingHTTPServer: several apps report at once. In memory only.
+_placements = {}
+_placements_lock = threading.Lock()
+
 
 def _alloc_apos(destino):
     """MB alocados no device CUDA de `destino`, depois de libertar
@@ -200,6 +218,83 @@ def _run_transport(size_mib, destino):
     }
 
 
+def _validar_bloco(item, indice):
+    """Valida um bloco de /plan. Devolve (bloco_limpo, None) ou
+    (None, mensagem)."""
+    if not isinstance(item, dict):
+        return None, "bloco[%d] tem de ser objeto" % indice
+
+    id_ = item.get("id")
+    if not isinstance(id_, str) or not 1 <= len(id_) <= APP_MAX_LEN:
+        return None, ("bloco[%d].id tem de ser texto de 1 a %d caracteres, "
+                      "recebido %r" % (indice, APP_MAX_LEN, id_))
+
+    size = item.get("size_mb")
+    if isinstance(size, bool) or not isinstance(size, (int, float)):
+        return None, "bloco[%d].size_mb tem de ser numero, recebido %r" % (
+            indice, size)
+    if size <= 0:
+        return None, "bloco[%d].size_mb tem de ser > 0, recebido %r" % (
+            indice, size)
+
+    tier = item.get("tier")
+    if tier not in TIERS:
+        return None, "bloco[%d].tier tem de ser %s, recebido %r" % (
+            indice, TIERS, tier)
+
+    heat = item.get("heat", 0)
+    if isinstance(heat, bool) or not isinstance(heat, (int, float)):
+        return None, "bloco[%d].heat tem de ser numero, recebido %r" % (
+            indice, heat)
+    if heat < 0:
+        return None, "bloco[%d].heat tem de ser >= 0, recebido %r" % (
+            indice, heat)
+
+    pinned = item.get("pinned", False)
+    if not isinstance(pinned, bool):
+        return None, "bloco[%d].pinned tem de ser booleano, recebido %r" % (
+            indice, pinned)
+
+    return {"id": id_, "size_mb": int(size), "tier": tier,
+            "heat": float(heat), "pinned": pinned}, None
+
+
+def _validar_capacidades(cap):
+    """Valida o dict opcional de capacidades. Devolve (dict ou None,
+    None) ou (None, mensagem)."""
+    if cap is None:
+        return None, None
+    if not isinstance(cap, dict):
+        return None, "capacidades tem de ser objeto ou ausente"
+    limpo = {}
+    for tier, valor in cap.items():
+        if tier not in TIERS:
+            return None, ("capacidades tem chave de tier desconhecida: %r "
+                          "(validos: %s)" % (tier, TIERS))
+        if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+            return None, "capacidades[%r] tem de ser numero, recebido %r" % (
+                tier, valor)
+        if valor < 0:
+            return None, "capacidades[%r] tem de ser >= 0, recebido %r" % (
+                tier, valor)
+        limpo[tier] = valor
+    return limpo, None
+
+
+def _ler_corpo(handler):
+    """Le e decodifica o corpo de um POST. Devolve (objeto, None) ou
+    (None, mensagem) se for JSON invalido ou nao for objeto."""
+    n = int(handler.headers.get("Content-Length") or 0)
+    bruto = handler.rfile.read(n) if n > 0 else b""
+    try:
+        corpo = json.loads(bruto.decode("utf-8"))
+    except Exception as exc:
+        return None, "JSON invalido: %s" % exc
+    if not isinstance(corpo, dict):
+        return None, "corpo tem de ser objeto"
+    return corpo, None
+
+
 class APIHandler(BaseHTTPRequestHandler):
     """Minimal localhost REST API."""
 
@@ -227,6 +322,12 @@ class APIHandler(BaseHTTPRequestHandler):
                 "total_capacity_mb": TOTAL_CAPACITY_MB,
             })
 
+        elif path == "/placements":
+            with _placements_lock:
+                copia = {app: dict(r) for app, r in _placements.items()}
+            self._send(200, {"ok": True, "count": len(copia),
+                             "placements": copia})
+
         elif path == "/status":
             snap = _monitor.snapshot()
             free_total = sum(p["free_mb"] for p in snap.values())
@@ -250,6 +351,12 @@ class APIHandler(BaseHTTPRequestHandler):
 
         elif path == "/transport-test":
             self._transport_test()
+
+        elif path == "/plan":
+            self._plan()
+
+        elif path == "/report-placement":
+            self._report_placement()
 
         else:
             self._send(404, {"error": "not found", "path": path})
@@ -306,6 +413,108 @@ class APIHandler(BaseHTTPRequestHandler):
             self._send(400, {"ok": False, "erro": str(exc)})
         finally:
             _transport_lock.release()
+
+    def _plan(self):
+        """POST /plan: plano Strata sem executar migracao nenhuma.
+
+        So o coordenador (camada 2): recebe a lista de blocos e as
+        capacidades, valida tudo e devolve o plano de
+        umc_strata.plan_placement. Nao aceita tensores nem caminhos
+        de ficheiros: quem move e o processo dono dos tensores,
+        atraves de src/umc_client.py, nunca este servico."""
+        corpo, erro = _ler_corpo(self)
+        if corpo is None:
+            log.error("/plan: %s", erro)
+            self._send(400, {"ok": False, "erro": erro})
+            return
+
+        blocos_brutos = corpo.get("blocos")
+        if not isinstance(blocos_brutos, list) or not blocos_brutos:
+            msg = ("bloco 'blocos' tem de ser lista nao vazia, recebido %r"
+                   % (blocos_brutos,))
+            log.error("/plan: %s", msg)
+            self._send(400, {"ok": False, "erro": msg})
+            return
+        if len(blocos_brutos) > PLANS_MAX_BLOCOS:
+            msg = ("blocos acima do maximo de %d, recebido %d"
+                   % (PLANS_MAX_BLOCOS, len(blocos_brutos)))
+            log.error("/plan: %s", msg)
+            self._send(400, {"ok": False, "erro": msg})
+            return
+
+        blocos = []
+        vistos = set()
+        for i, item in enumerate(blocos_brutos):
+            limpo, erro = _validar_bloco(item, i)
+            if limpo is None:
+                log.error("/plan: %s", erro)
+                self._send(400, {"ok": False, "erro": erro})
+                return
+            if limpo["id"] in vistos:
+                msg = "bloco[%d].id duplicado: %r" % (i, limpo["id"])
+                log.error("/plan: %s", msg)
+                self._send(400, {"ok": False, "erro": msg})
+                return
+            vistos.add(limpo["id"])
+            blocos.append(limpo)
+
+        capacidades, erro = _validar_capacidades(corpo.get("capacidades"))
+        if capacidades is None and "capacidades" in corpo:
+            log.error("/plan: %s", erro)
+            self._send(400, {"ok": False, "erro": erro})
+            return
+
+        plano = umc_strata.plan_placement(blocos, capacidades)
+        plano["ok"] = True
+        plano["n_blocos"] = len(blocos)
+        self._send(200, plano)
+
+    def _report_placement(self):
+        """POST /report-placement: guarda em memoria o ultimo plano
+        reportado de cada app, com timestamp UTC. Sem persistencia
+        em disco e sem executar nada: e apenas registo, protegido
+        por lock porque o servidor e ThreadingHTTPServer."""
+        corpo, erro = _ler_corpo(self)
+        if corpo is None:
+            log.error("/report-placement: %s", erro)
+            self._send(400, {"ok": False, "erro": erro})
+            return
+
+        app = corpo.get("app")
+        if not isinstance(app, str) or not 1 <= len(app) <= APP_MAX_LEN:
+            msg = ("app tem de ser texto de 1 a %d caracteres, recebido %r"
+                   % (APP_MAX_LEN, app))
+            log.error("/report-placement: %s", msg)
+            self._send(400, {"ok": False, "erro": msg})
+            return
+
+        plano = corpo.get("plano")
+        if not isinstance(plano, dict):
+            msg = "plano tem de ser objeto {id: tier}, recebido %r" % (plano,)
+            log.error("/report-placement: %s", msg)
+            self._send(400, {"ok": False, "erro": msg})
+            return
+
+        for id_, tier in plano.items():
+            if tier not in TIERS:
+                msg = ("plano[%r] tem tier desconhecido: %r (validos: %s)"
+                       % (id_, tier, TIERS))
+                log.error("/report-placement: %s", msg)
+                self._send(400, {"ok": False, "erro": msg})
+                return
+
+        agora = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        with _placements_lock:
+            _placements[app] = {
+                "app": app,
+                "plano": dict(plano),
+                "n_blocos": len(plano),
+                "reportado_utc": agora,
+            }
+        log.info("/report-placement: %s registou %d blocos", app,
+                 len(plano))
+        self._send(200, {"ok": True, "app": app, "n_blocos": len(plano),
+                         "reportado_utc": agora})
 
 
 def run_server():
