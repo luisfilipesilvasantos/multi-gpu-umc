@@ -8,6 +8,7 @@
 # IOError e a fonte fica intacta.
 import hashlib
 import os
+import tempfile
 import time
 from datetime import datetime, timezone
 
@@ -85,3 +86,185 @@ def migrate_tensor(tensor, destino):
     _registrar("OK transporte %s->%s bytes=%d %.0fMiB/s checksum %s"
                % (origem, destino, nbytes, mib_s, checksum))
     return novo, relatorio
+
+
+# ---------------------------------------------------------------------------
+# Fase 10 passo 5 - tier frozen: ficheiro mapeado em disco do projeto.
+#
+# frozen_configurado() devolve o caminho da pasta frozen ou None se
+# UMC_FROZEN_DIR nao esta definido. Sem caminho, o executor continua a
+# recusar frozen como antes. Com caminho, frozen torna-se executavel:
+# migrate_to_frozen() escreve o tensor num ficheiro binario com
+# checksum verificado; descongelar_frozen() le e verifica o ficheiro e
+# devolve o tensor em CPU (ram), sem libertar o ficheiro ate o chamador
+# confirmar que a verificacao passou.
+# ---------------------------------------------------------------------------
+
+def frozen_configurado():
+    """Caminho da pasta frozen, ou None se UMC_FROZEN_DIR nao esta
+    definido ou e vazio. Sem caminho o tier frozen nao e executavel."""
+    caminho = os.environ.get("UMC_FROZEN_DIR", "")
+    if not caminho or not caminho.strip():
+        return None
+    return os.path.abspath(caminho.strip())
+
+
+def _caminho_frozen(blob_id):
+    """Caminho do ficheiro que guarda um blob no tier frozen."""
+    dir_frozen = frozen_configurado()
+    if dir_frozen is None:
+        raise ValueError("frozen nao configurado: UMC_FROZEN_DIR nao "
+                         "esta definido")
+    os.makedirs(dir_frozen, exist_ok=True)
+    return os.path.join(dir_frozen, "%s.umc" % blob_id)
+
+
+def migrate_to_frozen(tensor, blob_id, checksum_esperado=None):
+    """Escreve tensor no ficheiro frozen com checksum verificado.
+
+    Sequencia: checksum da origem -> escrever ficheiro binario ->
+    releitura -> checksum da leitura -> comparar. So depois o
+    chamador pode libertar a fonte. Falha de checksum levanta IOError
+    e o ficheiro e removido; a fonte nunca e tocada.
+
+    Args:
+        tensor: tensor CUDA ou CPU (qualquer device).
+        blob_id: identificador unico do blob (usado como nome de ficheiro).
+        checksum_esperado: SHA-256 esperado (opcional, para verificacao
+            cruzada com o registo de umc_blocks).
+
+    Devolve (caminho, relatorio) onde relatorio e o dict standard do
+    transporte. Levanta IOError se o checksum nao bater.
+
+    Formato do ficheiro: [8 bytes: comprimento do blob_id em UTF-8]
+    [blob_id em UTF-8] [64 bytes: SHA-256 dos dados em hex ASCII]
+    [dados uint8]. """
+    if frozen_configurado() is None:
+        raise ValueError("frozen nao configurado: UMC_FROZEN_DIR "
+                         "nao esta definido")
+    caminho = _caminho_frozen(blob_id)
+    checksum = checksum_tensor(tensor)
+    if checksum_esperado and checksum != checksum_esperado:
+        raise IOError(
+            "checksum_esperado != checksum do tensor: esperado %s "
+            "obtido %s" % (checksum_esperado, checksum))
+
+    dados = tensor.detach().cpu().contiguous().view(
+        torch.uint8).numpy().tobytes()
+    id_bytes = blob_id.encode("utf-8")
+    sha_dados = hashlib.sha256(dados).hexdigest()
+    cabecalho = len(id_bytes).to_bytes(8, "little", signed=False) \
+        + id_bytes + sha_dados.encode("ascii")
+
+    # Escreve atomicamente: ficheiro temporario + os.replace.
+    dir_frozen = os.path.dirname(caminho)
+    fd, tmp = tempfile.mkstemp(prefix=".frozen_tmp_", suffix=".bin",
+                                dir=dir_frozen)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(cabecalho)
+            f.write(dados)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, caminho)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise IOError("escrita do ficheiro frozen falhou: %s" % caminho)
+
+    # Verificar por leitura.
+    TAM_SHA = 64  # hexdigest() da SHA-256 e sempre 64 caracteres ASCII
+    try:
+        with open(caminho, "rb") as f:
+            lido = f.read()
+    except Exception as exc:
+        raise IOError("releitura do ficheiro frozen falhou: %s: %s"
+                      % (caminho, exc))
+    nbytes = len(lido)
+    dados_file = lido[8 + len(blob_id.encode("utf-8")) + TAM_SHA:]
+    checksum_lido = hashlib.sha256(dados_file).hexdigest()
+    if checksum_lido != checksum:
+        try:
+            os.unlink(caminho)
+        except OSError:
+            pass
+        raise IOError(
+            "checksum mismatch frozen: escrito %s lido %s"
+            % (checksum, checksum_lido))
+    relatorio = {
+        "ok": True,
+        "origem": _pool_de(tensor),
+        "destino": "frozen",
+        "bytes": nbytes,
+        "checksum": checksum,
+        "segundos": 0.0,
+        "mib_s": 0,
+        "caminho": caminho,
+        "erro": None,
+    }
+    return caminho, relatorio
+
+
+def descongelar_frozen(blob_id):
+    """Le o ficheiro frozen, verifica o checksum interno e devolve
+    (tensor_cpu, caminho, relatorio).
+
+    O ficheiro NAO e removido aqui: quem chama decide quando apagar.
+    Levanta IOError se o ficheiro nao existe, se o cabecalho esta
+    incompleto, se o blob_id lido nao corresponde ao pedido, ou se o
+    checksum interno (gravado nos primeiros bytes) nao bate com o
+    conteudo.
+
+    Formato do ficheiro: [8 bytes: comprimento do blob_id em UTF-8]
+    [blob_id em UTF-8] [64 bytes: SHA-256 dos dados em hex ASCII]
+    [dados uint8]
+    """
+    caminho = _caminho_frozen(blob_id)
+    if not os.path.exists(caminho):
+        raise IOError("ficheiro frozen nao existe: %s" % caminho)
+
+    with open(caminho, "rb") as f:
+        bruto = f.read()
+
+    TAM_SHA = 64  # hexdigest() da SHA-256 e sempre 64 caracteres ASCII
+    if len(bruto) < 8 + TAM_SHA:
+        raise IOError("ficheiro frozen corrompido (muito curto): %s"
+                      % caminho)
+    len_id = int.from_bytes(bruto[:8], "little", signed=False)
+    if len(bruto) < 8 + len_id + TAM_SHA:
+        raise IOError("ficheiro frozen corrompido (cabecalho incompleto)"
+                      ": %s" % caminho)
+    id_lido = bruto[8:8 + len_id].decode("utf-8", errors="replace")
+    sha_lido = bruto[8 + len_id:8 + len_id + TAM_SHA].decode("ascii",
+                                                               errors="replace")
+    dados = bruto[8 + len_id + TAM_SHA:]
+
+    if id_lido != blob_id:
+        raise IOError(
+            "ficheiro frozen com id errado: esperado %r lido %r"
+            % (blob_id, id_lido))
+
+    sha_dados = hashlib.sha256(dados).hexdigest()
+    if sha_dados != sha_lido:
+        raise IOError(
+            "checksum mismatch ao descongelar %r: gravado %s lido %s"
+            % (blob_id, sha_lido, sha_dados))
+
+    tensor = torch.frombuffer(dados, dtype=torch.uint8).clone()
+    # reconstruir como uint8 e devolver em CPU; o chamador faz .to(device)
+    tensor = tensor.cpu()
+    nbytes = len(dados)
+    relatorio = {
+        "ok": True,
+        "origem": "frozen",
+        "destino": "ram",
+        "bytes": nbytes,
+        "checksum": sha_lido,
+        "segundos": 0.0,
+        "mib_s": 0,
+        "caminho": caminho,
+        "erro": None,
+    }
+    return tensor, caminho, relatorio
