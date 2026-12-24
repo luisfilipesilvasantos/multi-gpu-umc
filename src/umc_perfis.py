@@ -53,6 +53,40 @@ class PerfilInvalido(ValueError):
     """Perfil mal formado. Mensagem explica o campo e o valor."""
 
 
+def _nominal_frozen():
+    """Capacidade nominal do tier frozen em MB.
+
+    Com UMC_FROZEN_DIR configurado, usa o espaco disponivel no
+    filesystem (em MB, trunca a 1 GB para nao exigir validacao de
+    disco). Sem configuracao, devolve 0 — frozen nao e executavel.
+    """
+    import os as _os
+    caminho = _os.environ.get("UMC_FROZEN_DIR", "")
+    if not caminho or not caminho.strip():
+        return 0
+    caminho = caminho.strip()
+    try:
+        usage = _os.statvfs(caminho) if hasattr(_os, "statvfs") else None
+        if usage is None:
+            # Windows: usar shutil.disk_usage
+            import shutil
+            du = shutil.disk_usage(caminho)
+            disponivel = du.free
+        else:
+            disponivel = usage.f_bavail * usage.f_frsize
+        mb = max(0, int(disponivel / (1024 * 1024)))
+        return min(mb, 1024 * 1024)  # caps a 1 TB por seguranca
+    except Exception:
+        return 0
+
+
+def _nominais():
+    """NOMINAIS com frozen actualizado pela configuracao do disco."""
+    base = dict(NOMINAIS)
+    base["frozen"] = _nominal_frozen()
+    return base
+
+
 def _margens(margem_mb):
     """Normaliza a margem de packing para os 4 tiers, em MB."""
     if margem_mb is None:
@@ -76,9 +110,10 @@ def _margens(margem_mb):
 def capacidade_util(margem_mb=None):
     """Capacidades reais usaveis: nominal - margem de packing."""
     margens = _margens(margem_mb)
+    noms = _nominais()
     util = {}
     for tier in ORDEM_TIERS:
-        util[tier] = max(0, NOMINAIS[tier] - margens[tier])
+        util[tier] = max(0, noms[tier] - margens[tier])
     return util
 
 
@@ -106,12 +141,13 @@ def _validar_quota_tier(tier, valor, margens):
     if valor < 0:
         raise PerfilInvalido("quota negativa em quotas_mb[%r]: %r"
                              % (tier, valor))
-    util = max(0, NOMINAIS[tier] - margens[tier])
+    noms = _nominais()
+    util = max(0, noms[tier] - margens[tier])
     if valor > util:
         raise PerfilInvalido(
             "quota acima da capacidade util de %s: %d MB pedido, "
             "util = %d MB (nominal %d menos margem %d)"
-            % (tier, valor, util, NOMINAIS[tier], margens[tier]))
+            % (tier, valor, util, noms[tier], margens[tier]))
 
 
 def _validar_perfil(nome, perfil, margens):
@@ -217,10 +253,11 @@ def perfil(documento, nome, margem_mb=None):
 
 
 def capacidades_do_perfil(perfil_validado, margem_mb=None):
-    """Capacidades a usar no plan(): quota do perfil, com frozen=0.
+    """Capacidades a usar no plan(): quota do perfil para cada tier.
 
-    As quotas do perfil sao os maximos; o tier frozen fica 0 porque
-    o plano so o usa para overflow declarado.
+    frozen usa a quota declarada no perfil (validada contra a
+    capacidade do disco em _nominal_frozen). Se o perfil nao declara
+    frozen, devolve 0 como antes.
     """
     quotas = perfil_validado["quotas_mb"]
     return {tier: quotas.get(tier, 0) for tier in ORDEM_TIERS}
