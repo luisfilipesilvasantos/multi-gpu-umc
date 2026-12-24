@@ -2,7 +2,8 @@
 
 **Data:** 2026-12-24
 **Estado:** Concluído — compila e liga, não instalado
-**Commit:** `090f9d3` (push em `main`)
+**Commits:** `090f9d3` + `5296d24` em `main`
+**DLL:** `umc_vgpu_driver.dll` = 138240 bytes
 
 ---
 
@@ -132,6 +133,15 @@ Com o ponto de restauro criado, a instalação controlada seria:
 6. **Reverter tudo** se falhar — test-signing off, driver removido, restaurar ponto
 
 Se algo falhar, o ponto de restauro permite voltar atrás sem reinstalar Windows.
+
+**Regras permanentes para esta fase:**
+- Micro-tarefas: um passo proven por sessão
+- Grep antes de ler ficheiros grandes do Windows
+- Números de aceitação explícitos em cada verificação
+- Parar antes de push sem ordem do Luis
+- Nunca mexer no driver NVIDIA 621.47
+- `nvidia-smi` funciona ao contrário do esperado — confirmar sempre com `torch.cuda.get_device_name(i)`
+- cuda:0 = RTX 5060 Ti, cuda:1 = RTX 3060
 
 ---
 
