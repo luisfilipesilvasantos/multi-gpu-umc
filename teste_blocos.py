@@ -11,7 +11,7 @@ import umc_blocks as ub
 
 CAMPOS = {
     "id", "size_mb", "tier", "heat", "acessos",
-    "ultimo_acesso", "checksum", "pinned",
+    "ultimo_acesso", "checksum", "pinned", "fase", "expert",
 }
 
 # 4 blocos sinteticos

@@ -19,6 +19,41 @@ checksum antes de libertar a fonte.
 ORDEM_TIERS = ("gpu0", "gpu1", "ram", "frozen")
 
 
+def tier_inicial(size_mb, heat, capacidades_mb, uso=None,
+                 frozen_disponivel=True):
+    """Tier inicial para um bloco novo, pelo plano Strata.
+
+    Em vez de nascer sempre em RAM e migrar depois, o cliente
+    pergunta aqui qual e o tier mais quente com espaco. Regras:
+    - heat alto (>= 1.0) tenta primeiro os tiers de GPU;
+    - heat baixo vai directo para RAM (frio nao justifica GPU);
+    - gpu0 > gpu1 > ram, sempre o mais quente com espaco;
+    - sem espaco em nenhum tier: "frozen" se configurado, senao
+      "ram" (o bloqueador decide se recusa).
+
+    uso: dict {tier: MB} ja ocupado, opcional. Se None, assume
+    0 em todos os tiers (bloco isolado).
+
+    Devolve (tier, overflow): overflow=True se o bloco nao coube
+    em nenhum tier e foi marcado para frozen/ram com overflow.
+    """
+    if uso is None:
+        uso = {tier: 0 for tier in ORDEM_TIERS}
+    cap = {tier: int(capacidades_mb.get(tier, 0)) for tier in ORDEM_TIERS}
+
+    # Heat alto: comeca pelos tiers de GPU. Heat baixo: salta GPUs.
+    ordem = ["gpu0", "gpu1", "ram"] if heat >= 1.0 else ["ram"]
+
+    for tier in ordem:
+        if uso.get(tier, 0) + size_mb <= cap.get(tier, 0):
+            return tier, False
+
+    # Sem espaco nos tiers quentes: frozen se configurado, senao ram.
+    if frozen_disponivel:
+        return "frozen", True
+    return "ram", True
+
+
 def plan_placement(blocos, capacidades_mb):
     livre = {tier: int(capacidades_mb.get(tier, 0)) for tier in ORDEM_TIERS}
     plano = {}

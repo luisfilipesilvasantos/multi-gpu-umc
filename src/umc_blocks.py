@@ -12,14 +12,22 @@ TIERS = ("gpu0", "gpu1", "ram", "frozen")
 _blocks = {}
 
 
-def register(id, size_mb, tier, checksum=None, pinned=False):
-    """Regista um bloco novo. Recusa id duplicado e size_mb <= 0."""
+def register(id, size_mb, tier, checksum=None, pinned=False,
+             fase=None, expert=None):
+    """Regista um bloco novo. Recusa id duplicado e size_mb <= 0.
+
+    fase e expert sao tags opcionais (texto ou None). Se fornecidas,
+    devem ser strings; valores nao-string e nao-None levantam ValueError.
+    """
     if id in _blocks:
         raise ValueError("id duplicado: %r" % (id,))
     if size_mb <= 0:
         raise ValueError("size_mb tem de ser > 0: %r" % (size_mb,))
     if tier not in TIERS:
         raise ValueError("tier invalido: %r (validos: %s)" % (tier, TIERS))
+    for nome, valor in (("fase", fase), ("expert", expert)):
+        if valor is not None and not isinstance(valor, str):
+            raise ValueError("%s tem de ser texto ou None: %r" % (nome, valor))
     bloco = {
         "id": id,
         "size_mb": int(size_mb),
@@ -29,6 +37,8 @@ def register(id, size_mb, tier, checksum=None, pinned=False):
         "ultimo_acesso": 0.0,
         "checksum": checksum,
         "pinned": bool(pinned),
+        "fase": fase,
+        "expert": expert,
     }
     _blocks[id] = bloco
     return dict(bloco)
@@ -80,3 +90,19 @@ def snapshot():
     blocos = [dict(b) for b in _blocks.values()]
     blocos.sort(key=lambda b: (-b["heat"], b["id"]))
     return blocos
+
+
+def blocos_da_fase(fase):
+    """Ids dos blocos registados com a tag fase igual a fase.
+    Devolve lista ordenada por id. Fase None nao e aceite como filtro."""
+    if fase is None:
+        raise ValueError("fase nao pode ser None em blocos_da_fase()")
+    return sorted(id for id, b in _blocks.items() if b.get("fase") == fase)
+
+
+def blocos_do_expert(expert):
+    """Ids dos blocos registados com a tag expert igual a expert.
+    Devolve lista ordenada por id. Expert None nao e aceite como filtro."""
+    if expert is None:
+        raise ValueError("expert nao pode ser None em blocos_do_expert()")
+    return sorted(id for id, b in _blocks.items() if b.get("expert") == expert)
