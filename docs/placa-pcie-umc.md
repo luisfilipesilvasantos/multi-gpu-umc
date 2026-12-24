@@ -103,3 +103,7 @@ declarativos, journal atomico e tier frozen, provados nas Fases
 torna fisica a mesma experiencia: um pool unico gerido, como um
 DGX Spark em experiencia, sem prometer velocidade uniforme.
 Capacidade soma; velocidade nao.
+
+## Especificacao UMC-MA64
+
+Especificacao tecnica consolidada da placa (arquitetura B, 64 GB DDR4, PCIe Gen3 x8), documento preliminar de engenharia, nao pronto para fabricacao: [UMC-MA64-especificacao-tecnica.md](UMC-MA64-especificacao-tecnica.md).
