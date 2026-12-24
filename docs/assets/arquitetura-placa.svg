@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" font-family="Segoe UI, Arial, sans-serif">
+<rect width="920" height="420" fill="#0d1526"/>
+<text x="460" y="38" fill="#e8eefc" font-size="24" font-weight="700" text-anchor="middle">UMC PCIe Memory Accelerator - Arquitetura</text>
+<g font-size="16" text-anchor="middle">
+<rect x="40" y="90" width="250" height="120" rx="12" fill="#16233f" stroke="#3d6bd8" stroke-width="2"/>
+<text x="165" y="125" fill="#e8eefc" font-weight="700">Windows 11 PC</text>
+<text x="165" y="152" fill="#a9bce0">Ryzen 9 5950X - B450</text>
+<text x="165" y="176" fill="#a9bce0">UMC gestor + driver KMDF</text>
+<rect x="40" y="250" width="250" height="110" rx="12" fill="#16233f" stroke="#3d6bd8" stroke-width="2"/>
+<text x="165" y="285" fill="#e8eefc" font-weight="700">RTX 5060 Ti 16 GB</text>
+<text x="165" y="312" fill="#a9bce0">cuda:0 - tier quente</text>
+<text x="165" y="336" fill="#a9bce0">RTX 3060 12 GB - cuda:1</text>
+<rect x="390" y="90" width="200" height="270" rx="12" fill="#1b2b4d" stroke="#e0a63d" stroke-width="2"/>
+<text x="490" y="125" fill="#ffe1a8" font-weight="700">Placa PCIe UMC</text>
+<text x="490" y="158" fill="#e8eefc">FPGA Kintex UltraScale+</text>
+<text x="490" y="186" fill="#a9bce0">PCIe Gen3 x8</text>
+<text x="490" y="214" fill="#a9bce0">DMA + BAR + MSI-X</text>
+<text x="490" y="242" fill="#a9bce0">Indice de blocos</text>
+<text x="490" y="270" fill="#a9bce0">SHA-256 por bloco</text>
+<text x="490" y="298" fill="#a9bce0">Heat e prioridades</text>
+<rect x="680" y="90" width="200" height="120" rx="12" fill="#16233f" stroke="#3dd88a" stroke-width="2"/>
+<text x="780" y="130" fill="#e8eefc" font-weight="700">DDR4 32 GB</text>
+<text x="780" y="158" fill="#a9bce0">memoria da placa</text>
+<text x="780" y="182" fill="#a9bce0">expansao 64 GB</text>
+<rect x="680" y="250" width="200" height="110" rx="12" fill="#16233f" stroke="#8a94a8" stroke-width="2"/>
+<text x="780" y="290" fill="#e8eefc" font-weight="700">RAM 32 GB + Frozen</text>
+<text x="780" y="318" fill="#a9bce0">pool do sistema</text>
+<text x="780" y="342" fill="#a9bce0">disco emergencia</text>
+</g>
+<g stroke="#7fa6e8" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M290 150 H390"/><path d="M390 300 H290"/><path d="M590 150 H680"/><path d="M680 300 H590"/>
+</g>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#7fa6e8"/></marker></defs>
+<text x="460" y="398" fill="#8a94a8" font-size="14" text-anchor="middle">Conceito UMC - nada construido ou instalado. Capacidade soma; velocidade nao.</text>
+</svg>

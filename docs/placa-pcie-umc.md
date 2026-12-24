@@ -7,6 +7,8 @@ depois do gestor em software estar provado.
 
 ## Ideia
 
+![Arquitetura da placa PCIe UMC](assets/arquitetura-placa.svg)
+
 Placa PCIe com memoria propria (32-64 GB DDR), controlador FPGA e
 interface PCIe, reconhecida pelo Windows 11 como dispositivo
 independente com driver proprio. O UMC e o firmware/gestor: indice
@@ -20,6 +22,8 @@ Hierarquia de tiers:
 2. RAM do computador (32 GB do pool)
 3. Memoria da placa PCIe UMC (32-64 GB)
 4. Frozen em disco (emergencia)
+
+![Prioridade dos tiers UMC](assets/tiers.svg)
 
 ## Porque nao CXL neste PC
 

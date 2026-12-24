@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" font-family="Segoe UI, Arial, sans-serif">
+<rect width="920" height="360" fill="#0d1526"/>
+<text x="460" y="38" fill="#e8eefc" font-size="24" font-weight="700" text-anchor="middle">UMC - Prioridade dos Tiers</text>
+<g font-size="17">
+<rect x="80" y="70" width="760" height="44" rx="8" fill="#d84a3d"/><text x="105" y="98" fill="#fff" font-weight="700">Tier 0 - RTX 5060 Ti 16 GB - parte mais quente do modelo</text>
+<rect x="130" y="122" width="710" height="44" rx="8" fill="#e07b3d"/><text x="155" y="150" fill="#fff" font-weight="700">Tier 1 - RTX 3060 12 GB - residencia longa</text>
+<rect x="180" y="174" width="660" height="44" rx="8" fill="#3d6bd8"/><text x="205" y="202" fill="#fff" font-weight="700">Tier 2 - RAM 32 GB do pool</text>
+<rect x="230" y="226" width="610" height="44" rx="8" fill="#3dd88a"/><text x="255" y="254" fill="#06281a" font-weight="700">Tier 3 - Placa PCIe UMC 32-64 GB</text>
+<rect x="280" y="278" width="560" height="44" rx="8" fill="#8a94a8"/><text x="305" y="306" fill="#101623" font-weight="700">Tier 4 - Frozen em disco - emergencia</text>
+</g>
+</svg>
