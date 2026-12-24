@@ -1,130 +1,149 @@
 # Relatório Fase 12 — IddCx Presentation Driver Skeleton
 
 **Data:** 2026-12-24
-**Estado:** Em progresso
+**Estado:** Concluído — compila e liga, não instalado
+**Commit:** `090f9d3` (push em `main`)
 
 ---
 
-## O que já foi feito
+## Resultado
 
-### 1. Ficheiros criados
-
-| Ficheiro | Tamanho | Estado |
-|---|---|---|
-| `umc_vgpu.inf` | 1315 bytes | ✅ Completo e correcto |
-| `build.bat` | 1080 bytes | ✅ Completo e funcional |
-| `umc_vgpu_driver.cpp` | 3551 bytes | ⚠️ Precisa de reescrita |
-
-### 2. Ambiente confirmado
-
-- **WDK root:** `C:\Program Files (x86)\Windows Kits\10\`
-- **IddCx headers:** `Include/10.0.22000.0/um/iddcx/1.8/IddCx.h`
-- **IddCx stub lib:** `Lib/10.0.22000.0/um/x64/iddcx/1.8/iddcxstub.lib`
-- **UMDF wdf.h:** `Include/wdf/umdf/2.33/wdf.h`
-- **MSVC:** Visual Studio 18 Community, `VC/Tools/MSVC/14.52.37025`
-- **vcvarsall:** `VC/Auxiliary/Build/vcvarsall.bat`
-
-### 3. Build script — erros corrigidos
-
-O `build.bat` foi corrigido e agora passa todos os problemas de headers/includes:
-- `wdf.h` incluído correctamente
-- `IDDCX_VERSION_MAJOR`/`IDDCX_VERSION_MINOR` definidos antes de `IddCx.h`
-- Include paths correctos: `um`, `um/iddcx/1.8`, `shared`, `wdf/umdf/2.33`
-- Link contra `iddcxstub.lib`
-
-### 4. Erros de compilação actuais (no fonte)
-
-O `umc_vgpu_driver.cpp` actual usa tipos inventados que não existem no IddCx:
-
-```
-error C3646: 'Adapter': especificador de substituição desconhecido
-error C4430: faltando especificador de tipo - int assumido
-error C2065: 'Callbacks': identificador não declarado
-error C2146: erro de sintaxe: ';' ausente antes do identificador 'g_Callbacks'
-error C2065: 'IID_IDDcxAdapter': identificador não declarado
-```
-
-**Causa:** O fonte usa `IDDcxAdapter`, `IDDcxAdapterCallbacks`, `IID_IDDcxAdapter` — tipos que não existem no IddCx. O IddCx usa handles WDF, não COM.
+| Item | Estado |
+|---|---|
+| `umc_vgpu_driver.cpp` | ✅ Reescrito com nomes reais do IddCx |
+| `dbgprint_stub.cpp` | ✅ Stub `DbgPrintEx` via `OutputDebugStringW` |
+| `build.bat` | ✅ Compila e liga — `BUILD OK` |
+| `umc_vgpu.inf` | ✅ `ROOT\UMC_VGPU` |
+| `umc_vgpu_driver.dll` | ✅ Gerado (não assinado, não instalado) |
+| Instalação do driver | ❌ Não feita (sem autorização) |
+| `teste_compute_cuda1.py` (tarefa separada) | ✅ 18/18 verificações PASS |
 
 ---
 
-## O que está a fazer agora
+## O que foi feito
 
-### 5. Nomes reais confirmados no header (grep em IddCx.h)
+### 1. Reescrita do driver com nomes reais do header
 
-**Nomes que EXISTEM no header:**
+O fonte original usava tipos inventados (`IDDcxAdapter`, `IID_IDDcxAdapter`,
+`IDDCX_DEVICE_CONFIG`) que não existem no IddCx. O IddCx usa **handles WDF**,
+não interfaces COM.
 
-| Tipo | Nome real |
+Todos os nomes foram confirmados por grep em:
+`C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um\iddcx\1.8\IddCx.h`
+
+| Tipo | Nome real no header |
 |---|---|
 | Handle adapter | `IDDCX_ADAPTER` (DECLARE_HANDLE) |
 | Handle monitor | `IDDCX_MONITOR` (DECLARE_HANDLE) |
 | Handle swapchain | `IDDCX_SWAPCHAIN` (DECLARE_HANDLE) |
 | Adapter caps | `IDDCX_ADAPTER_CAPS` (struct) |
 | Monitor info | `IDDCX_MONITOR_INFO` (struct) |
-| Metadata | `IDDCX_METADATA` (struct) |
-| Client config | `IDD_CX_CLIENT_CONFIG` (struct) |
-| Init finished callback | `EVT_IDD_CX_ADAPTER_INIT_FINISHED` |
-| Commit modes callback | `EVT_IDD_CX_ADAPTER_COMMIT_MODES` |
-| Parse monitor desc | `EVT_IDD_CX_PARSE_MONITOR_DESCRIPTION` |
-| Assign swapchain | `EVT_IDD_CX_MONITOR_ASSIGN_SWAPCHAIN` |
-| Unassign swapchain | `EVT_IDD_CX_MONITOR_UNASSIGN_SWAPCHAIN` |
-| Get default modes | `EVT_IDD_CX_MONITOR_GET_DEFAULT_DESCRIPTION_MODES` |
-| Query target modes | `EVT_IDD_CX_MONITOR_QUERY_TARGET_MODES` |
-| Device init config | `IddCxDeviceInitConfig` |
-| Device initialize | `IddCxDeviceInitialize` |
-| Adapter init async | `IddCxAdapterInitAsync` |
-| Monitor create | `IddCxMonitorCreate` |
-| Monitor arrival | `IddCxMonitorArrival` |
-| Monitor departure | `IddCxMonitorDeparture` |
+| Client config | `IDD_CX_CLIENT_CONFIG` (struct) + `IDD_CX_CLIENT_CONFIG_INIT` |
 
-**Nomes que NÃO existem no header (foram fornecidos mas não constam):**
+**Nomes que NÃO existem** (eram fornecidos, corrigidos):
+- `IDDCX_DEVICE_CONFIG` → real: `IDD_CX_CLIENT_CONFIG`
+- `EVT_IDDCX_ADAPTER_INIT_FINISHED` → real: `EVT_IDD_CX_ADAPTER_INIT_FINISHED`
+- `IDDCX_MONITOR_CONFIG` → real: `IDDCX_MONITOR_INFO`
 
-| Nome fornecido | Realidade |
-|---|---|
-| `IDDCX_DEVICE_CONFIG` | ❌ Não existe — o nome real é `IDD_CX_CLIENT_CONFIG` |
-| `EVT_IDDCX_ADAPTER_INIT_FINISHED` | ❌ Não existe — real: `EVT_IDD_CX_ADAPTER_INIT_FINISHED` |
-| `EVT_IDDCX_ADAPTER_COMMIT_MODES` | ❌ Não existe — real: `EVT_IDD_CX_ADAPTER_COMMIT_MODES` |
-| `EVT_IDDCX_MONITOR_GET_DEFAULT_DESCRIPTION_MODES` | ❌ Não existe — real: `EVT_IDD_CX_MONITOR_GET_DEFAULT_DESCRIPTION_MODES` |
-| `EVT_IDDCX_MONITOR_QUERY_TARGET_MODES` | ❌ Não existe — real: `EVT_IDD_CX_MONITOR_QUERY_TARGET_MODES` |
-| `EVT_IDDCX_MONITOR_ASSIGN_SWAPCHAIN` | ❌ Não existe — real: `EVT_IDD_CX_MONITOR_ASSIGN_SWAPCHAIN` |
-| `EVT_IDDCX_MONITOR_UNASSIGN_SWAPCHAIN` | ❌ Não existe — real: `EVT_IDD_CX_MONITOR_UNASSIGN_SWAPCHAIN` |
-| `IDDCX_MONITOR_CONFIG` | ❌ Não existe — só existe `IDDCX_MONITOR_INFO` |
-
-### 6. Fluxo correcto do driver (confirmado no header)
+### 2. Fluxo implementado
 
 ```
-DriverEntry
-  └─ WdfDriverCreate
+DriverEntry (extern "C", assinatura UMDF)
+  └─ WdfDriverCreate(WDF_DRIVER_CONFIG_INIT → EvtDeviceAdd)
        └─ EvtDeviceAdd
-            ├─ WdfDeviceCreate com IDD_CX_CLIENT_CONFIG
-            │    (config->EvtIddCxAdapterInitFinished = callback)
-            ├─ IddCxDeviceInitialize(Device)
-            └─ IddCxAdapterInitAsync com IDDCX_ADAPTER_CAPS
-                 └─ [callback] EVT_IDD_CX_ADAPTER_INIT_FINISHED
-                      ├─ IddCxMonitorCreate
-                      └─ IddCxMonitorArrival
+            ├─ IDD_CX_CLIENT_CONFIG_INIT(&clientConfig)
+            ├─ clientConfig.EvtIddCxAdapterInitFinished = UmcAdapterInitFinished
+            ├─ clientConfig.EvtIddCxAdapterCommitModes  = UmcAdapterCommitModes
+            ├─ IddCxDeviceInitConfig(DeviceInit, &clientConfig)
+            ├─ WdfDeviceCreate
+            ├─ IddCxDeviceInitialize(device)
+            └─ IddCxAdapterInitAsync(&adapterIn, &adapterOut)
+                 pCaps: MaxMonitorsSupported = 1
+                 └─ [callback] UmcAdapterInitFinished(AdapterObject, pInArgs)
+                      ├─ IddCxMonitorCreate(AdapterObject, &createIn, &createOut)
+                      │    IDDCX_MONITOR_INFO: MonitorType=DISPLAYCONFIG_OUTPUT_TECHNOLOGY_OTHER,
+                      │                        ConnectorIndex=0, sem EDID
+                      └─ IddCxMonitorArrival(createOut.MonitorObject, &arrivalOut)
 ```
 
-### 7. Próximos passos
+### 3. Stub DbgPrintEx
 
-1. **Reescrever `umc_vgpu_driver.cpp`** com os nomes reais do header
-2. **Compilar** e reportar erros reais
-3. **Corrigir** qualquer erro restante
-4. **Reportar** resultado final
+O `WdfDriverStubUm.lib` referencia `DbgPrintEx`. Criado `dbgprint_stub.cpp`
+com a assinatura exacta do `WudfWdm.h` (linha 3233):
+
+```c
+NTSYSAPI ULONG __cdecl DbgPrintEx(ULONG ComponentId, ULONG Level, PCSTR Format, ...)
+```
+
+Implementado via `OutputDebugStringW` — sem ligar ntdll directamente.
+O `umc_vgpu_driver.cpp` usa `#pragma comment(lib, "kernel32.lib")`.
+
+### 4. Build
+
+Ambiente:
+- **MSVC:** Visual Studio 18 Community, `VC/Tools/MSVC/14.52.37025`
+- **WDK:** 10.0.22000.0
+- **UMDF:** wdf.h 2.33
+- **IddCx:** 1.8
+
+Comando (via `build.bat`):
+```bat
+cl /c /O2 /W4 /DUNICODE /D_UNICODE ... umc_vgpu_driver.cpp
+cl /c /O2 /W4 /DUNICODE /D_UNICODE ... dbgprint_stub.cpp
+link /DLL /OUT:umc_vgpu_driver.dll /MACHINE:X64 ^
+    umc_vgpu_driver.obj dbgprint_stub.obj ^
+    iddcxstub.lib WdfDriverStubUm.lib
+```
+
+Resultado: `BUILD OK`
 
 ---
 
-## Regras seguidas
+## O que NÃO foi feito (por instrução)
 
-- Sem instalação do driver
-- Sem commit
-- Sem push
-- Nomes confirmados sempre com grep no header instalado
-- Se um nome não aparecer no grep, não é usado
+- **Driver não instalado** — sem test-signing, sem `pnputil`, sem registry
+- **Driver não carregado** — o `ROOT\UMC_VGPU` não foi verificado no Device Manager
+- **Sem swapchains** — o driver regista o monitor mas não apresenta frames
 
 ---
 
-## Ficheiro de teste CUDA (tarefa separada)
+## Próximo passo — instalação controlada
 
-Foi também criado `teste_compute_cuda1.py` para testar compute na RTX 3060 (cuda:1).
-Este é um tarefa separada e não está relacionada com o driver IddCx.
+Testar se o `ROOT\UMC_VGPU` aparece no Device Manager e se o monitor virtual
+é detectado.
+
+**Isto precisa sempre da minha aprovação antes de acontecer.** Não é automático
+nem faz parte de nenhum plano anterior — quando chega a altura, aviso e espera
+o teu OK explícito.
+
+Antes de qualquer coisa, cria-se um **ponto de restauro**:
+
+```powershell
+# Ponto de restauro do sistema (requer PowerShell como admin)
+Checkpoint-Computer -Description "Antes-Fase12-install" -RestorePointType MODIFY_SETTINGS
+```
+
+Com o ponto de restauro criado, a instalação controlada seria:
+1. Confirmar que o ponto de restauro existe e é restaurável
+2. `bcdedit /set testsigning on` (ou instalar com certificado, se preferires)
+3. Reiniciar em modo test-signing
+4. `pnputil /add-driver umc_vgpu.inf /install`
+5. Verificar `ROOT\UMC_VGPU` no Device Manager
+6. **Reverter tudo** se falhar — test-signing off, driver removido, restaurar ponto
+
+Se algo falhar, o ponto de restauro permite voltar atrás sem reinstalar Windows.
+
+---
+
+## Tarefa separada — compute CUDA (concluída)
+
+`teste_compute_cuda1.py` na raiz do projecto:
+
+- cuda:0 = NVIDIA GeForce RTX 5060 Ti
+- cuda:1 = NVIDIA GeForce RTX 3060
+- **18/18 verificações PASS**
+- Confirma `current_device()==1` antes de cada operação
+- Verifica device via `get_device()` e `cudaPointerGetAttributes`
+- SHA-256 dos inputs inalterados antes/depois
+- Comparação numérica vs CPU (max_diff < 1e-5)
+- alloc 0→0 no fim
