@@ -1,3 +1,10 @@
+# Build artefacts
+*.obj
+*.exp
+*.lib
+*.dll
+*.pdb
+
 # Python
 __pycache__/
 *.py[cod]
