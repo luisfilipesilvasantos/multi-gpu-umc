@@ -3,51 +3,77 @@
 ; Sem assinatura, sem instalacao nesta fase.
 
 [Version]
-Signature   = "$Windows NT$"
-Class       = Display
-ClassGuid   = {4d36e968-e325-11ce-bfc1-08002be10318}
-Provider    = %ManufacturerName%
-CatalogFile = umc_vgpu.cat
-DriverVer   = 01/01/2024,1.0.0.0
+PnpLockDown      = 1
+Signature        = "$Windows NT$"
+ClassGUID        = {4D36E968-E325-11CE-BFC1-08002BE10318}
+Class            = Display
+ClassVer         = 2.0
+Provider         = %ManufacturerName%
+CatalogFile      = umc_vgpu.cat
+DriverVer        = 12/25/2026,1.0.0.1
 
 [Manufacturer]
-%ManufacturerName% = Standard,NTamd64
+%ManufacturerName% = Standard,NTamd64.10.0...22000
 
-[Standard.NTamd64]
+[Standard.NTamd64.10.0...22000]
 %DeviceDesc% = UmcVgpu_Install, ROOT\UMC_VGPU
 
-[DestinationDirs]
-DefaultDestDir = 12
-UmcVgpu_CopyFiles = 12
+[SourceDisksFiles]
+umc_vgpu_driver.dll = 1
 
-[UmcVgpu_Install]
-Include = mdmcpq.inf
-Needs   = StandardDisplay
+[SourceDisksNames]
+1 = %DiskName%
+
+; =================== UMDF Device ==================================
 
 [UmcVgpu_Install.NT]
-CopyFiles = UmcVgpu_CopyFiles
+Include     = WUDFRD.inf
+Needs       = WUDFRD.NT
+CopyFiles   = UmcVgpu_CopyFiles
 
-[UmcVgpu_Install.NT.HW]
-AddReg = UmcVgpu_AddReg
+[UmcVgpu_Install.NT.hw]
+Include     = WUDFRD.inf
+Needs       = WUDFRD.NT.HW
+AddReg      = UmcVgpu_HardwareDeviceSettings
+
+[UmcVgpu_HardwareDeviceSettings]
+HKR,, "UpperFilters", %REG_MULTI_SZ%, "IndirectKmd"
+HKR,, "DeviceGroupId", %REG_SZ%, "UMCVgpuGroup"
 
 [UmcVgpu_Install.NT.Services]
-AddService = UmcVgpu, 0x00000002, UmcVgpu_Service
+Include     = WUDFRD.inf
+Needs       = WUDFRD.NT.Services
+AddService  = WUDFRd, 0x000001fa, WUDFRd_ServiceInstall
+
+[WUDFRd_ServiceInstall]
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[UmcVgpu_Install.NT.Wdf]
+UmdfService             = UmcVgpu, UmcVgpu_Install_Service
+UmdfServiceOrder        = UmcVgpu
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+
+[UmcVgpu_Install_Service]
+UmdfLibraryVersion      = 2.23
+ServiceBinary           = %12%\UMDF\umc_vgpu_driver.dll
+UmdfExtensions          = IddCx0102
+
+[DestinationDirs]
+DefaultDestDir      = 12
+UmcVgpu_CopyFiles   = 12,UMDF
 
 [UmcVgpu_CopyFiles]
 umc_vgpu_driver.dll
 
-[UmcVgpu_AddReg]
-HKR,, "UMC_VGPU", 0x00000000
-
-[UmcVgpu_Service]
-DisplayName    = %ServiceDisplayName%
-ServiceType    = 0x00000010   ; SERVICE_USER_MODE_DRIVER
-StartType      = 0x00000003   ; SERVICE_DEMAND_START
-ErrorControl   = 0x00000001   ; SERVICE_ERROR_NORMAL
-LoadOrderGroup = Extended Base
-ServiceBinary  = %12%\umc_vgpu_driver.dll
+; =================== Generic ==================================
 
 [Strings]
-ManufacturerName     = "UMC Project"
-DeviceDesc           = "UMC Virtual GPU"
-ServiceDisplayName   = "UMC Virtual GPU Driver"
+ManufacturerName  = "UMC Project"
+DiskName          = "UMC Virtual GPU Installation Disk"
+DeviceDesc        = "UMC Virtual GPU"
+
+REG_MULTI_SZ      = 0x00010000
+REG_SZ            = 0x00000000
