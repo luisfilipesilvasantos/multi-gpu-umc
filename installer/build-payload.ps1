@@ -47,6 +47,22 @@ if (-Not (Test-Path $srcTool)) {
 Copy-Item $srcTool (Join-Path $Payload ("tools\" + "query_umc_pool.exe"))
 Write-Host "tools/query_umc_pool.exe copiado."
 
+# Compila umc_device.exe com csc Framework64.
+$srcDevice = Join-Path $Raiz "installer\umc_device.cs"
+if (-Not (Test-Path $srcDevice)) {
+    throw "Ficheiro obrigatorio em falta: " + $srcDevice
+}
+$csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+if (-Not (Test-Path $csc)) {
+    throw "csc.exe nao encontrado: " + $csc
+}
+$deviceExe = Join-Path $Payload "tools\umc_device.exe"
+& $csc /nologo /out:$deviceExe $srcDevice
+if ($LASTEXITCODE -ne 0) {
+    throw "csc falhou ao compilar umc_device.cs (exit " + $LASTEXITCODE + ")"
+}
+Write-Host "tools/umc_device.exe compilado."
+
 # --- config.json base ---
 $config = @{
     python_path = ""

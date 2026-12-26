@@ -52,35 +52,26 @@ if (-Not (Test-Path $InfPath)) {
 $pnputilOut = pnputil /add-driver $InfPath /install 2>&1
 Write-Host ("  pnputil: " + ($pnputilOut -join " | "))
 
-# --- 3. Verifica ROOT\UMC_VGPU e aplica update via devcon se necessario ---
+# --- 3. Verifica ROOT\UMC_VGPU e instala/atualiza via umc_device.exe ---
 Write-Host "[3/5] Verificando dispositivo ROOT\UMC_VGPU..."
 
-$devconPath = "C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\devcon.exe"
-if (-Not (Test-Path $devconPath)) {
-    Write-Host "  devcon.exe nao encontrado em " $devconPath ". Tentando PATH..."
-    $devconPath = "devcon"
+$DeviceExe = Join-Path $Dest "tools\umc_device.exe"
+if (-Not (Test-Path $DeviceExe)) {
+    throw "umc_device.exe nao encontrado em: " + $DeviceExe + ". Corre build-payload.ps1 primeiro."
 }
 
-$devconOut = cmd /c "`"$devconPath`" status ""ROOT\UMC_VGPU""" 2>&1
-$devconExit = $LASTEXITCODE
-$devconText = ($devconOut | Out-String)
+$DeviceStatus = & $DeviceExe status 2>&1 | Out-String
+$DeviceStatusExit = $LASTEXITCODE
+$presente = ($DeviceStatus -match "presente")
 
-# devcon status devolve 0 mesmo sem dispositivo; deteCCao so pelo output.
-$presente = ($devconText -match 'ROOT\\DISPLAY' -or $devconText -match 'Driver is running')
-
-if (-not $presente) {
-    Write-Host "  ROOT\UMC_VGPU nao encontrado via devcon. A instalar via devcon..."
-    cmd /c "`"$devconPath`" install ""$InfPath"" ""ROOT\UMC_VGPU""" 2>&1 | Out-Host
-    $devconInstallExit = $LASTEXITCODE
-    if ($devconInstallExit -ne 0) {
-        Write-Host "  AVISO: devcon install devolveu exit code $devconInstallExit"
-    }
+if ($presente) {
+    Write-Host "  ROOT\UMC_VGPU ja presente. Driver actualizado no passo 2."
 } else {
-    Write-Host "  ROOT\UMC_VGPU ja presente. A atualizar..."
-    cmd /c "`"$devconPath`" update ""$InfPath"" ""ROOT\UMC_VGPU""" 2>&1 | Out-Host
-    $devconUpdateExit = $LASTEXITCODE
-    if ($devconUpdateExit -ne 0) {
-        Write-Host "  AVISO: devcon update devolveu exit code $devconUpdateExit"
+    Write-Host "  ROOT\UMC_VGPU ausente. A instalar via umc_device.exe..."
+    & $DeviceExe install $InfPath 2>&1 | Out-Host
+    $DeviceInstallExit = $LASTEXITCODE
+    if ($DeviceInstallExit -ne 0) {
+        Write-Host "  AVISO: umc_device.exe install devolveu exit code $DeviceInstallExit"
     }
 }
 

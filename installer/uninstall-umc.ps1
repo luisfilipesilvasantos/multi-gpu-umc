@@ -36,17 +36,22 @@ if ($procs) {
     Write-Host "  Nenhum processo python do manager a correr."
 }
 
-# --- 2. Disable e remove driver via devcon ---
-Write-Host "[2/4] Desativando e removendo driver..."
+# --- 2. Remove driver via umc_device.exe (pasta instalada ou installer) ---
+Write-Host "[2/4] Removendo driver..."
 
-$devconPath = "C:\Program Files (x86)\Windows Kits\10\Tools\10.0.28000.0\x64\devcon.exe"
-if (-Not (Test-Path $devconPath)) {
-    Write-Host "  devcon.exe nao encontrado em " $devconPath ". Tentando PATH..."
-    $devconPath = "devcon"
+$DeviceExe = Join-Path $Dest "tools\umc_device.exe"
+if (-Not (Test-Path $DeviceExe)) {
+    $ScriptRaiz = Split-Path -Parent $MyInvocation.MyCommand.Path
+    $DeviceExe = Join-Path $ScriptRaiz "umc_device.exe"
+    if (-Not (Test-Path $DeviceExe)) {
+        $DeviceExe = Join-Path $ScriptRaiz "payload\tools\umc_device.exe"
+    }
 }
-
-& $devconPath disable "ROOT\UMC_VGPU" 2>&1 | Out-Host
-& $devconPath remove "ROOT\UMC_VGPU" 2>&1 | Out-Host
+if (Test-Path $DeviceExe) {
+    & $DeviceExe remove 2>&1 | Out-Host
+} else {
+    Write-Host "  umc_device.exe nao encontrado. Salta remove."
+}
 
 # Parse do driver store: guarda oem<numero>.inf; se o bloco tem umc_vgpu.inf,
 # adiciona ao deletar; linha vazia limpa o atual. Sem rotulos Published/Original.
