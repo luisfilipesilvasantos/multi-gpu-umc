@@ -32,9 +32,13 @@ class UmcAppModel:
         if not ps:
             return args, kwargs
         dev = ps[0].device
-        return (tuple(a.to(dev) if torch.is_tensor(a) else a for a in args),
-                {k: v.to(dev) if torch.is_tensor(v) else v
-                 for k, v in kwargs.items()})
+        def move(v):
+            if torch.is_tensor(v): return v.to(dev)
+            if isinstance(v, tuple): return tuple(move(x) for x in v)
+            if isinstance(v, list): return [move(x) for x in v]
+            if isinstance(v, dict): return {k: move(x) for k, x in v.items()}
+            return v
+        return tuple(move(a) for a in args), {k: move(v) for k, v in kwargs.items()}
 
     def aplicar(self, capacidades=None):
         if capacidades:
@@ -55,4 +59,8 @@ class UmcAppModel:
         return rel, {gid: tiers[gid] for gid, _ in self.grupos}
 
     def close(self):
+        for gid, _ in self.grupos:
+            try: umc_blocks.remove(gid)
+            except KeyError: pass
+        self.params = {}
         self.client.close()
