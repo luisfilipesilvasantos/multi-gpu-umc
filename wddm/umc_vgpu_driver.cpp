@@ -224,7 +224,8 @@ static DWORD WINAPI UmcSwapChainThread(LPVOID Context)
                                 UINT rowBytes = mapSub.RowPitch;
                                 UINT patchHeight = (surfaceDesc.Height < kPatchSize)
                                                    ? surfaceDesc.Height : kPatchSize;
-                                UINT patchWidth  = surfaceDesc.Width * 4;
+                                UINT patchWidthPx = (kPatchSize < surfaceDesc.Width) ? kPatchSize : surfaceDesc.Width;
+                                UINT patchWidth   = patchWidthPx * 4;
                                 if (patchWidth > rowBytes) patchWidth = rowBytes;
 
                                 for (UINT y = 0; y < patchHeight; y++) {
