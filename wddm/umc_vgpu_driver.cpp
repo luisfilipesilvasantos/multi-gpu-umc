@@ -458,16 +458,36 @@ UmcMonitorAssignSwapChain(
         return HRESULT_CODE(hr);
     }
 
-    /* Associar a swap chain ao device DXGI (obrigatorio antes de processar). */
+    /* Associar a swap chain ao device DXGI (obrigatorio antes de processar).
+       0x887A0026 (ACCESS_LOST) e transiente: o adapter ainda esta a terminar
+       IddCxAdapterInitAsync. Retry com delay pequeno resolve. */
     IDARG_IN_SWAPCHAINSETDEVICE setDevice = {0};
     setDevice.pDevice = ctx->pDxgiDevice;
-    hr = IddCxSwapChainSetDevice(ctx->SwapChain, &setDevice);
-    if (FAILED(hr)) {
-        UmcLogW(L"[AssignSwapChain] IddCxSwapChainSetDevice failed hr=0x%08X", hr);
-        ctx->pDxgiDevice->Release();
-        WdfObjectDelete((WDFOBJECT)ctx->SwapChain);
-        delete ctx;
-        return HRESULT_CODE(hr);
+
+    const int kMaxRetries = 3;
+    const DWORD kRetryDelayMs = 50;
+
+    for (int attempt = 0; attempt <= kMaxRetries; attempt++) {
+        hr = IddCxSwapChainSetDevice(ctx->SwapChain, &setDevice);
+
+        if (SUCCEEDED(hr)) {
+            if (attempt > 0) {
+                UmcLogW(L"[AssignSwapChain] SetDevice succeeded after %d retries", attempt);
+            }
+            break;
+        }
+
+        if (hr == DXGI_ERROR_ACCESS_LOST && attempt < kMaxRetries) {
+            UmcLogW(L"[AssignSwapChain] SetDevice ACCESS_LOST, retrying in %ums (attempt %d/%d)",
+                    kRetryDelayMs, attempt + 1, kMaxRetries);
+            Sleep(kRetryDelayMs);
+        } else {
+            UmcLogW(L"[AssignSwapChain] IddCxSwapChainSetDevice failed hr=0x%08X", hr);
+            ctx->pDxgiDevice->Release();
+            WdfObjectDelete((WDFOBJECT)ctx->SwapChain);
+            delete ctx;
+            return HRESULT_CODE(hr);
+        }
     }
 
     /* Evento de terminacao e thread de processo de frames —
