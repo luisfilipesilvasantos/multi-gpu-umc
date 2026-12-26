@@ -8,7 +8,7 @@ never to the position in the device list:
 RAM tier:     32 GB (system memory)
 
 Exposes a localhost API for memory pool status and management.
-Logs to logs/umc_service.log.
+Logs to umc_service.log in the directory set by UMC_LOG_DIR env var.
 """
 
 import hashlib
@@ -34,8 +34,13 @@ from umc_blocks import TIERS
 # Paths
 # ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
-LOG_DIR = BASE_DIR / "logs"
-LOG_DIR.mkdir(exist_ok=True)
+_raw_log = os.environ.get("UMC_LOG_DIR") or r"C:\ProgramData\UMC Virtual GPU\logs"
+LOG_DIR = Path(_raw_log)
+try:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+except OSError:
+    LOG_DIR = BASE_DIR / "logs"
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = LOG_DIR / "umc_service.log"
 
 # ---------------------------------------------------------------------------
