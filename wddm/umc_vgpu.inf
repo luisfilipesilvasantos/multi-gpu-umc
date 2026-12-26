@@ -1,5 +1,5 @@
-; UMC Virtual GPU — IddCx presentation driver skeleton
-; ROOT\UMC_VGPU — nao faz compute, so apresenta frames.
+; UMC Virtual GPU ? IddCx presentation driver skeleton
+; ROOT\UMC_VGPU ? nao faz compute, so apresenta frames.
 ; Sem assinatura, sem instalacao nesta fase.
 
 [Version]
@@ -10,7 +10,7 @@ Class            = Display
 ClassVer         = 2.0
 Provider         = %ManufacturerName%
 CatalogFile      = umc_vgpu.cat
-DriverVer        = 12/25/2026,1.0.0.1
+DriverVer        = 12/25/2026,1.0.0.7
 
 [Manufacturer]
 %ManufacturerName% = Standard,NTamd64.10.0...22000
@@ -77,3 +77,9 @@ DeviceDesc        = "UMC Virtual GPU"
 
 REG_MULTI_SZ      = 0x00010000
 REG_SZ            = 0x00000000
+
+
+
+
+
+
