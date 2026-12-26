@@ -20,8 +20,10 @@ ao cliente UMC usam a migracao. A capacidade soma; a velocidade nao.
 - Windows 11, test-signing ligado, Secure Boot desligado.
 - RTX 5060 Ti 16 GB (cuda:0) + RTX 3060 12 GB (cuda:1), driver NVIDIA 621.47.
 - 64 GB RAM; pool usa 32 GB.
-- Python com torch CUDA para manager/testes.
-- Windows Driver Kit (devcon) para criar o dispositivo ROOT\UMC_VGPU.
+- Manager compilado umc_manager.exe (sem Python nem torch em runtime);
+  Python/PyInstaller so para construir o payload. Testes/app cliente
+  usam Python com torch CUDA.
+- Sem devcon: umc_device.exe (SetupAPI) cria/remove ROOT\UMC_VGPU.
 
 Outra configuracao pode funcionar, mas nao esta provada. Os valores
 16384/12288/32768 MB estao fixos no driver 1.0.0.15.
@@ -34,7 +36,8 @@ Outra configuracao pode funcionar, mas nao esta provada. Os valores
    de teste em LocalMachine Root + TrustedPublisher. Isto reduz a
    proteccao de arranque; so faz em maquina tua.
 4. Constroi o payload: `installer\build-payload.ps1`
-   (driver INF/DLL/CAT assinados + manager + query_umc_pool.exe).
+   (driver INF/DLL/CAT assinados + umc_manager.exe + umc_device.exe +
+   query_umc_pool.exe).
 
 ## Instalar
 
@@ -47,7 +50,7 @@ O instalador, como administrador:
 
 - copia para `C:\Program Files\UMC Virtual GPU` (driver/manager/tools);
 - logs em `C:\ProgramData\UMC Virtual GPU\logs`;
-- publica o pacote com pnputil e cria/actualiza ROOT\UMC_VGPU com devcon;
+- publica o pacote com pnputil e cria ROOT\UMC_VGPU com umc_device.exe;
 - cria a tarefa agendada **UMC Manager** (arranque no logon);
 - corre query_umc_pool: deve mostrar total_mb 61440.
 
@@ -98,9 +101,14 @@ o Windows reatribui e a swapchain fica activa. Log do driver:
 - Monitor virtual nao acelera nada sozinho; nao soma VRAM real no
   Task Manager (contadores podem mostrar N/A).
 - Sem assinatura de producao Microsoft/WHQL: test-signing obrigatorio.
-- Instalador depende de devcon (WDK) e Python ja instalados.
-- Inferencia provada em camadas distribuidas e blocos reais de modelo
-  (512 MiB Qwen4), nao um modelo completo a correr pelo UMC.
+- Construir payload depende de PyInstaller e csc (Framework64);
+  instalar/correr nao depende de devcon nem Python. Manager exe nao
+  inclui NVML: pools mostra capacidade certa com available false.
+- Transporte no manager exige torch; sem torch usa cliente/executor.
+- Escala provada: 8 GiB e modelo Qwen4 completo 23,40 GB (88 blocos)
+  migrados sob pressao e reconstruidos com hash igual; app real CLIP
+  ViT-L distribuida GPU/GPU/RAM com logits iguais a referencia CPU.
+  Nao e um LLM completo a gerar tokens pelo UMC.
 - Corrupcao injectada no destino e detectada por checksum e a fonte
   fica intacta; nao e garantia contra todas as falhas de hardware.
 
@@ -108,5 +116,7 @@ o Windows reatribui e a swapchain fica activa. Log do driver:
 
 Pressao manager, app cliente, IOCTL driver-cliente 61440 MB,
 instalador automatico, corrupcao injectada, blocos modelo real,
-inferencia distribuida igual a referencia CPU, desinstalar/reinstalar
-e reboot. Ver historico de commits do repositorio.
+inferencia distribuida igual a referencia CPU, desinstalar/reinstalar,
+reboot, escala 8 GiB, modelo completo 23,40 GB, app CLIP real,
+instalador sem devcon e manager exe sem Python/torch.
+Ver historico de commits do repositorio.
