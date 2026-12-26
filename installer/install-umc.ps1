@@ -93,10 +93,15 @@ $StartBat = Join-Path $Dest "tools\start-manager.bat"
 # Garante que a pasta tools existe.
 New-Item -ItemType Directory -Force (Join-Path $Dest "tools") | Out-Null
 
-# Escreve start-manager.bat com python path resolvido.
+# Escreve start-manager.bat: usa umc_manager.exe se existir, senao python.
+$ManagerExe = Join-Path $Dest "manager\umc_manager.exe"
 $BatContent = "@echo off`r`n" +
-              "cd /d `"$($Dest -replace '\\', '\\')\manager`"`r`n" +
-              "`"$($PythonPath)`" -u umc_service.py >> `"$($LogsBase -replace '\\', '\\')\logs\manager.log`" 2>&1`r`n"
+              "cd /d `"$($Dest -replace '\\', '\\')\manager`"`r`n"
+if (Test-Path $ManagerExe) {
+    $BatContent += "`"$ManagerExe`" >> `"$($LogsBase -replace '\\', '\\')\logs\manager.log`" 2>&1`r`n"
+} else {
+    $BatContent += "`"$($PythonPath)`" -u umc_service.py >> `"$($LogsBase -replace '\\', '\\')\logs\manager.log`" 2>&1`r`n"
+}
 $BatContent | Set-Content -Path $StartBat -Encoding ASCII
 Write-Host ("  start-manager.bat criado em: " + $StartBat)
 

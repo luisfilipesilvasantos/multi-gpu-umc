@@ -23,9 +23,16 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 
-import torch
+try:
+    import torch
+except ImportError:
+    torch = None
 
-import umc_transport
+try:
+    import umc_transport
+except ImportError:
+    umc_transport = None
+
 import umc_strata
 import umc_perfis
 from umc_blocks import TIERS
@@ -207,6 +214,8 @@ def _alloc_apos(destino):
     idx = {"gpu0": 0, "gpu1": 1}.get(destino)
     if idx is None:
         return None
+    if torch is None:
+        return None
     torch.cuda.empty_cache()
     return torch.cuda.memory_allocated(idx) // (1024 * 1024)
 
@@ -214,6 +223,8 @@ def _alloc_apos(destino):
 def _run_transport(size_mib, destino):
     """Gera tensor uint8 de size_mib MiB em cpu, leva a destino e
     volta a ram. Devolve o corpo JSON da resposta (sem 'ok')."""
+    if torch is None or umc_transport is None:
+        raise RuntimeError("transporte indisponivel sem torch no manager; usa cliente/executor")
     tensor = torch.zeros(size_mib * 1024 * 1024, dtype=torch.uint8)
     baseline = _alloc_apos(destino)
 
