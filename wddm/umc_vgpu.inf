@@ -19,7 +19,7 @@ DriverVer        = 12/25/2026,1.0.0.7
 %DeviceDesc% = UmcVgpu_Install, ROOT\UMC_VGPU
 
 [SourceDisksFiles]
-umc_vgpu_driver.dll = 1
+umc_vgpu.dll = 1
 
 [SourceDisksNames]
 1 = %DiskName%
@@ -58,7 +58,7 @@ UmdfKernelModeClientPolicy = AllowKernelModeClients
 
 [UmcVgpu_Install_Service]
 UmdfLibraryVersion      = 2.23
-ServiceBinary           = %12%\UMDF\umc_vgpu_driver.dll
+ServiceBinary           = %12%\UMDF\umc_vgpu.dll
 UmdfExtensions          = IddCx0102
 
 [DestinationDirs]
@@ -66,7 +66,7 @@ DefaultDestDir      = 12
 UmcVgpu_CopyFiles   = 12,UMDF
 
 [UmcVgpu_CopyFiles]
-umc_vgpu_driver.dll
+umc_vgpu.dll
 
 ; =================== Generic ==================================
 
