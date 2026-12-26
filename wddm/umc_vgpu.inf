@@ -10,7 +10,7 @@ Class            = Display
 ClassVer         = 2.0
 Provider         = %ManufacturerName%
 CatalogFile      = umc_vgpu.cat
-DriverVer        = 12/26/2026,1.0.0.13
+DriverVer        = 12/26/2026,1.0.0.15
 
 [Manufacturer]
 %ManufacturerName% = Standard,NTamd64.10.0...22000
@@ -39,6 +39,7 @@ AddReg      = UmcVgpu_HardwareDeviceSettings
 [UmcVgpu_HardwareDeviceSettings]
 HKR,, "UpperFilters", %REG_MULTI_SZ%, "IndirectKmd"
 HKR,, "DeviceGroupId", %REG_SZ%, "UMCVgpuGroup"
+HKR,, "Security", %REG_SECURITY%, "D:P(A;;GA;;;SY)(A;;GA;;;BA)(A;;GA;;;UD)(A;;GR;;;AU)"
 
 [UmcVgpu_Install.NT.Services]
 Include     = WUDFRD.inf
@@ -77,3 +78,4 @@ DeviceDesc        = "UMC Virtual GPU"
 
 REG_MULTI_SZ      = 0x00010000
 REG_SZ            = 0x00000000
+REG_SECURITY      = 0x00000002

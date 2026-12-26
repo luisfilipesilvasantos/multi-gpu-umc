@@ -41,6 +41,20 @@ static const DWORD kModeHeight = 1080;
 static const DWORD kModeVSync  = 60;
 static const DWORD kModeCount  = 1;
 
+/* Fase 17 — IOCTL_UMC_QUERY_POOL: consulta capacidades do pool de memoria. */
+#define IOCTL_UMC_QUERY_POOL CTL_CODE(FILE_DEVICE_UNKNOWN, 0x800, METHOD_BUFFERED, FILE_READ_ACCESS)
+
+/* Interface GUID para WdfDeviceCreateDeviceInterface. */
+#define UMC_DEVICE_INTERFACE_GUID {0xAB5C5DF9, 0x30D1, 0x409D, 0xA0, 0xAC, 0xA6, 0x69, 0xD5, 0x8B, 0x73, 0xBA}
+
+typedef struct _UMC_POOL_QUERY_OUTPUT {
+    ULONG Version;
+    ULONG Gpu0Mb;
+    ULONG Gpu1Mb;
+    ULONG RamMb;
+    ULONG TotalMb;
+} UMC_POOL_QUERY_OUTPUT, *PUMC_POOL_QUERY_OUTPUT;
+
 /* Regista formato/dimensões apenas no primeiro frame. */
 static BOOL g_firstFrameLogged = FALSE;
 
@@ -606,6 +620,59 @@ UmcAdapterCommitModes(
 }
 
 /* ------------------------------------------------------------------ */
+/* Callback: DeviceIoControl — IOCTL_UMC_QUERY_POOL                    */
+/* Devolve capacidades do pool de memoria.                            */
+/* ------------------------------------------------------------------ */
+
+_Use_decl_annotations_
+static VOID NTAPI
+UmcDeviceIoControl(
+    WDFDEVICE Device,
+    WDFREQUEST Request,
+    size_t OutputBufferLength,
+    size_t InputBufferLength,
+    ULONG IoControlCode
+)
+{
+    UNREFERENCED_PARAMETER(Device);
+    UNREFERENCED_PARAMETER(InputBufferLength);
+
+    if (IoControlCode != IOCTL_UMC_QUERY_POOL) {
+        WdfRequestCompleteWithInformation(Request, STATUS_INVALID_DEVICE_REQUEST, 0);
+        return;
+    }
+
+    size_t needed = sizeof(UMC_POOL_QUERY_OUTPUT);
+    if (OutputBufferLength < needed) {
+        WdfRequestCompleteWithInformation(Request, STATUS_BUFFER_TOO_SMALL, needed);
+        return;
+    }
+
+    /* WdfRequestRetrieveOutputBuffer devolve o buffer e o tamanho real. */
+    VOID* rawBuf = NULL;
+    size_t retrievedLength = 0;
+    NTSTATUS status = WdfRequestRetrieveOutputBuffer(
+        Request, needed, &rawBuf, &retrievedLength);
+    PUMC_POOL_QUERY_OUTPUT outBuf = static_cast<PUMC_POOL_QUERY_OUTPUT>(rawBuf);
+    if (!NT_SUCCESS(status)) {
+        UmcLogW(L"[DeviceIoControl] RetrieveOutputBuffer failed 0x%08X", status);
+        WdfRequestCompleteWithInformation(Request, status, 0);
+        return;
+    }
+
+    outBuf->Version  = 1;
+    outBuf->Gpu0Mb   = 16384;
+    outBuf->Gpu1Mb   = 12288;
+    outBuf->RamMb    = 32768;
+    outBuf->TotalMb  = 61440;
+
+    UmcLogW(L"[DeviceIoControl] IOCTL_UMC_QUERY_POOL: v=%u gpu0=%uMB gpu1=%uMB ram=%uMB total=%uMB",
+            outBuf->Version, outBuf->Gpu0Mb, outBuf->Gpu1Mb, outBuf->RamMb, outBuf->TotalMb);
+
+    WdfRequestCompleteWithInformation(Request, STATUS_SUCCESS, needed);
+}
+
+/* ------------------------------------------------------------------ */
 /* Ponto de entrada da DLL                                            */
 /* ------------------------------------------------------------------ */
 
@@ -721,6 +788,7 @@ EvtDeviceAdd(
     clientConfig.EvtIddCxMonitorQueryTargetModes                 = UmcMonitorQueryTargetModes;
     clientConfig.EvtIddCxMonitorAssignSwapChain                  = UmcMonitorAssignSwapChain;
     clientConfig.EvtIddCxMonitorUnassignSwapChain                = UmcMonitorUnassignSwapChain;
+    clientConfig.EvtIddCxDeviceIoControl                         = UmcDeviceIoControl;
 
     UmcLogW(L"[EvtDeviceAdd] entered");
 
@@ -754,6 +822,12 @@ EvtDeviceAdd(
     if (!NT_SUCCESS(status)) {
         return status;
     }
+
+    /* Criar interface para acesso via DeviceIoControl ( IOCTL_UMC_QUERY_POOL ).
+       Falha na interface nao derruba o driver — so loga. */
+    GUID interfaceGuid = UMC_DEVICE_INTERFACE_GUID;
+    status = WdfDeviceCreateDeviceInterface(device, &interfaceGuid, NULL);
+    UmcLogW(L"[EvtDeviceAdd] WdfDeviceCreateDeviceInterface status=0x%08X", status);
 
     /* Inicializar o IddCx no device. */
     status = IddCxDeviceInitialize(device);
