@@ -70,8 +70,6 @@ typedef struct _UMC_SWAPCHAIN_CONTEXT {
     HANDLE           hThread;            /* thread de processo          */
     HANDLE           hAvailableBuffer;   /* evento hNextSurfaceAvailable */
     IDXGIDevice     *pDxgiDevice;        /* device DXGI para SetDevice  */
-    ID3D11Device    *pD3d11Device;       /* device D3D11 para staging   */
-    ID3D11Texture2D *pStagingTexture;    /* staging texture CPU-write   */
 } UMC_SWAPCHAIN_CONTEXT;
 
 /* Contexto da swap chain activa (Assign/Unassign). */
@@ -155,8 +153,8 @@ static DWORD WINAPI UmcSwapChainThread(LPVOID Context)
                 break;     /* espera cancelada/desconhecida */
             }
         } else if (SUCCEEDED(hr)) {
-            /* Frame acquired: QI para IDXGISurface, GetDesc (primeiro frame),
-               Map e pintar canto superior esquerdo 128x128 magenta solido. */
+            /* Frame acquired: QI para IDXGISurface, GetDesc (primeiro frame).
+               Sem pinture: 1.0.0.13 limpa, sem staging round-trip. */
             if (buffer.MetaData.pSurface != NULL) {
                 IDXGISurface *pSurface = NULL;
                 HRESULT hrSurf = buffer.MetaData.pSurface->QueryInterface(IID_PPV_ARGS(&pSurface));
@@ -164,7 +162,7 @@ static DWORD WINAPI UmcSwapChainThread(LPVOID Context)
                     DXGI_SURFACE_DESC surfaceDesc = {0};
                     HRESULT hrDesc = pSurface->GetDesc(&surfaceDesc);
 
-                    /* 1. Primeiro frame: log formato, largura e altura. */
+                    /* Primeiro frame: log formato, largura e altura — uma vez so. */
                     if (!g_firstFrameLogged) {
                         g_firstFrameLogged = TRUE;
                         if (SUCCEEDED(hrDesc)) {
@@ -176,89 +174,8 @@ static DWORD WINAPI UmcSwapChainThread(LPVOID Context)
                                     hrDesc);
                         }
                     }
-
-                    /* Usar staging texture: a superficie da swap chain IddCx e GPU-only,
-                       Map directo falha com E_FAIL. Copiamos para staging (CPU-write),
-                       pintamos, e copiamos de volta. */
-                    bool stagingOk = false;
-                    if (ctx->pD3d11Device != NULL && ctx->pStagingTexture == NULL) {
-                        D3D11_TEXTURE2D_DESC tdDesc = {0};
-                        tdDesc.Width            = surfaceDesc.Width;
-                        tdDesc.Height           = surfaceDesc.Height;
-                        tdDesc.MipLevels        = 1;
-                        tdDesc.ArraySize        = 1;
-                        tdDesc.SampleDesc.Count = 1;
-                        tdDesc.SampleDesc.Quality = 0;
-                        tdDesc.Usage            = D3D11_USAGE_STAGING;
-                        tdDesc.BindFlags        = 0;
-                        tdDesc.CPUAccessFlags   = D3D11_CPU_ACCESS_WRITE | D3D11_CPU_ACCESS_READ;
-                        tdDesc.Format           = surfaceDesc.Format;
-                        HRESULT hrStg = ctx->pD3d11Device->CreateTexture2D(&tdDesc, NULL, &ctx->pStagingTexture);
-                        if (SUCCEEDED(hrStg) && ctx->pStagingTexture != NULL) {
-                            UmcLogW(L"[SwapChainThread] Staging texture created %ux%u",
-                                    surfaceDesc.Width, surfaceDesc.Height);
-                            stagingOk = true;
-                        } else {
-                            UmcLogW(L"[SwapChainThread] CreateTexture2D staging failed hr=0x%08X", hrStg);
-                        }
-                    } else if (ctx->pStagingTexture != NULL) {
-                        stagingOk = true;
-                    }
-
-                    if (stagingOk) {
-                        ID3D11DeviceContext *pCtx = NULL;
-                        ctx->pD3d11Device->GetImmediateContext(&pCtx);
-
-                        ID3D11Texture2D *pSurfTex = NULL;
-                        HRESULT hrQI = pSurface->QueryInterface(IID_PPV_ARGS(&pSurfTex));
-                        if (SUCCEEDED(hrQI) && pSurfTex != NULL) {
-                            /* GPU -> staging */
-                            pCtx->CopyResource(ctx->pStagingTexture, pSurfTex);
-
-                            /* Map staging para escrita */
-                            D3D11_MAPPED_SUBRESOURCE mapSub = {0};
-                            HRESULT hrMap = pCtx->Map(ctx->pStagingTexture, 0, D3D11_MAP_WRITE, 0, &mapSub);
-                            if (SUCCEEDED(hrMap) && mapSub.pData != NULL) {
-                                const UINT kPatchSize = 128;
-                                BYTE *pixels = (BYTE *)mapSub.pData;
-                                UINT rowBytes = mapSub.RowPitch;
-                                UINT patchHeight = (surfaceDesc.Height < kPatchSize)
-                                                   ? surfaceDesc.Height : kPatchSize;
-                                UINT patchWidthPx = (kPatchSize < surfaceDesc.Width) ? kPatchSize : surfaceDesc.Width;
-                                UINT patchWidth   = patchWidthPx * 4;
-                                if (patchWidth > rowBytes) patchWidth = rowBytes;
-
-                                for (UINT y = 0; y < patchHeight; y++) {
-                                    BYTE *row = pixels + (UINT_PTR)y * rowBytes;
-                                    for (UINT x = 0; x < patchWidth; x += 4) {
-                                        row[x + 0] = 255; /* B */
-                                        row[x + 1] = 0;   /* G */
-                                        row[x + 2] = 255; /* R — magenta */
-                                        row[x + 3] = 255; /* A */
-                                    }
-                                }
-                                pCtx->Unmap(ctx->pStagingTexture, 0);
-                            } else {
-                                UmcLogW(L"[SwapChainThread] Staging Map failed hr=0x%08X", hrMap);
-                            }
-
-                            /* staging -> GPU (mesmo pSurfTex, ainda vivo) */
-                            pCtx->CopyResource(pSurfTex, ctx->pStagingTexture);
-                            pSurfTex->Release();
-
-                            /* Paint OK: só depois de staging->GPU copy bem-sucedida e sem falha de Map. */
-                            static LONG g_paintLogged = 0;
-                            if (SUCCEEDED(hrMap) && InterlockedCompareExchange(&g_paintLogged, 1, 0) == 0) {
-                                UmcLogW(L"[SwapChainThread] Paint OK (staging round-trip)");
-                            }
-                        }
-                        pCtx->Release();
-                    } else {
-                        UmcLogW(L"[SwapChainThread] Staging not available, skipping paint");
-                    }
                     pSurface->Release();
                 } else {
-                    /* 3. Falha ao obter superficie: log e continua frame normal. */
                     UmcLogW(L"[SwapChainThread] QueryInterface IDXGISurface failed, hr=0x%08X",
                             hrSurf);
                 }
@@ -563,13 +480,11 @@ UmcMonitorAssignSwapChain(
     ctx->hTerminateEvent = NULL;
     ctx->hThread = NULL;
     ctx->pDxgiDevice = NULL;
-    ctx->pD3d11Device = NULL;
-    ctx->pStagingTexture = NULL;
 
-    /* IDXGIDevice para IddCxSwapChainSetDevice; ID3D11Device para staging. */
+    /* IDXGIDevice para IddCxSwapChainSetDevice. */
     HRESULT hr = UmcCreateDxgiDevice(pInArgs->RenderAdapterLuid,
                                      &ctx->pDxgiDevice,
-                                     &ctx->pD3d11Device);
+                                     NULL);
     if (FAILED(hr)) {
         UmcLogW(L"[AssignSwapChain] UmcCreateDxgiDevice failed hr=0x%08X", hr);
         WdfObjectDelete((WDFOBJECT)ctx->SwapChain);
@@ -665,8 +580,6 @@ UmcMonitorUnassignSwapChain(
 
         CloseHandle(ctx->hThread);
         CloseHandle(ctx->hTerminateEvent);
-        if (ctx->pStagingTexture != NULL) ctx->pStagingTexture->Release();
-        if (ctx->pD3d11Device != NULL)   ctx->pD3d11Device->Release();
         ctx->pDxgiDevice->Release();
         delete ctx;
     }

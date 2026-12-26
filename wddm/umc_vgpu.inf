@@ -10,7 +10,7 @@ Class            = Display
 ClassVer         = 2.0
 Provider         = %ManufacturerName%
 CatalogFile      = umc_vgpu.cat
-DriverVer        = 12/26/2026,1.0.0.12
+DriverVer        = 12/26/2026,1.0.0.13
 
 [Manufacturer]
 %ManufacturerName% = Standard,NTamd64.10.0...22000
