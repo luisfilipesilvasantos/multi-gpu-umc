@@ -23,6 +23,19 @@ if ($existingTask) {
     Write-Host "  Tarefa UMC Manager nao encontrada."
 }
 
+# Apos parar a tarefa, mata qualquer processo python que ainda execute o servico.
+$procs = Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'pythonw.exe'" |
+         Where-Object { $_.CommandLine -like "*umc_service.py*" }
+foreach ($proc in $procs) {
+    Write-Host ("  A terminar processo python PID " + $proc.ProcessId + " (umc_service.py)")
+    Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+}
+if ($procs) {
+    Write-Host ("  " + $procs.Count + " processo(s) python terminado(s).")
+} else {
+    Write-Host "  Nenhum processo python do manager a correr."
+}
+
 # --- 2. Disable e remove driver via devcon ---
 Write-Host "[2/4] Desativando e removendo driver..."
 
@@ -35,21 +48,35 @@ if (-Not (Test-Path $devconPath)) {
 & $devconPath disable "ROOT\UMC_VGPU" 2>&1 | Out-Host
 & $devconPath remove "ROOT\UMC_VGPU" 2>&1 | Out-Host
 
-# pnputil para remover driver do driver store.
+# Parse do driver store: guarda oem<numero>.inf; se o bloco tem umc_vgpu.inf,
+# adiciona ao deletar; linha vazia limpa o atual. Sem rotulos Published/Original.
 $InfPath = Join-Path $Dest "driver\umc_vgpu.inf"
-if (Test-Path $InfPath) {
-    Write-Host ("  Removendo driver: " + $InfPath)
-    # Lista entrada correspondente no driver store.
-    $driversList = pnputil /enum-drivers 2>&1
-    foreach ($line in $driversList) {
-        if ($line -match $InfPath) {
-            Write-Host ("  Entrada encontrada: " + $line)
-        }
+Write-Host ("  Procurando driver store para: " + $InfPath)
+$driversList = pnputil /enum-drivers 2>&1
+$oemNames = @()
+$current = $null
+foreach ($line in $driversList) {
+    $text = [string]$line
+    if ($text -match 'oem\d+\.inf') {
+        $current = $Matches[0]
+    } elseif ($text -like "*umc_vgpu.inf*" -and $current) {
+        $oemNames += $current
+        Write-Host ("  Entrada encontrada: " + $current)
+    } elseif ([string]::IsNullOrWhiteSpace($text)) {
+        $current = $null
+    }
+}
+if ($oemNames.Count -eq 0) {
+    Write-Host "  Nenhuma entrada oem para umc_vgpu.inf no driver store."
+} else {
+    foreach ($oem in $oemNames) {
+        Write-Host ("  A remover driver do store: " + $oem)
+        pnputil /delete-driver $oem /uninstall /force 2>&1 | Out-Host
     }
 }
 
 # --- 3. Remove logs ProgramData (so path exacto) ---
-Write-Host "[3/5] Removendo logs em ProgramData..."
+Write-Host "[3/4] Removendo logs em ProgramData..."
 
 $LogsPath = Join-Path $LogsBase "logs"
 $resolvedLogs = (Resolve-Path $LogsPath -ErrorAction SilentlyContinue).Path
@@ -61,7 +88,7 @@ if ($resolvedLogs -and $resolvedLogs.TrimEnd('\') -eq $LogsPath.TrimEnd('\')) {
 }
 
 # --- 4. Confirma path exacto antes de apagar ---
-Write-Host "[4/5] Confirmacao de remocao de pasta..."
+Write-Host "[4/4] Confirmacao de remocao de pasta..."
 Write-Host "  Pasta a apagar: " $Dest
 Write-Host ""
 

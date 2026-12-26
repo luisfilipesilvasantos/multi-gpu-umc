@@ -61,15 +61,27 @@ if (-Not (Test-Path $devconPath)) {
     $devconPath = "devcon"
 }
 
-$devconOut = & $devconPath status "ROOT\UMC_VGPU" 2>&1
+$devconOut = cmd /c "`"$devconPath`" status ""ROOT\UMC_VGPU""" 2>&1
 $devconExit = $LASTEXITCODE
+$devconText = ($devconOut | Out-String)
 
-if ($devconExit -ne 0) {
+# devcon status devolve 0 mesmo sem dispositivo; deteCCao so pelo output.
+$presente = ($devconText -match 'ROOT\\DISPLAY' -or $devconText -match 'Driver is running')
+
+if (-not $presente) {
     Write-Host "  ROOT\UMC_VGPU nao encontrado via devcon. A instalar via devcon..."
-    & $devconPath install $InfPath "ROOT\UMC_VGPU" 2>&1 | Out-Host
+    cmd /c "`"$devconPath`" install ""$InfPath"" ""ROOT\UMC_VGPU""" 2>&1 | Out-Host
+    $devconInstallExit = $LASTEXITCODE
+    if ($devconInstallExit -ne 0) {
+        Write-Host "  AVISO: devcon install devolveu exit code $devconInstallExit"
+    }
 } else {
     Write-Host "  ROOT\UMC_VGPU ja presente. A atualizar..."
-    & $devconPath update $InfPath "ROOT\UMC_VGPU" 2>&1 | Out-Host
+    cmd /c "`"$devconPath`" update ""$InfPath"" ""ROOT\UMC_VGPU""" 2>&1 | Out-Host
+    $devconUpdateExit = $LASTEXITCODE
+    if ($devconUpdateExit -ne 0) {
+        Write-Host "  AVISO: devcon update devolveu exit code $devconUpdateExit"
+    }
 }
 
 # --- 4. Cria tarefa agendada UMC Manager ---
