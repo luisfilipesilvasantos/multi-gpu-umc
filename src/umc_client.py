@@ -84,7 +84,7 @@ class UmcClient:
         self._indice_conn = None
         self._indice_path = indice_path
 
-    def register(self, id, tensor, tier=None, pinned=False, heat=0.0):
+    def register(self, id, tensor, tier=None, pinned=False, heat=0.0, size_mb=None):
         """Regista o tensor no registo global e guarda-o em
         self.tensores. Recusa id duplicado. Devolve o registo.
 
@@ -93,8 +93,11 @@ class UmcClient:
             nascer sempre em RAM. Se fornecido, usa esse tier.
         heat: heat inicial do bloco (default 0.0). Bloco com heat
             alto e candidato a gpu0/gpu1; heat baixo vai para RAM.
+        size_mb: tamanho do bloco em MB. Se None (default), usa
+            _size_mb(tensor). Útil quando o bloco é um marcador e
+            o tamanho real dos parámetros é conhecido separadamente.
         """
-        size = _size_mb(tensor)
+        size = size_mb if size_mb is not None else _size_mb(tensor)
         if tier is None:
             # Calcular uso actual por tier a partir do snapshot.
             uso = {t: 0 for t in umc_blocks.TIERS}

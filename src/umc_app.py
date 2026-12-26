@@ -18,12 +18,12 @@ class UmcAppModel:
             self.params[gid] = ps
             total_mb = max(1, sum(p.numel() * p.element_size() for p in ps) // (1024 * 1024))
             # tensor marcador tamanho grupo; parametros reais movem em aplicar()
-            marcador = torch.empty(total_mb * 1024 * 1024, dtype=torch.uint8)
+            marcador = torch.empty(1024*1024, dtype=torch.uint8)  # tamanho real vai em size_mb
             try:
                 umc_blocks.remove(gid)
             except KeyError:
                 pass
-            self.client.register(gid, marcador, tier="ram", heat=50.0)
+            self.client.register(gid, marcador, tier="ram", heat=50.0, size_mb=total_mb)
             modulo.register_forward_pre_hook(self._hook, with_kwargs=True)
 
     @staticmethod
