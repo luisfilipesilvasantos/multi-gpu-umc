@@ -35,6 +35,18 @@
 
 #include <iddcx.h>
 
+/* Modo 1920x1080 @ 60 Hz — como no IddSampleDriver. */
+static const DWORD kModeWidth  = 1920;
+static const DWORD kModeHeight = 1080;
+static const DWORD kModeVSync  = 60;
+static const DWORD kModeCount  = 1;
+
+/* Regista formato/dimensões apenas no primeiro frame. */
+static BOOL g_firstFrameLogged = FALSE;
+
+/* Forward declaration — definida mais abaixo. */
+static void UmcLogW(const wchar_t *fmt, ...);
+
 /* ------------------------------------------------------------------ */
 /* Estado minimo do adaptador virtual                                 */
 /* ------------------------------------------------------------------ */
@@ -58,15 +70,19 @@ typedef struct _UMC_SWAPCHAIN_CONTEXT {
     HANDLE           hThread;            /* thread de processo          */
     HANDLE           hAvailableBuffer;   /* evento hNextSurfaceAvailable */
     IDXGIDevice     *pDxgiDevice;        /* device DXGI para SetDevice  */
+    ID3D11Device    *pD3d11Device;       /* device D3D11 para staging   */
+    ID3D11Texture2D *pStagingTexture;    /* staging texture CPU-write   */
 } UMC_SWAPCHAIN_CONTEXT;
 
 /* Contexto da swap chain activa (Assign/Unassign). */
 static UMC_SWAPCHAIN_CONTEXT *g_pSwapChainCtx = NULL;
 
 /* Cria um IDXGIDevice a partir do LUID do adaptador de render, como no
-   sample Direct3DDevice::Init — minimo: so precisa do IDXGIDevice que
-   IddCxSwapChainSetDevice exige. */
-static HRESULT UmcCreateDxgiDevice(LUID AdapterLuid, IDXGIDevice **ppDevice)
+   sample Direct3DDevice::Init. Devolve tambem o ID3D11Device para uso
+   em staging textures (pD3d11DeviceOut pode ser NULL se nao necessario). */
+static HRESULT UmcCreateDxgiDevice(LUID AdapterLuid,
+                                   IDXGIDevice **ppDevice,
+                                   ID3D11Device **ppD3d11DeviceOut)
 {
     HRESULT hr;
     IDXGIFactory4 *pFactory = NULL;
@@ -75,9 +91,8 @@ static HRESULT UmcCreateDxgiDevice(LUID AdapterLuid, IDXGIDevice **ppDevice)
     ID3D11DeviceContext *pContext = NULL;
 
     *ppDevice = NULL;
+    if (ppD3d11DeviceOut != NULL) *ppD3d11DeviceOut = NULL;
 
-    /* CreateDXGIFactory2 + EnumAdapterByLuid, como no sample — a factory
-       v1 nao tem EnumAdapterByLuid (e' da v4). */
     hr = CreateDXGIFactory2(0, IID_PPV_ARGS(&pFactory));
     if (FAILED(hr)) {
         return hr;
@@ -89,7 +104,6 @@ static HRESULT UmcCreateDxgiDevice(LUID AdapterLuid, IDXGIDevice **ppDevice)
         return hr;
     }
 
-    /* D3D11CreateDevice com BGRA (WHQL exige); obtemos o IDXGIDevice via QueryInterface. */
     hr = D3D11CreateDevice(
         pAdapter, D3D_DRIVER_TYPE_UNKNOWN, NULL, D3D11_CREATE_DEVICE_BGRA_SUPPORT,
         NULL, 0, D3D11_SDK_VERSION, &pDevice, NULL, &pContext);
@@ -101,7 +115,16 @@ static HRESULT UmcCreateDxgiDevice(LUID AdapterLuid, IDXGIDevice **ppDevice)
     }
 
     hr = pDevice->QueryInterface(IID_PPV_ARGS(ppDevice));
-    pDevice->Release();   /* o IDXGIDevice mantem o device vivo */
+    if (FAILED(hr)) {
+        pDevice->Release();
+        return hr;
+    }
+
+    if (ppD3d11DeviceOut != NULL) {
+        *ppD3d11DeviceOut = pDevice;  /* pDevice->Release() removido; caller mantem vivo */
+    } else {
+        pDevice->Release();
+    }
 
     return hr;
 }
@@ -132,14 +155,112 @@ static DWORD WINAPI UmcSwapChainThread(LPVOID Context)
                 break;     /* espera cancelada/desconhecida */
             }
         } else if (SUCCEEDED(hr)) {
-            /* Frame acquired: o surface traz uma referencia que o driver tem de
-               libertar — attach e reset imediato, como no sample (sem isso a
-               referencia vaza por frame). Processamento minimo: no-op. */
-            /* Adopta a referencia ao surface (Attach+Reset no sample) e
-               liberta-a imediatamente; sem isto a referencia vaza por frame. */
+            /* Frame acquired: QI para IDXGISurface, GetDesc (primeiro frame),
+               Map e pintar canto superior esquerdo 128x128 magenta solido. */
             if (buffer.MetaData.pSurface != NULL) {
-                IDXGIResource *pSurface = (IDXGIResource *)buffer.MetaData.pSurface;
-                pSurface->Release();
+                IDXGISurface *pSurface = NULL;
+                HRESULT hrSurf = buffer.MetaData.pSurface->QueryInterface(IID_PPV_ARGS(&pSurface));
+                if (SUCCEEDED(hrSurf) && pSurface != NULL) {
+                    DXGI_SURFACE_DESC surfaceDesc = {0};
+                    HRESULT hrDesc = pSurface->GetDesc(&surfaceDesc);
+
+                    /* 1. Primeiro frame: log formato, largura e altura. */
+                    if (!g_firstFrameLogged) {
+                        g_firstFrameLogged = TRUE;
+                        if (SUCCEEDED(hrDesc)) {
+                            UmcLogW(L"[SwapChainThread] Surface: Width=%u Height=%u Format=%u",
+                                    surfaceDesc.Width, surfaceDesc.Height,
+                                    (unsigned)surfaceDesc.Format);
+                        } else {
+                            UmcLogW(L"[SwapChainThread] Surface: GetDesc failed, hr=0x%08X",
+                                    hrDesc);
+                        }
+                    }
+
+                    /* Usar staging texture: a superficie da swap chain IddCx e GPU-only,
+                       Map directo falha com E_FAIL. Copiamos para staging (CPU-write),
+                       pintamos, e copiamos de volta. */
+                    bool stagingOk = false;
+                    if (ctx->pD3d11Device != NULL && ctx->pStagingTexture == NULL) {
+                        D3D11_TEXTURE2D_DESC tdDesc = {0};
+                        tdDesc.Width            = surfaceDesc.Width;
+                        tdDesc.Height           = surfaceDesc.Height;
+                        tdDesc.MipLevels        = 1;
+                        tdDesc.ArraySize        = 1;
+                        tdDesc.SampleDesc.Count = 1;
+                        tdDesc.SampleDesc.Quality = 0;
+                        tdDesc.Usage            = D3D11_USAGE_STAGING;
+                        tdDesc.BindFlags        = 0;
+                        tdDesc.CPUAccessFlags   = D3D11_CPU_ACCESS_WRITE | D3D11_CPU_ACCESS_READ;
+                        tdDesc.Format           = surfaceDesc.Format;
+                        HRESULT hrStg = ctx->pD3d11Device->CreateTexture2D(&tdDesc, NULL, &ctx->pStagingTexture);
+                        if (SUCCEEDED(hrStg) && ctx->pStagingTexture != NULL) {
+                            UmcLogW(L"[SwapChainThread] Staging texture created %ux%u",
+                                    surfaceDesc.Width, surfaceDesc.Height);
+                            stagingOk = true;
+                        } else {
+                            UmcLogW(L"[SwapChainThread] CreateTexture2D staging failed hr=0x%08X", hrStg);
+                        }
+                    } else if (ctx->pStagingTexture != NULL) {
+                        stagingOk = true;
+                    }
+
+                    if (stagingOk) {
+                        ID3D11DeviceContext *pCtx = NULL;
+                        ctx->pD3d11Device->GetImmediateContext(&pCtx);
+
+                        ID3D11Texture2D *pSurfTex = NULL;
+                        HRESULT hrQI = pSurface->QueryInterface(IID_PPV_ARGS(&pSurfTex));
+                        if (SUCCEEDED(hrQI) && pSurfTex != NULL) {
+                            /* GPU -> staging */
+                            pCtx->CopyResource(ctx->pStagingTexture, pSurfTex);
+
+                            /* Map staging para escrita */
+                            D3D11_MAPPED_SUBRESOURCE mapSub = {0};
+                            HRESULT hrMap = pCtx->Map(ctx->pStagingTexture, 0, D3D11_MAP_WRITE, 0, &mapSub);
+                            if (SUCCEEDED(hrMap) && mapSub.pData != NULL) {
+                                const UINT kPatchSize = 128;
+                                BYTE *pixels = (BYTE *)mapSub.pData;
+                                UINT rowBytes = mapSub.RowPitch;
+                                UINT patchHeight = (surfaceDesc.Height < kPatchSize)
+                                                   ? surfaceDesc.Height : kPatchSize;
+                                UINT patchWidth  = surfaceDesc.Width * 4;
+                                if (patchWidth > rowBytes) patchWidth = rowBytes;
+
+                                for (UINT y = 0; y < patchHeight; y++) {
+                                    BYTE *row = pixels + (UINT_PTR)y * rowBytes;
+                                    for (UINT x = 0; x < patchWidth; x += 4) {
+                                        row[x + 0] = 255; /* B */
+                                        row[x + 1] = 0;   /* G */
+                                        row[x + 2] = 255; /* R — magenta */
+                                        row[x + 3] = 255; /* A */
+                                    }
+                                }
+                                pCtx->Unmap(ctx->pStagingTexture, 0);
+                            } else {
+                                UmcLogW(L"[SwapChainThread] Staging Map failed hr=0x%08X", hrMap);
+                            }
+
+                            /* staging -> GPU (mesmo pSurfTex, ainda vivo) */
+                            pCtx->CopyResource(pSurfTex, ctx->pStagingTexture);
+                            pSurfTex->Release();
+
+                            /* Paint OK: só depois de staging->GPU copy bem-sucedida e sem falha de Map. */
+                            static LONG g_paintLogged = 0;
+                            if (SUCCEEDED(hrMap) && InterlockedCompareExchange(&g_paintLogged, 1, 0) == 0) {
+                                UmcLogW(L"[SwapChainThread] Paint OK (staging round-trip)");
+                            }
+                        }
+                        pCtx->Release();
+                    } else {
+                        UmcLogW(L"[SwapChainThread] Staging not available, skipping paint");
+                    }
+                    pSurface->Release();
+                } else {
+                    /* 3. Falha ao obter superficie: log e continua frame normal. */
+                    UmcLogW(L"[SwapChainThread] QueryInterface IDXGISurface failed, hr=0x%08X",
+                            hrSurf);
+                }
             }
 
             /* Marcar o frame como terminado — se falhar, sair do loop. */
@@ -165,12 +286,6 @@ static DWORD WINAPI UmcSwapChainThread(LPVOID Context)
 /* Guarda para garantir que IddCxAdapterInitAsync e chamado apenas uma vez,
    mesmo apos resume de sono (D0Entry pode ser chamado mais do que uma vez). */
 static LONG g_adapterInitStarted = 0;
-
-/* Modo 1920x1080 @ 60 Hz — como no IddSampleDriver. */
-static const DWORD kModeWidth     = 1920;
-static const DWORD kModeHeight    = 1080;
-static const DWORD kModeVSync     = 60;
-static const DWORD kModeCount     = 1;
 
 /* Preenche DISPLAYCONFIG_VIDEO_SIGNAL_INFO, igual ao sample FillSignalInfo. */
 static void UmcFillSignalInfo(
@@ -447,10 +562,13 @@ UmcMonitorAssignSwapChain(
     ctx->hTerminateEvent = NULL;
     ctx->hThread = NULL;
     ctx->pDxgiDevice = NULL;
+    ctx->pD3d11Device = NULL;
+    ctx->pStagingTexture = NULL;
 
-    /* IDXGIDevice para IddCxSwapChainSetDevice — D3D minimo (so o device).
-       Se falhar, como no sample: delete da swap chain para o OS gerar outra. */
-    HRESULT hr = UmcCreateDxgiDevice(pInArgs->RenderAdapterLuid, &ctx->pDxgiDevice);
+    /* IDXGIDevice para IddCxSwapChainSetDevice; ID3D11Device para staging. */
+    HRESULT hr = UmcCreateDxgiDevice(pInArgs->RenderAdapterLuid,
+                                     &ctx->pDxgiDevice,
+                                     &ctx->pD3d11Device);
     if (FAILED(hr)) {
         UmcLogW(L"[AssignSwapChain] UmcCreateDxgiDevice failed hr=0x%08X", hr);
         WdfObjectDelete((WDFOBJECT)ctx->SwapChain);
@@ -546,6 +664,8 @@ UmcMonitorUnassignSwapChain(
 
         CloseHandle(ctx->hThread);
         CloseHandle(ctx->hTerminateEvent);
+        if (ctx->pStagingTexture != NULL) ctx->pStagingTexture->Release();
+        if (ctx->pD3d11Device != NULL)   ctx->pD3d11Device->Release();
         ctx->pDxgiDevice->Release();
         delete ctx;
     }

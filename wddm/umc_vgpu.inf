@@ -10,7 +10,7 @@ Class            = Display
 ClassVer         = 2.0
 Provider         = %ManufacturerName%
 CatalogFile      = umc_vgpu.cat
-DriverVer        = 12/25/2026,1.0.0.7
+DriverVer        = 12/26/2026,1.0.0.11
 
 [Manufacturer]
 %ManufacturerName% = Standard,NTamd64.10.0...22000
@@ -19,7 +19,7 @@ DriverVer        = 12/25/2026,1.0.0.7
 %DeviceDesc% = UmcVgpu_Install, ROOT\UMC_VGPU
 
 [SourceDisksFiles]
-umc_vgpu.dll = 1
+umc_vgpu_driver.dll = 1
 
 [SourceDisksNames]
 1 = %DiskName%
@@ -58,7 +58,7 @@ UmdfKernelModeClientPolicy = AllowKernelModeClients
 
 [UmcVgpu_Install_Service]
 UmdfLibraryVersion      = 2.23
-ServiceBinary           = %12%\UMDF\umc_vgpu.dll
+ServiceBinary           = %12%\UMDF\umc_vgpu_driver.dll
 UmdfExtensions          = IddCx0102
 
 [DestinationDirs]
@@ -66,7 +66,7 @@ DefaultDestDir      = 12
 UmcVgpu_CopyFiles   = 12,UMDF
 
 [UmcVgpu_CopyFiles]
-umc_vgpu.dll
+umc_vgpu_driver.dll
 
 ; =================== Generic ==================================
 
@@ -77,9 +77,3 @@ DeviceDesc        = "UMC Virtual GPU"
 
 REG_MULTI_SZ      = 0x00010000
 REG_SZ            = 0x00000000
-
-
-
-
-
-
