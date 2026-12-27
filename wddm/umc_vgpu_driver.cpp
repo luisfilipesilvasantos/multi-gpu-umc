@@ -512,8 +512,8 @@ UmcMonitorAssignSwapChain(
     IDARG_IN_SWAPCHAINSETDEVICE setDevice = {0};
     setDevice.pDevice = ctx->pDxgiDevice;
 
-    const int kMaxRetries = 3;
-    const DWORD kRetryDelayMs = 50;
+    const int kMaxRetries = 10;
+    const DWORD kRetryDelayMs = 250;
 
     for (int attempt = 0; attempt <= kMaxRetries; attempt++) {
         hr = IddCxSwapChainSetDevice(ctx->SwapChain, &setDevice);
