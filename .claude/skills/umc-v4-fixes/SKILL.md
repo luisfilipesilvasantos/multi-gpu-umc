@@ -1,3 +1,8 @@
+---
+name: umc-v4-fixes
+description: Aplica e valida os critical fixes de placement do UMC v4 em projectos ComfyUI + UMC v4 (corriges signature drift de execution.execute, RecursionError em walk_inputs, BufferError de DLPack)
+---
+
 # UMC v4 Fixes Skill
 
 **Skill Name:** `umc-v4-fixes`  
