@@ -107,8 +107,12 @@ o Windows reatribui e a swapchain fica activa. Log do driver:
 - Transporte no manager exige torch; sem torch usa cliente/executor.
 - Escala provada: 8 GiB e modelo Qwen4 completo 23,40 GB (88 blocos)
   migrados sob pressao e reconstruidos com hash igual; app real CLIP
-  ViT-L distribuida GPU/GPU/RAM com logits iguais a referencia CPU.
-  Nao e um LLM completo a gerar tokens pelo UMC.
+  ViT-L distribuida GPU/GPU/RAM com logits iguais a referencia CPU;
+  LLM Qwen2.5-0.5B gera tokens greedy distribuido GPU/GPU/RAM iguais
+  a referencia CPU; Wan2.1 14B local 31.272 MB (maior que as duas
+  VRAM somadas) carregado em stream para os tiers e movido sob pressao
+  com checksum de fatias igual. ComfyUI/llama-server/jogos sem
+  integracao UMC nao ganham nada e podem dar OOM a maneira deles.
 - Corrupcao injectada no destino e detectada por checksum e a fonte
   fica intacta; nao e garantia contra todas as falhas de hardware.
 
@@ -118,5 +122,6 @@ Pressao manager, app cliente, IOCTL driver-cliente 61440 MB,
 instalador automatico, corrupcao injectada, blocos modelo real,
 inferencia distribuida igual a referencia CPU, desinstalar/reinstalar,
 reboot, escala 8 GiB, modelo completo 23,40 GB, app CLIP real,
-instalador sem devcon e manager exe sem Python/torch.
+instalador sem devcon, manager exe sem Python/torch, LLM a gerar
+tokens e Wan 14B maior que a VRAM somada sob pressao.
 Ver historico de commits do repositorio.
