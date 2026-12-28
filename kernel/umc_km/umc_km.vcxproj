@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="umc_km_driver.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="umc_km_ioctl.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Inf Include="umc_km.inf" />
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7C2A3E14-F8B3-4A6D-9E1B-3F5A802D4C77}</ProjectGuid>
+    <TemplateGuid>{11b8f2f0-1a3c-4e7b-a6d2-0b5c8f9e1d3a}</TemplateGuid>
+    <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
+    <Configuration>Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <RootNamespace>UmcKm</RootNamespace>
+  </PropertyGroup>
+  <!-- WDK root and build folder — normally injected by the VS WDK extension.
+       Defined here so the project builds with BuildTools alone. -->
+  <PropertyGroup>
+    <WDKContentRoot Condition="'$(WDKContentRoot)' == ''">C:\Program Files (x86)\Windows Kits\10\</WDKContentRoot>
+    <WDKBuildFolder Condition="'$(WDKBuildFolder)' == ''">10.0.28000.0</WDKBuildFolder>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <PlatformToolset>v143</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <PlatformToolset>v143</PlatformToolset>
+    <ConfigurationType>Driver</ConfigurationType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
+    <KMDF_VERSION_MINOR>35</KMDF_VERSION_MINOR>
+    <Driver_SpectreMitigation>Spectre</Driver_SpectreMitigation>
+    <WindowsSDKVersion>10.0.22000.0</WindowsSDKVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <TargetVersion>Windows10</TargetVersion>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
+    <KMDF_VERSION_MINOR>35</KMDF_VERSION_MINOR>
+    <Driver_SpectreMitigation>Spectre</Driver_SpectreMitigation>
+    <WindowsSDKVersion>10.0.22000.0</WindowsSDKVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- KernelMode.props sets TargetExt=.sys, OutputType=sys, LinkCompiled=true, /kernel.
+       Required so the linker produces umc_km.sys. -->
+  <Import Project="$(WDKContentRoot)Build\$(WDKBuildFolder)\WindowsDriver.KernelMode.props" Condition="Exists('$(WDKContentRoot)Build\$(WDKBuildFolder)\WindowsDriver.KernelMode.props')" />
+  <!-- WindowsSDKVersion=22000.0 provides km/ kernel headers (ntddk.h etc).
+       SDK 22000.0 shared/ has no driverspecs.h; wdf.h needs it.
+       Add 28000.0 shared/ and KMDF 1.35 via AdditionalIncludeDirectories
+       on ClCompile (appends, does not replace IncludePath). -->
+  <PropertyGroup Label="KernelIncludes">
+    <KernelExtraIncludes>$(WDKVersionDir)\Include\10.0.22000.0\km;$(WDKVersionDir)\Include\10.0.22000.0\shared;$(WDKVersionDir)\Include\10.0.28000.0\shared;$(WDKVersionDir)\Include\wdf\kmdf\1.35;$(WDKVersionDir)\Include\wdf\kmdf\1.35\km</KernelExtraIncludes>
+  </PropertyGroup>
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\Intermediate\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(Platform)\$(Configuration)\Intermediate\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_AMD64_;_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(KernelExtraIncludes);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SupportSecureCrtLibrary>false</SupportSecureCrtLibrary>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Native</SubSystem>
+      <Driver>Driver</Driver>
+      <EntryPointSymbol>DriverEntry</EntryPointSymbol>
+      <BaseAddress>0x1000000</BaseAddress>
+      <RandomizeBaseAddress>false</RandomizeBaseAddress>
+      <GenerateManifest>false</GenerateManifest>
+      <LegacyManifestEmbedding>false</LegacyManifestEmbedding>
+      <AdditionalLibraryDirectories>$(WDKVersionDir)\Lib\10.0.28000.0\km\x64;$(WDKVersionDir)\Lib\wdf\kmdf\x64\$(KMDF_VERSION_MAJOR).$(KMDF_VERSION_MINOR);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>WdfDriverEntry.lib;WdfLdr.lib;ntoskrnl.lib;hal.lib;BufferOverflowFastFailK.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_AMD64_;_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(KernelExtraIncludes);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <SupportSecureCrtLibrary>false</SupportSecureCrtLibrary>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+    </ClCompile>
+    <Link>
+      <SubSystem>Native</SubSystem>
+      <Driver>Driver</Driver>
+      <EntryPointSymbol>DriverEntry</EntryPointSymbol>
+      <BaseAddress>0x1000000</BaseAddress>
+      <RandomizeBaseAddress>false</RandomizeBaseAddress>
+      <GenerateManifest>false</GenerateManifest>
+      <LegacyManifestEmbedding>false</LegacyManifestEmbedding>
+      <AdditionalLibraryDirectories>$(WDKVersionDir)\Lib\10.0.22000.0\km\x64;$(WDKVersionDir)\Lib\wdf\kmdf\x64\$(KMDF_VERSION_MAJOR).$(KMDF_VERSION_MINOR);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>WdfDriverEntry.lib;WdfLdr.lib;ntoskrnl.lib;hal.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- Microsoft.Cpp.targets re-applies app-defaults for these; kernel link
+       (SubSystem=Native + /Driver + /kernel) is incompatible with manifest embedding.
+       Must come AFTER the targets import to win. -->
+  <PropertyGroup>
+    <GenerateManifest>false</GenerateManifest>
+    <LegacyManifestEmbedding>false</LegacyManifestEmbedding>
+    <_GenerateManifest>false</_GenerateManifest>
+  </PropertyGroup>
+</Project>

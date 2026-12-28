@@ -1,0 +1,64 @@
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = umc_km.cat
+DriverVer   = 12/28/2026,1.0.0.1
+PnpLockdown = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64.10.0...22000
+
+[Standard.NTamd64.10.0...22000]
+%DeviceDesc% = UmcKm_Install, ROOT\UMC_KM
+
+[DestinationDirs]
+Drivers_Dir    = 12          ; %SystemRoot%\System32\drivers
+DefaultDestDir = 12
+
+[SourceDisksFiles]
+umc_km.sys = 1
+
+[SourceDisksNames]
+1 = %DiskName%,,
+
+[Drivers_Dir]
+umc_km.sys
+
+[UmcKm_Install]
+CopyFiles = Drivers_Dir
+AddReg    = UmcKm_Install_AddReg
+
+[UmcKm_Install.HW]
+AddReg = UmcKm_PnpLockdown
+
+[UmcKm_PnpLockdown]
+HKR,,PnpLockdown,0x00010001,1
+
+[UmcKm_Install_AddReg]
+HKR,,Description,0x00000000,%SVCDESC%
+
+[UmcKm_Install.Services]
+AddService = umc_km, %SPSVCINST_ASSOCSERVICE%, umc_km_Service_Inst
+
+[umc_km_Service_Inst]
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\umc_km.sys
+LoadOrderGroup = Base
+
+[UmcKm_Install.Wdf]
+KmdfService         = umc_km, UmcKm_wdfsect
+KmdfLibraryVersion  = 1.35
+
+[UmcKm_wdfsect]
+KmdfLibraryVersion = 1.35
+
+[Strings]
+ManufacturerName       = "UMC Project"
+DiskName               = "UMC Kernel Manager Installation Disk"
+DeviceDesc             = "UMC Kernel Memory Manager"
+SPSVCINST_ASSOCSERVICE = 0x00000002
+SVCDESC                = "UMC Kernel Memory Manager Service"
