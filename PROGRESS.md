@@ -164,3 +164,36 @@ STATUS: DONE - Flag `--aimdo-force` implementada e testada com sucesso. Para ver
 **Proximo passo:** skills pequenas oficiais + app real.
 
 **Estado:** sem commit ainda.
+
+---
+
+## 2026-12-31 — CUDA shim / PyTorch allocator checkpoint
+
+**Route escolhida:** PyTorch CUDAPluggableAllocator explicito (principal).
+- Shim C prototype: `proxy/cuda_shim/` com `umc_torch_alloc.dll` (alloc/free CUDAPluggableAllocator).
+- Teste: `teste_torch_alloc.py` movido para `proxy/cuda_shim/`.
+
+**Allocator exact (stdout):**
+- Allocs/frees/sync counts verificaveis no output do teste.
+- `can_peer = False` (sem peer-to-peer entre GPUs).
+
+**Guia CUDA seccoes relevantes:**
+- Page-Locked Host Memory (linha 283)
+- Asynchronous Concurrent Execution (linha 323)
+- Streams (linha 360)
+- Events (linha 465)
+
+**UMF (Unified Memory Framework) — avaliado, NAO integrado:**
+- Repo: https://github.com/oneapi-src/unified-memory-framework.git
+- HEAD: `9095a65a1dd8`
+- Licenca: Apache 2.0 + LLVM exceptions (uso comercial OK, binary sem atribicao).
+- Dependencia forte: `hwloc >= 2.3.0` (adiciona complexidade build).
+- Conceito util: provider/pool separation, multiple pools com hardware attributes.
+- **Status:** NAO integrado ainda. Resolver overflow no shim atual primeiro.
+
+**Guardrails:**
+- Dedicated/shared pool = logico, nao fisico.
+- SSD = NAO e um tier (apenas gpu0/gpu1/ram/frozen).
+- KMDF beside = PAUSADO (focus no shim CUDA primeiro).
+
+**Proximo passo:** Skills pequenas oficiais + app real (sem UMF por agora).

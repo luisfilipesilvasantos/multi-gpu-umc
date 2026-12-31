@@ -1,0 +1,9 @@
+; UMC Torch Allocator - export definitions for CUDAPluggableAllocator
+; PyTorch loads this DLL and calls alloc/free by name.
+
+LIBRARY umc_torch_alloc
+EXPORTS
+    alloc
+    umc_free
+    umc_alloc_stats
+    umc_alloc_get_error_count
