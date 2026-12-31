@@ -1,0 +1,17 @@
+; UMC CUDA Shim - export definitions
+; Exports the CUDA Driver API symbols we intercept.
+; Applications and PyTorch link against these names.
+
+LIBRARY cuda_shim
+EXPORTS
+    cuMemAlloc
+    cuMemAlloc_v2
+    cuMemFree
+    cuMemFree_v2
+    cuMemcpyHtoD
+    cuMemcpyHtoD_v2
+    cuMemcpyDtoH
+    cuMemcpyDtoH_v2
+    cuMemGetInfo
+    umc_migrate_async
+    umc_migrate_wait

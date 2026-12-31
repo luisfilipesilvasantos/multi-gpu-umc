@@ -128,3 +128,39 @@ pick_gpu: FORCED device placement active (ignoring aimdo_enabled=True)
 3. Executar workflow de teste e usar nvidia-smi manualmente para verificar uso de ambas as GPUs
 
 STATUS: DONE - Flag `--aimdo-force` implementada e testada com sucesso. Para verificação completa de uso de ambas as GPUs, execute o ComfyUI com o launcher e monitore com nvidia-smi durante uma geração.
+---
+
+## 2026-12-31 — Storage-tier checkpoint
+
+**Objectivo:** GPU unica 5060+3060 sem VRAM contigua.
+
+**Provado (evidencias):**
+- async CRC32C A/B/C exact, sem ganho total
+- roundtrip demote/promote exact numeros
+- PCIe real
+- blockmap/pool/overflow/paridade gpu0
+- Testes: 25 PASS, 0 FAIL, exit 0 (confirmado)
+
+**Implementado, nao provado:**
+- calibracao dinamica
+- pool real
+- blockmap proxy
+
+**Falta:**
+- inject CRC app completa
+- skills seleccionadas revistas
+- PyTorch allocator / virtual pointers
+- transparencia Gradio/Streamlit/ComfyUI
+- KMDF / test-signing
+
+**Riscos:**
+- contextos CUDA
+- lookup primeira alloc activa
+- custo readback CRC
+- DLL stale
+- CRT env
+- PCIe 3060 Gen2x4
+
+**Proximo passo:** skills pequenas oficiais + app real.
+
+**Estado:** sem commit ainda.
