@@ -788,3 +788,56 @@ inviabilidade de 1-byte chunks sobre 16 MB).
 - Sem install, sem assinar, sem carregar, sem tocar cert store/bcdedit/testsigning.
 - Commit seletivo: apenas kernel/umc_monitor/ (skills-lock, .agents/skills excluídos).
 - .obj excluído via .gitignore; .sys trackeado (precedente: binários nativos).
+
+---
+
+## Fase 46 — INF fix, testes standalone, recovery docs, CAT blocker (2027-01-01)
+
+### INF structural bug — CORRIGIDO
+
+O INF tinha `[UmcMonitor_Install.Services]` e `[UmcMonitor_Install.Wdf]` como
+secções separadas nunca referenciadas. Corrigido: `AddService`, `KmdfService` e
+`KmdfLibraryVersion` fundidos directamente em `[UmcMonitor_Install]`.
+
+**Hashes pós-fix:**
+| Ficheiro | SHA-256 | Tamanho |
+|----------|---------|---------|
+| umc_monitor.sys | 3870ac0abf6fb0bcf6815dc8aac1384519ad54f5494837158a30fbb5e08d37df | 18432 |
+| umc_monitor.inf | 46735f545b7dc29856cc7fb0f371be894a4a45b53c022ea713cd3794960bc225 | 1446 |
+| umc_monitor.cat | **NAO EXISTE** — ver BLOCKER_CAT.md | — |
+
+**Rebuild:** NAO NECESSARIO. O fix do INF não afecta o código C; o .sys permanece
+inalterado (hash igual ao registado acima, confirmado).
+
+### Testes standalone — 29/29 PASS
+
+`teste_umc_monitor_fase46_standalone.py` — sem importar src/, sem deps externas.
+Cobre: constantes do header (regex), códigos IOCTL, structs ctypes (tamanhos),
+ring buffer (push/drain/overflow/drop-count), extensão filter (allowlist/bloqueio),
+bitmask de event flags.
+
+### Recovery docs — CRIADOS
+
+`kernel/umc_monitor/RECOVERY.md` — pré-condições, revert, verificação, logs,
+notas de segurança.
+
+### CAT blocker — DOCUMENTADO
+
+`kernel/umc_monitor/BLOCKER_CAT.md` — inf2cat ausente; makecat.exe falha com
+`CryptCATCDFOpen ERROR_INVALID_PARAMETER` (0x57); CDF tentado rejeitado;
+opções A/B/C propostas. Sem signtool, sem cert store, sem testsigning.
+
+### Summaries extraídos dos reports commitados
+
+- **detector** (`gpu_model_detector_snapshot_43.json`): scan de processos GPU,
+  qwen_image_edit_2511_bf16.safetensors visível/não visível por processo, scores.
+- **inventory** (`inventory_models_15.json`): root models, total_files/dirs/bytes,
+  timestamp 2027-01-01T15:45:49Z.
+- **audit** (`placement_engine_45.json`): Fase 45, testes T1_header/T2_plan/
+  T3_abort/T4_hysteresis, timestamp unix.
+
+### Regras cumpridas
+
+- Sem install, sem assinar, sem carregar, sem cert store, sem bcdedit/testsigning.
+- Commit seletivo: kernel/umc_monitor/ + teste standalone + docs + PROGRESS.md.
+- Skills/.agents excluídos do commit.

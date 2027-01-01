@@ -27,8 +27,12 @@ umc_monitor.sys = 1
 umc_monitor.sys
 
 [UmcMonitor_Install]
+Include   = wdf\kmdf.mdx
 CopyFiles = Drivers_Dir
 AddReg    = UmcMonitor_Install_AddReg
+AddService = umc_monitor, %SPSVCINST_ASSOCSERVICE%, umc_monitor_Service_Inst
+KmdfService          = umc_monitor, UmcMonitor_wdfsect
+KmdfLibraryVersion   = 1.33
 
 [UmcMonitor_Install.HW]
 AddReg = UmcMonitor_PnpLockdown
@@ -39,19 +43,12 @@ HKR,,PnpLockdown,0x00010001,1
 [UmcMonitor_Install_AddReg]
 HKR,,Description,0x00000000,%SVCDESC%
 
-[UmcMonitor_Install.Services]
-AddService = umc_monitor, %SPSVCINST_ASSOCSERVICE%, umc_monitor_Service_Inst
-
 [umc_monitor_Service_Inst]
 ServiceType    = 1
 StartType      = 3
 ErrorControl   = 1
 ServiceBinary  = %12%\umc_monitor.sys
 LoadOrderGroup = Base
-
-[UmcMonitor_Install.Wdf]
-KmdfService         = umc_monitor, UmcMonitor_wdfsect
-KmdfLibraryVersion  = 1.33
 
 [UmcMonitor_wdfsect]
 KmdfLibraryVersion = 1.33
