@@ -708,3 +708,33 @@ inviabilidade de 1-byte chunks sobre 16 MB).
 - Sem escrever em D:\; sem carregar/unpickle modelos.
 - SEM quantizar/alterar modelo.
 - Sem subagentes longos.
+
+## Fase 45 — Placement engine user-mode: plano byte-exato (2027-01-01)
+
+### Entregue
+
+- `src/umc_placement_engine.py` — engine determinístico: tiers gpu0>gpu1>ram>disk
+  com budgets (capacity - reservation, cena coder ocupado), nunca forçar disk
+  (allow_disk_tier=False por defeito), header safetensors lido read-only via
+  struct/JSON, plano byte-exato com rollback em abort, streaming copy com SHA-256
+  por janela (origem só liberta após destino verificar), histerese anti-thrash
+  (margens promote/demote + dwell gate), journal JSONL.
+- `teste_placement_engine_45.py` — 19/19 PASS (ver reports/placement_engine_45.json).
+
+### Evidência
+
+| Teste | Resultado |
+|-------|-----------|
+| T1 header real | 1934 tensors, 40860802176 bytes, determinista |
+| T2 plano | gpu0 10.00 GB (budget-exato), gpu1 6.00 GB (budget-exato), ram 22.09 GB, disk 0 |
+| T3 abort-antes-OOM | PlacementError + rollback (todos tiers 0 bytes) |
+| T4 anti-thrash | load==budget: sem decisão; over-budget: demote gpu0→gpu1; coder busy: 0 decisões; dwell: 2ª chamada vazia |
+| T5 migração real | 3 MiB temp (não D:\), SHA-256 src==dst, short-read → StreamCopyError, origem intacta |
+
+### Regras cumpridas
+
+- Sem instalar/carregar driver, sem reboot, sem testsigning, sem system changes.
+- Sem ComfyUI Run/geração, sem matar/evict coder.
+- Sem quantizar/alterar modelo (apenas leitura do header + blob de teste em temp).
+- Commit seletivo: apenas ficheiros da Fase 45 (skills-lock excluído).
+
