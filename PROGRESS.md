@@ -280,3 +280,48 @@ STATUS: DONE - Flag `--aimdo-force` implementada e testada com sucesso. Para ver
 - KMDF / test-signing
 - App real ComfyUI com allocator activo
 - Calibracao dinamica de tiers
+
+---
+
+## 2027-01-01 — Multi-GPU pool harness (teste_pool_multi_gpu.py): ALL CHECKS PASSED
+
+**Comando:** `"C:/Users/luisf/scoop/apps/python/current/python.exe" -I proxy/cuda_shim/teste_pool_multi_gpu.py`
+**Exit:** 0
+**Resultado:** ALL CHECKS PASSED
+
+**Fixes aplicados nesta sessao:**
+- `teste_pool_multi_gpu.py` linha 345: bloco duplicado `del allocated` removido
+  (run 3崩溃 com `UnboundLocalError: cannot access local variable 'allocated'`
+  porque o nome ja foi apagado pelo primeiro `del` na linha 338).
+  Run 4 passa com exit 0 apos a correcao.
+
+**Evidencia bruta (stdout do run 4):**
+- Setup: torch 2.15.0+cu134, device_count=2, cuda:0=RTX 5060 Ti, cuda:1=RTX 3060
+- Calibracao H2D: gpu0 5536.8 MiB/s (4 MiB), gpu1 1319.7 MiB/s (4 MiB); ratio=4.20
+- Concurrent load: 8 tensors (4 por GPU), shadow em 8/8, errors+=0, alloc+=8
+- Placement calibrado: fast=115.7 MiB (90%), slow=12.3 MiB (10%) — 2 tensors
+- CRC: corruption via cudaMemcpy H2D detectada, umc_repair restaura, verify==1
+  em 2 tensors (crc_fail=2, repair=2 no stats final)
+- Free-all: errors=0, delta alloc-free=2 (<=8 tolerancia)
+
+**Stats final:** alloc=14, free=12, bytes=144740351, sync=0, errors=0,
+overflow=0, reject=0, promote=0, repair=2, corrupt=0, crc_fail=2, evict=0
+
+**Nota:** overflow=0 e reject=0 porque os budgets (512/256 MiB) nunca foram
+atingidos com tensores de 1-8 KiB + 128 MiB de placement. O caminho
+overflow/reject permanece coberto por teste_overflow_3060.py e
+teste_corruption_3060.py.
+
+**Risk category 2:** processo isolado, GPUs reais, sem efeitos de sistema/driver.
+
+**Provado nesta sessao:**
+- Pool multi-GPU real: allocator activo em cuda:0 E cuda:1 em simultaneo
+- Calibracao dinamica mede H2D real e decide placement (gpu0 4.2x mais rapida)
+- CRC corruption detect + repair em tensores colocados por calibracao
+- Free-all sem leak com allocator UMC activo nas duas GPUs
+
+**Nao provado / falta:**
+- Integracao ComfyUI node pack (shim activo em geracao real)
+- Overflow/reject sob pressao real de budget neste harness (coberto nos testes 3060)
+- KMDF / test-signing
+- App real ComfyUI com allocator activo
