@@ -253,3 +253,30 @@ STATUS: DONE - Flag `--aimdo-force` implementada e testada com sucesso. Para ver
 - Contextos CUDA (shim activo apenas durante teste, nao em sessao ComfyUI)
 - PCIe 3060 Gen2x4 (throughput 1.1-2.2 GiB/s confirmado — abaixo do Gen3 teorico)
 - CRT/env no PyInstaller (DLL compilada manualmente, nao testada em exe empacotado)
+
+---
+
+## 2026-01-01 — Controlled E2E test: content detection → CRC repair → free-all
+
+**Comando:** `"C:/Users/luisf/scoop/apps/python/current/python.exe" -I "C:/Users/luisf/driver-umc/proxy/cuda_shim/teste_app_controlada.py"`
+**Exit:** 0
+**Resultado:** ALL CHECKS PASSED — 20/20 checks
+
+**Evidência bruta (stdout do teste):**
+- Step 1: fixture 63552 bytes; detect() → SAFETENSORS, header_ok=True, n_tensors=11, F16+F32; load_plan() → 11 tensors, total 0.07 MiB, todos gpu0
+- Step 2: 11 tensors allocated, target_ptr=0x1505812400; umc_enable_shadow OK, umc_set_crc OK, CRC valid before corruption; cudaMemcpy H2D corruption 256 bytes → CRC detects corruption; umc_repair → CRC valid after repair; byte[0]=0xAB OK, byte[255]=0xAB OK; SHA-256 == ref OK; errors delta=0
+- Step 3: post-free stats alloc=11, free=11, errors=0, overflow=0; no errors after free; no leak (delta=0)
+
+**Risk category 2 — razão:** teste controlado em processo isolado com GPU física; sem instalação de driver, sem KMDF, sem ComfyUI, sem efeitos persistentes no sistema. Falha de teste não tem blast radius além do processo Python.
+
+**Provado nesta sessão:**
+- Pipeline completo: content detection → header-only placement plan → CUDAPluggableAllocator (UMC path) → CRC32 corruption detect → umc_repair → byte restore → SHA-256 equality → free-all no leak
+- `umc_enable_shadow` + `umc_set_crc` + `umc_verify` + `umc_repair` em bloco device GPU
+- Corrupção real via cudaMemcpy H2D detectada pelo CRC do shim
+
+**Não provado / falta:**
+- Integracao ComfyUI node pack (shim activo em geracao real)
+- Pool real multi-GPU em carga (apenas gpu0 no teste)
+- KMDF / test-signing
+- App real ComfyUI com allocator activo
+- Calibracao dinamica de tiers
