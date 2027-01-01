@@ -664,3 +664,47 @@ Estado runtime (read-only):
 - Sem install, sem reboot, sem testsigning, sem system changes, sem ComfyUI Run.
 - Sem tocar em NVIDIA driver.
 - Leitura de fontes + queries read-only (sc, Get-PnpDevice, Get-PnpDeviceProperty).
+
+## Fase 44 — Chunk transfer benchmark: 1B vs 2B vs aligned-grouped (2027-01-01)
+
+### Metodo
+
+`teste_chunk_transfer_44.py` — benchmark em Python (sem CUDA, sem D:\), 16 MB de
+bytes aleatorios (numpy seed=42), 6 configs de chunk size. Para cada config:
+copia chunk por chunk para um bytearray de reassembly, calcula SHA-256 de cada
+chunk (sha256 do source range) e ao final verifica SHA-256 do bytearray
+recomposto contra o range correspondente do source. SEM quantizacao/alteracao
+do modelo. Sem kernel driver, sem GPU.
+
+Parametros: SOURCE_BYTES=16 MB, CHUNKS_PER_CONFIG=200000 (bounded, evita
+inviabilidade de 1-byte chunks sobre 16 MB).
+
+### Resultados (reports/chunk_transfer_44.json)
+
+| Chunk size | Chunks | per-chunk (us) | Throughput (MB/s) | SHA match |
+|------------|--------|----------------|-------------------|-----------|
+| 1 B        | 200000 | 1.54           | 0.6               | PASS      |
+| 2 B        | 200000 | 1.56           | 1.2               | PASS      |
+| 4 B        | 200000 | 1.55           | 2.5               | PASS      |
+| 64 B       | 200000 | 1.57           | 38.9              | PASS      |
+| 4 KB       | 4096   | 4.29           | 910.6             | PASS      |
+| 1 MB       | 16     | 1176.31        | 850.1             | PASS      |
+
+### Analise
+
+- **Overhead por chunk e plano ate ~64 B** (~1.5 µs): dominado pelo loop Python
+  (slicing + assignment + SHA por chunk), nao pela transferencia em si.
+- **4 KB amortiza** para 4.29 µs/chunk e 910 MB/s — o SHA e a copia passam a
+  dominar, nao o overhead do loop.
+- **1 MB** atinge ~850 MB/s (copia bulk, SHA por chunk de 1 MB).
+- **Recomendacao**: usar >=4 KB para transfer bulk; 64 B para alinhamento PCIe
+  TLP; evitar 1-2 B (throughput ~0.6-1.2 MB/s, 3 Ordens de magnitude pior).
+- **SHA-256 reassembly**: 6/6 configs com sha_match=PASS — reassembly byte-exato
+  verificado via SHA-256 do range correspondente.
+
+### Regras cumpridas
+
+- Sem install, sem reboot, sem testsigning, sem system changes, sem ComfyUI Run.
+- Sem escrever em D:\; sem carregar/unpickle modelos.
+- SEM quantizar/alterar modelo.
+- Sem subagentes longos.

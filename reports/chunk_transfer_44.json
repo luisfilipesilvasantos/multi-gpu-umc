@@ -1,0 +1,68 @@
+{
+  "timestamp": "2027-01-01T16:03:43Z",
+  "source_bytes": 16777216,
+  "chunks_per_config": 200000,
+  "results": [
+    {
+      "chunk_size": 1,
+      "chunks": 200000,
+      "total_time_s": 0.3074458000010054,
+      "per_chunk_us": 1.537229000005027,
+      "throughput_mbps": 0.6203853273670554,
+      "sha256_source_prefix": "0d6ee0da90cfa8c795bb83a6e4bff10f",
+      "sha256_reassembled_prefix": "0d6ee0da90cfa8c795bb83a6e4bff10f",
+      "sha_match": true
+    },
+    {
+      "chunk_size": 2,
+      "chunks": 200000,
+      "total_time_s": 0.31107279999923776,
+      "per_chunk_us": 1.5553639999961888,
+      "throughput_mbps": 1.2263037030670465,
+      "sha256_source_prefix": "b02d6edc6b1ff2627365377263aa5e70",
+      "sha256_reassembled_prefix": "b02d6edc6b1ff2627365377263aa5e70",
+      "sha_match": true
+    },
+    {
+      "chunk_size": 4,
+      "chunks": 200000,
+      "total_time_s": 0.30932030000258237,
+      "per_chunk_us": 1.5466015000129119,
+      "throughput_mbps": 2.4665030168360453,
+      "sha256_source_prefix": "4b6fd1f6260c138e3828b5c9380812e3",
+      "sha256_reassembled_prefix": "4b6fd1f6260c138e3828b5c9380812e3",
+      "sha_match": true
+    },
+    {
+      "chunk_size": 64,
+      "chunks": 200000,
+      "total_time_s": 0.3135212000015599,
+      "per_chunk_us": 1.5676060000077996,
+      "throughput_mbps": 38.935265780876264,
+      "sha256_source_prefix": "ce87ecd07250179fc2733862b1536983",
+      "sha256_reassembled_prefix": "ce87ecd07250179fc2733862b1536983",
+      "sha_match": true
+    },
+    {
+      "chunk_size": 4096,
+      "chunks": 4096,
+      "total_time_s": 0.017570700001670048,
+      "per_chunk_us": 4.2897216800952265,
+      "throughput_mbps": 910.6068624744172,
+      "sha256_source_prefix": "b2191a9d0f24a060eb17a9c3cef05631",
+      "sha256_reassembled_prefix": "b2191a9d0f24a060eb17a9c3cef05631",
+      "sha_match": true
+    },
+    {
+      "chunk_size": 1048576,
+      "chunks": 16,
+      "total_time_s": 0.018820899997081142,
+      "per_chunk_us": 1176.3062498175714,
+      "throughput_mbps": 850.1187510948666,
+      "sha256_source_prefix": "b2191a9d0f24a060eb17a9c3cef05631",
+      "sha256_reassembled_prefix": "b2191a9d0f24a060eb17a9c3cef05631",
+      "sha_match": true
+    }
+  ],
+  "recommendation": "Use >=4KB chunks for bulk transfer; 64B for PCIe TLP alignment; avoid 1-2B chunks"
+}
