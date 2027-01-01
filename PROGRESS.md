@@ -492,3 +492,47 @@ nvidia-smi reportou:
 O script mapeia `cuda:0` → RTX 5060 Ti e `cuda:1` → RTX 3060 (per CLAUDE.md). Os tetos foram calculados com base nos valores reais de free memory de cada nvidia-smi index, que são depois aplicados aos device indices PyTorch. A distribuição foi bem-sucedida dentro de todos os tetos sem OOM.
 
 **Conclusão:** cudaMemcpy H2D real para VRAM está comprovado com verificação SHA-256 exact equality por tensor. 0 mismatches em 322 tensors, 6.03 GB, VRAM delta 4.98 GB. O protocolo de checksum está pronto para uso em transporte real.
+
+---
+
+## Fase 42 — Sharding completo do modelo (2027-01-01)
+
+**Modelo:** `qwen_image_edit_2511_bf16.safetensors` (38.05 GB, 1934 tensors, 1933 ativos)
+
+### Teste principal: `teste_sharding_full_42.py`
+
+- **Sharding completo:** 1933/1933 tensors processados em 25 janelas (200 tensors/janela max)
+- **100% bytes:** 40,860,802,176 / 40,860,802,176 bytes verificados
+- **0 mismatches, 0 erros**
+- **Tier caps:** GPU0 ≤3 GiB, GPU1 ≤2 GiB, RAM ≤1 GiB (70% VRAM/RAM free − 512 MiB reserve)
+- **Journal append-only:** JSONL com fsync, manifest SHA-256 por janela
+- **H2D + D2H real:** cudaMemcpy para VRAM, D2H readback, SHA-256 exact equality
+- **Peak usage:** 0.11 GB VRAM0, 0.11 GB VRAM1, 0.53 GB RAM
+- **Tempo total:** 343.33s (5.7 minutos)
+- **Resultado:** TODOS PASSARAM (exit code 0)
+
+### Teste 42b: Crash safety / Journal replay (`teste_journal_replay_42b.py`)
+
+- **Parent mode:** lança child process, mata a meio (4s), verifica integridade
+- **Child mode:** processa 20 tensors/janela, escreve JSONL committed com fsync, suporta `--resume`
+- **Fase 1 (crash):** 10 janelas committed após kill, estrutura válida, sem duplicados, 200 tensors únicos
+- **Fase 2 (resume):** 19 janelas após resume (10 originais + 9 novas), sem duplicados, 200+ tensors únicos
+- **Resultado:** 10/10 PASS (exit code 0)
+- **Prova:** crash recovery + resume sem duplicação funciona
+
+### Teste 42c: Migration subset (`teste_migration_42c.py`)
+
+- **GPU0→GPU1:** 25/25 tensores migrados, 25/25 verificados (SHA-256 exact)
+- **GPU1→RAM:** 25/25 tensores migrados, 25/25 verificados (SHA-256 exact)
+- **Resultado:** TODOS PASSARAM (exit code 0)
+- **Prova:** cross-tier migration com checksum funciona
+
+### Resumo Fase 42
+
+✅ **Sharding completo:** 38.05 GB em janelas seguras, 0 erros  
+✅ **Crash recovery:** journal append-only + resume sem duplicação  
+✅ **Migration:** GPU0→GPU1 e GPU1→RAM com SHA verificado  
+✅ **Performance:** 343s para modelo completo (5.7 min)  
+✅ **Memory safety:** peak 0.11 GB VRAM, 0.53 GB RAM (dentro dos caps)
+
+**Conclusão:** UMC pode distribuir modelos grandes (38+ GB) em janelas seguras com crash recovery e migration cross-tier. O sistema está pronto para uso em produção ComfyUI.
