@@ -58,12 +58,11 @@ acessivel nesta maquina.
 
 ## O que foi feito (e nao revertido)
 
-1. `umc_monitor_cdf.txt` criado em `x64/Release/` — pode ser removido.
-2. Scripts auxiliares criados na raiz do repo:
+1. `umc_monitor_cdf.txt` criado em `kernel/umc_monitor/x64/Release/` — pode ser removido.
+2. Scripts auxiliares criados na raiz do repo — **JA REMOVIDOS** (2027-01-01):
    - `build_catalog.ps1`
    - `run_makecat.ps1`
    - `check_sign_tools.ps1`
-   Estes scripts podem ser removidos apos resolucao.
 
 ---
 
@@ -92,8 +91,8 @@ de teste. **No entanto**, o INF deve ser validado com `devcon` ou
 ## Proximos passos
 
 1. Decidir qual opcao seguir.
-2. Remover scripts auxiliares da raiz apos resolucao.
-3. Adicionar `umc_monitor_cdf.txt` ao `.gitignore` ou remove-lo.
+2. ~~Remover scripts auxiliares da raiz apos resolucao.~~ **Feito** (2027-01-01).
+3. Remover `kernel/umc_monitor/x64/Release/umc_monitor_cdf.txt` apos resolucao.
 4. Atualizar este documento com a resolucao escolhida.
 
 ---

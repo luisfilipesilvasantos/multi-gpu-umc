@@ -9,9 +9,9 @@
 
 | Ficheiro | Tamanho | SHA-256 |
 |----------|---------|---------|
-| `kernel/umc_monitor/x64/Release/umc_monitor.sys` | 18432 bytes | ver `scripts/hash_phase46.ps1` |
-| `kernel/umc_monitor/umc_monitor.inf` | — | ver acima |
-| `kernel/umc_monitor/x64/Release/umc_monitor.cat` | **NAO EXISTE** — ver BLOCKER.md | — |
+| `kernel/umc_monitor/x64/Release/umc_monitor.sys` | 18432 bytes | `3870ac0abf6fb0bcf6815dc8aac1384519ad54f5494837158a30fbb5e08d37df` |
+| `kernel/umc_monitor/umc_monitor.inf` | 1446 bytes | `46735f545b7dc29856cc7fb0f371be894a4a45b53c022ea713cd3794960bc225` |
+| `kernel/umc_monitor/x64/Release/umc_monitor.cat` | **NAO EXISTE** — ver BLOCKER_CAT.md | — |
 
 ---
 
@@ -30,7 +30,7 @@
    pnputil /enum-drivers | Select-String "umc_monitor"
    ```
 
-3. **Inf2cat / assinatura:** O .cat ainda nao existe (ver BLOCKER.md).  
+3. **Inf2cat / assinatura:** O .cat ainda nao existe (ver BLOCKER_CAT.md).  
    Para instalar sem .cat (test signing apenas): usar `inf2cat` quando disponivel,  
    ou instalar via Device Manager com "Have Disk" apontando para o .inf.
 
