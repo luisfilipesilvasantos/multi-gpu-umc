@@ -1,0 +1,5758 @@
+{
+  "model_path_redacted": "D:\\ComfyUI_windows_portable_nvidia_cu126\\ComfyUI_windows_portable\\ComfyUI\\models\\diffusion_models",
+  "model_target": "qwen_image_edit_2511_bf16.safetensors",
+  "nvidia_smi_error": "",
+  "processes": [
+    {
+      "exe_name": "dwm.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 2192,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 2192,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.7638063
+    },
+    {
+      "exe_name": "ApplicationFrameHost.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 5512,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 5512,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:41:23Z",
+      "start_ts": 1798789283.0163157
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 6352,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 6352,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:47:11Z",
+      "start_ts": 1798789631.960515
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 6784,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 6784,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:39:12Z",
+      "start_ts": 1798789152.567506
+    },
+    {
+      "exe_name": "SystemSettings.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 9476,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 9476,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:41:23Z",
+      "start_ts": 1798789283.0162444
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 10408,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 10408,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T15:27:00Z",
+      "start_ts": 1798817220.9205139
+    },
+    {
+      "exe_name": "explorer.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 11832,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 11832,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.15701
+    },
+    {
+      "exe_name": "ShellHost.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 11920,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 11920,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.2043097
+    },
+    {
+      "exe_name": "CrossDeviceResume.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 12140,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 12140,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.3030794
+    },
+    {
+      "exe_name": "SearchHost.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 12464,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 12464,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.0721424
+    },
+    {
+      "exe_name": "TextInputHost.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 12496,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 12496,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:39:04Z",
+      "start_ts": 1798789144.0636597
+    },
+    {
+      "exe_name": "StartMenuExperienceHost.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 12816,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 12816,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.079166
+    },
+    {
+      "exe_name": "NVIDIA Overlay.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 13068,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "access_denied",
+      "open_files_matches": [],
+      "pid": 13068,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.9323764
+    },
+    {
+      "exe_name": "WidgetBoard.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 13488,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 13488,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.233225
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 15852,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 15852,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:55Z",
+      "start_ts": 1798789135.5839295
+    },
+    {
+      "exe_name": "NVIDIA Overlay.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 16400,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 16400,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:56Z",
+      "start_ts": 1798789136.59438
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 16560,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 16560,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.49353
+    },
+    {
+      "exe_name": "TabTip.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 18572,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 18572,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:39:01Z",
+      "start_ts": 1798789141.0625196
+    },
+    {
+      "exe_name": "UniGetUI.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 20264,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 20264,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:39:11Z",
+      "start_ts": 1798789151.6967225
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 21416,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 21416,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:39:48Z",
+      "start_ts": 1798789188.2742977
+    },
+    {
+      "exe_name": "llama-server.exe",
+      "gpu_info": [
+        {
+          "gpu_name": "NVIDIA GeForce RTX 3060",
+          "pid": 25284,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        },
+        {
+          "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+          "pid": 25284,
+          "used_mem_bytes": null,
+          "used_mem_raw": "[N/A]"
+        }
+      ],
+      "has_gpu": true,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 25284,
+      "reasons": [
+        "gpu_compute_app_only"
+      ],
+      "score": 1,
+      "start_time": "2027-01-01T07:40:52Z",
+      "start_ts": 1798789252.3900313
+    },
+    {
+      "exe_name": "unknown",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 0,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "1970-01-01T00:00:00Z",
+      "start_ts": 0.0
+    },
+    {
+      "exe_name": "unknown",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:28Z",
+      "start_ts": 1798789108.295932
+    },
+    {
+      "exe_name": "unknown",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 432,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:25Z",
+      "start_ts": 1798789105.6533315
+    },
+    {
+      "exe_name": "Registry",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 472,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:25Z",
+      "start_ts": 1798789105.680372
+    },
+    {
+      "exe_name": "smss.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1324,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:28Z",
+      "start_ts": 1798789108.3078315
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1524,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.5951867
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1596,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:53:01Z",
+      "start_ts": 1798804381.908831
+    },
+    {
+      "exe_name": "csrss.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1624,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:35Z",
+      "start_ts": 1798789115.3236458
+    },
+    {
+      "exe_name": "fontdrvhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1732,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.607923
+    },
+    {
+      "exe_name": "wininit.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1736,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:38Z",
+      "start_ts": 1798789118.5019562
+    },
+    {
+      "exe_name": "csrss.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1744,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:38Z",
+      "start_ts": 1798789118.5040216
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1808,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.4800832
+    },
+    {
+      "exe_name": "winlogon.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1836,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:38Z",
+      "start_ts": 1798789118.8409655
+    },
+    {
+      "exe_name": "fontdrvhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1952,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.608122
+    },
+    {
+      "exe_name": "services.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1956,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.1707647
+    },
+    {
+      "exe_name": "LsaIso.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1976,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.1863935
+    },
+    {
+      "exe_name": "lsass.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 1984,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.1895916
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2052,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.6633785
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2096,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:42Z",
+      "start_ts": 1798789122.6857848
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2184,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:59Z",
+      "start_ts": 1798789139.0723808
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2216,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.977444
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2312,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:41:24Z",
+      "start_ts": 1798789284.8680763
+    },
+    {
+      "exe_name": "NisSrv.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2328,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:46Z",
+      "start_ts": 1798789126.5834608
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2388,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.037088
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2396,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0373378
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2420,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0381052
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2612,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0678678
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2620,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.068001
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2628,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0681045
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2728,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0864456
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2736,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0867896
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2788,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.0919695
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2828,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.098111
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2860,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.1020768
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 2872,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.1029549
+    },
+    {
+      "exe_name": "WUDFHost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3004,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.1533818
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3052,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.1303926
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3184,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.191558
+    },
+    {
+      "exe_name": "tail.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3204,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T14:47:30Z",
+      "start_ts": 1798814850.6459944
+    },
+    {
+      "exe_name": "NVDisplay.Container.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3212,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.203344
+    },
+    {
+      "exe_name": "node.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 3244,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:07Z",
+      "start_ts": 1798789507.995344
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3336,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2302995
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3388,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2392936
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3436,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2495165
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3444,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2495468
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3452,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2497494
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3488,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:01Z",
+      "start_ts": 1798817221.4130425
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3520,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2572055
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3584,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2626336
+    },
+    {
+      "exe_name": "MemCompression",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3632,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2688324
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3692,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2737324
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3752,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2808416
+    },
+    {
+      "exe_name": "Control Center.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3772,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:54Z",
+      "start_ts": 1798789194.4252005
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3776,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2843876
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3784,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2845984
+    },
+    {
+      "exe_name": "claude.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 3800,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:03Z",
+      "start_ts": 1798789503.9581633
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3804,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.2883172
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 3940,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.3370657
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4188,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.4337423
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4196,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.4337611
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4216,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:48Z",
+      "start_ts": 1798789188.2769852
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4248,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.4474916
+    },
+    {
+      "exe_name": "UserOOBEBroker.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4260,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:41:24Z",
+      "start_ts": 1798789284.250512
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4264,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.4483466
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4280,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.4507852
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4412,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:24Z",
+      "start_ts": 1798789164.768226
+    },
+    {
+      "exe_name": "spoolsv.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4584,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.513772
+    },
+    {
+      "exe_name": "wslservice.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4760,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.603233
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4768,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5841966
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4776,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5853784
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4940,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5956028
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4948,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5966425
+    },
+    {
+      "exe_name": "mDNSResponder.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4956,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5968688
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4968,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5976932
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4980,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.598983
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4988,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5994873
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 4996,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5994947
+    },
+    {
+      "exe_name": "IpOverUsbSvc.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5008,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.5999498
+    },
+    {
+      "exe_name": "nvcontainer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5016,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6000261
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5028,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.600646
+    },
+    {
+      "exe_name": "usbipd.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5040,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6009524
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5048,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6011448
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5056,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.601187
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5064,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6012669
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5092,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:52Z",
+      "start_ts": 1798789252.2948596
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5112,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:42:54Z",
+      "start_ts": 1798789374.1281664
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5132,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:03:18Z",
+      "start_ts": 1798801398.909292
+    },
+    {
+      "exe_name": "MpDefenderCoreService.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5136,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6044168
+    },
+    {
+      "exe_name": "MsMpEng.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5152,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6046472
+    },
+    {
+      "exe_name": "cmd.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 5292,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:52Z",
+      "start_ts": 1798789252.2786672
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5336,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:47:11Z",
+      "start_ts": 1798789631.9602127
+    },
+    {
+      "exe_name": "sshd.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5436,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6175385
+    },
+    {
+      "exe_name": "tailscaled.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5568,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6353743
+    },
+    {
+      "exe_name": "dasHost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5632,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.65518
+    },
+    {
+      "exe_name": "NVDisplay.Container.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5868,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6964016
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 5880,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.6991136
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6092,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:17:23Z",
+      "start_ts": 1798802243.7260487
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6304,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.0918152
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6332,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.8395994
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6392,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.8439455
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6436,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:27:43Z",
+      "start_ts": 1798802863.4986873
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6484,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:29:01Z",
+      "start_ts": 1798802941.0063229
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6520,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.8615634
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6652,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.8482935
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6772,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:43Z",
+      "start_ts": 1798789123.9376652
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 6788,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.6326933
+    },
+    {
+      "exe_name": "pwsh.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 6796,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:28Z",
+      "start_ts": 1798789468.9035316
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7108,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:38Z",
+      "start_ts": 1798789178.6698155
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7276,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.1734965
+    },
+    {
+      "exe_name": "SearchFilterHost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7308,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:26:50Z",
+      "start_ts": 1798817210.714401
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7384,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.249058
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7392,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.2491395
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7468,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.349385
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7668,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:43Z",
+      "start_ts": 1798789483.062096
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7696,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:46Z",
+      "start_ts": 1798817386.4851863
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7728,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:00Z",
+      "start_ts": 1798817220.9684284
+    },
+    {
+      "exe_name": "cowork-svc.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7768,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.3656237
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7776,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.3669896
+    },
+    {
+      "exe_name": "tailscaled.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 7900,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.3839817
+    },
+    {
+      "exe_name": "comfy-mcp.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8044,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:08Z",
+      "start_ts": 1798789508.2848177
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8056,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.45729
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8064,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:43:14Z",
+      "start_ts": 1798789394.886309
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8112,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.4923103
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8116,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:08Z",
+      "start_ts": 1798789508.2031367
+    },
+    {
+      "exe_name": "WindowsPackageManagerServer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8200,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:15Z",
+      "start_ts": 1798789155.0209048
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8372,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.907288
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8444,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.5495183
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8560,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.9120402
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8564,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.5960636
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8600,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.877695
+    },
+    {
+      "exe_name": "DefenderAiPlatformHost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8620,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.6072347
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8708,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.661168
+    },
+    {
+      "exe_name": "NgcIso.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 8900,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.1791897
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9028,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:44Z",
+      "start_ts": 1798789124.90121
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9192,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.1546302
+    },
+    {
+      "exe_name": "vmcompute.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9368,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.234932
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9376,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.235349
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9384,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.2354443
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9492,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:45Z",
+      "start_ts": 1798789125.265162
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9500,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:00Z",
+      "start_ts": 1798789440.3175423
+    },
+    {
+      "exe_name": "taskhostw.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9668,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.8961964
+    },
+    {
+      "exe_name": "python.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 9688,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:08Z",
+      "start_ts": 1798789508.3265896
+    },
+    {
+      "exe_name": "nvcontainer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 9996,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.806197
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10256,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.7560923
+    },
+    {
+      "exe_name": "nvcontainer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10292,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:47Z",
+      "start_ts": 1798789127.0582435
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10372,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:59Z",
+      "start_ts": 1798789139.2771344
+    },
+    {
+      "exe_name": "DefenderSessionHelper.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10400,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.7763083
+    },
+    {
+      "exe_name": "bash.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 10460,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:03Z",
+      "start_ts": 1798789503.1659732
+    },
+    {
+      "exe_name": "nvcontainer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10556,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.8243468
+    },
+    {
+      "exe_name": "sihost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10568,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.8228085
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10600,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:57:00Z",
+      "start_ts": 1798804620.5839412
+    },
+    {
+      "exe_name": "nvcontainer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10748,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.840741
+    },
+    {
+      "exe_name": "cmd.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 10776,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.8963685
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10876,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:08Z",
+      "start_ts": 1798789208.5192914
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10884,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.59031
+    },
+    {
+      "exe_name": "slu-service.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10920,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.9817696
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 10972,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T08:11:00Z",
+      "start_ts": 1798791060.2693112
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 11140,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.581306
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 11208,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:52Z",
+      "start_ts": 1798789132.615316
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 11532,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.0581248
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 11724,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T08:21:07Z",
+      "start_ts": 1798791667.4340801
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12012,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:41:23Z",
+      "start_ts": 1798789283.841906
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12028,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:42:53Z",
+      "start_ts": 1798789373.781227
+    },
+    {
+      "exe_name": "ollama.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12148,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:05Z",
+      "start_ts": 1798789205.9065473
+    },
+    {
+      "exe_name": "grep.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12332,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T14:47:30Z",
+      "start_ts": 1798814850.6585288
+    },
+    {
+      "exe_name": "CrossDeviceService.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12352,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.6513286
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12788,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:59Z",
+      "start_ts": 1798789139.3772905
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12836,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:03:18Z",
+      "start_ts": 1798801398.9515178
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12936,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:12Z",
+      "start_ts": 1798789152.9913547
+    },
+    {
+      "exe_name": "nvsphelper64.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 12992,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:53Z",
+      "start_ts": 1798789133.9184723
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13036,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:05Z",
+      "start_ts": 1798789205.9113483
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13352,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.1521933
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13412,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:08Z",
+      "start_ts": 1798789508.2932518
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13480,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:45Z",
+      "start_ts": 1798789245.9190423
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13516,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:08Z",
+      "start_ts": 1798789208.533568
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13536,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.753731
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13540,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:55Z",
+      "start_ts": 1798789135.270036
+    },
+    {
+      "exe_name": "bash.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 13612,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:43Z",
+      "start_ts": 1798789483.1199248
+    },
+    {
+      "exe_name": "RuntimeBroker.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13656,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.3195052
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13708,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.3375266
+    },
+    {
+      "exe_name": "WidgetService.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 13988,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.521492
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 14032,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:43:07Z",
+      "start_ts": 1798789387.3146105
+    },
+    {
+      "exe_name": "node.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 14052,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:36Z",
+      "start_ts": 1798789476.5672047
+    },
+    {
+      "exe_name": "seelen-ui.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 14272,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:54Z",
+      "start_ts": 1798789134.7304013
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 14344,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:26:07Z",
+      "start_ts": 1798802767.9633205
+    },
+    {
+      "exe_name": "bash.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 14416,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:43Z",
+      "start_ts": 1798789483.149449
+    },
+    {
+      "exe_name": "ollama app.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 14824,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:04Z",
+      "start_ts": 1798789204.2343533
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 14992,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:55Z",
+      "start_ts": 1798789135.008643
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15072,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:13Z",
+      "start_ts": 1798789153.3759797
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15080,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:13Z",
+      "start_ts": 1798789153.3833852
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15124,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:48Z",
+      "start_ts": 1798789188.0447793
+    },
+    {
+      "exe_name": "browse.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15212,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:08Z",
+      "start_ts": 1798789208.5137231
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15440,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:26:00Z",
+      "start_ts": 1798817160.651681
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15448,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:56Z",
+      "start_ts": 1798789136.4949975
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 15876,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:55Z",
+      "start_ts": 1798789135.5869763
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16080,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.5518146
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16112,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:55Z",
+      "start_ts": 1798789135.8600175
+    },
+    {
+      "exe_name": "MicrosoftStartFeedProvider.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16204,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:55Z",
+      "start_ts": 1798789135.8854554
+    },
+    {
+      "exe_name": "RuntimeBroker.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16408,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:56Z",
+      "start_ts": 1798789136.596299
+    },
+    {
+      "exe_name": "NVIDIA Overlay.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16476,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:56Z",
+      "start_ts": 1798789136.6432397
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16568,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:59Z",
+      "start_ts": 1798789139.1692765
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 16888,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:00Z",
+      "start_ts": 1798817220.9392457
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17072,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.3805268
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17140,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.503286
+    },
+    {
+      "exe_name": "NVIDIA Overlay.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17252,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:56Z",
+      "start_ts": 1798789136.8333497
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17504,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.364826
+    },
+    {
+      "exe_name": "NVIDIA Overlay.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17700,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:57Z",
+      "start_ts": 1798789137.4802508
+    },
+    {
+      "exe_name": "umc_manager.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17816,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:57Z",
+      "start_ts": 1798789137.6753209
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 17824,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:41:23Z",
+      "start_ts": 1798789283.6267028
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18144,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.8521078
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18220,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:51:52Z",
+      "start_ts": 1798804312.951563
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18316,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:38:58Z",
+      "start_ts": 1798789138.8910463
+    },
+    {
+      "exe_name": "ctfmon.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18564,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:01Z",
+      "start_ts": 1798789141.0551453
+    },
+    {
+      "exe_name": "caveman-mcp.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18760,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:08Z",
+      "start_ts": 1798789208.5286136
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18892,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:03Z",
+      "start_ts": 1798789143.0957017
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 18980,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:12Z",
+      "start_ts": 1798789152.5776055
+    },
+    {
+      "exe_name": "cua-driver.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 19296,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:03Z",
+      "start_ts": 1798789143.0886664
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20096,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:12Z",
+      "start_ts": 1798789152.726127
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20132,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:13Z",
+      "start_ts": 1798789153.016868
+    },
+    {
+      "exe_name": "umc_manager.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20152,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:10Z",
+      "start_ts": 1798789150.8892574
+    },
+    {
+      "exe_name": "SecurityHealthSystray.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20176,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:11Z",
+      "start_ts": 1798789151.337273
+    },
+    {
+      "exe_name": "SecurityHealthService.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20196,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:11Z",
+      "start_ts": 1798789151.3516076
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20296,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:17:31Z",
+      "start_ts": 1798802251.221366
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20332,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:25:53Z",
+      "start_ts": 1798802753.3252828
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20344,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:12Z",
+      "start_ts": 1798789152.1426737
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20396,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:12Z",
+      "start_ts": 1798789152.167854
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20588,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:08Z",
+      "start_ts": 1798789208.541206
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20672,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:49Z",
+      "start_ts": 1798817269.0668395
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20688,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:13Z",
+      "start_ts": 1798789153.6002152
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20796,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:13Z",
+      "start_ts": 1798789153.687796
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20804,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:13Z",
+      "start_ts": 1798789153.691678
+    },
+    {
+      "exe_name": "wscript.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 20940,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:23Z",
+      "start_ts": 1798789163.5302196
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 21168,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:43:12Z",
+      "start_ts": 1798789392.591911
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 21196,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:26:02Z",
+      "start_ts": 1798817162.8207083
+    },
+    {
+      "exe_name": "python.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 21352,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:24Z",
+      "start_ts": 1798789164.7575886
+    },
+    {
+      "exe_name": "SearchIndexer.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 21368,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:26Z",
+      "start_ts": 1798789166.1375775
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22168,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:46Z",
+      "start_ts": 1798789246.4708252
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22200,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:45Z",
+      "start_ts": 1798789245.3448877
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22212,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:48Z",
+      "start_ts": 1798789188.2078073
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22412,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:42:25Z",
+      "start_ts": 1798789345.1255875
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22472,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:38Z",
+      "start_ts": 1798789178.4226005
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22592,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:48Z",
+      "start_ts": 1798789188.3716445
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22756,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:41:20Z",
+      "start_ts": 1798789280.8382258
+    },
+    {
+      "exe_name": "DataExchangeHost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22800,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T08:31:44Z",
+      "start_ts": 1798792304.003159
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 22944,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:46Z",
+      "start_ts": 1798789246.0604775
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23144,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:45Z",
+      "start_ts": 1798789245.7762833
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23476,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:37Z",
+      "start_ts": 1798789477.6533692
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23636,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:50:11Z",
+      "start_ts": 1798804211.9259293
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23676,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:50Z",
+      "start_ts": 1798789190.940523
+    },
+    {
+      "exe_name": "browse.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23680,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:08Z",
+      "start_ts": 1798789508.1975513
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23688,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:17:33Z",
+      "start_ts": 1798802253.553389
+    },
+    {
+      "exe_name": "identity_helper.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 23964,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:49Z",
+      "start_ts": 1798789189.6112032
+    },
+    {
+      "exe_name": "smartscreen.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 24316,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:26:47Z",
+      "start_ts": 1798817207.7053702
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 24336,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:49Z",
+      "start_ts": 1798789189.7403035
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 24520,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:47:04Z",
+      "start_ts": 1798789624.7873626
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 24532,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:46Z",
+      "start_ts": 1798789246.2022429
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 24556,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:33:49Z",
+      "start_ts": 1798803229.8522296
+    },
+    {
+      "exe_name": "node.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 24608,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:40:08Z",
+      "start_ts": 1798789208.5333636
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25020,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:45:08Z",
+      "start_ts": 1798789508.0037897
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25072,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:39:52Z",
+      "start_ts": 1798789192.7303865
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25156,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T08:21:04Z",
+      "start_ts": 1798791664.3337
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25428,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:16:14Z",
+      "start_ts": 1798816574.424244
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25464,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:27:32Z",
+      "start_ts": 1798802852.707956
+    },
+    {
+      "exe_name": "conhost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25556,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T07:44:28Z",
+      "start_ts": 1798789468.9432383
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 25840,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:27:14Z",
+      "start_ts": 1798802834.9175813
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26040,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:27:47Z",
+      "start_ts": 1798802867.3875248
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26116,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:27:32Z",
+      "start_ts": 1798802852.702416
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26340,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:59:50Z",
+      "start_ts": 1798804790.5040243
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26404,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:28:23Z",
+      "start_ts": 1798802903.708324
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26564,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:35:00Z",
+      "start_ts": 1798803300.3249705
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26576,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:31:25Z",
+      "start_ts": 1798803085.990427
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26596,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:28:47Z",
+      "start_ts": 1798802927.35269
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26612,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:33:42Z",
+      "start_ts": 1798803222.3923025
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 26788,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:33:41Z",
+      "start_ts": 1798803221.6078224
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 27348,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:32:37Z",
+      "start_ts": 1798803157.061727
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 27380,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:27:46Z",
+      "start_ts": 1798802866.134155
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 27784,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:30:28Z",
+      "start_ts": 1798803028.421582
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28056,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:23:55Z",
+      "start_ts": 1798817035.6700943
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28224,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:36:18Z",
+      "start_ts": 1798803378.9701464
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28252,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:01Z",
+      "start_ts": 1798817221.0604248
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28344,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:31:41Z",
+      "start_ts": 1798803101.783553
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28428,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:31:05Z",
+      "start_ts": 1798803065.3463385
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28636,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:48:06Z",
+      "start_ts": 1798804086.8446288
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 28980,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:32:51Z",
+      "start_ts": 1798803171.793642
+    },
+    {
+      "exe_name": "svchost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29024,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:25:26Z",
+      "start_ts": 1798817126.491609
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29064,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:46:33Z",
+      "start_ts": 1798803993.7890975
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29380,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:59:20Z",
+      "start_ts": 1798804760.7226105
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29512,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:49:39Z",
+      "start_ts": 1798804179.4719093
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29588,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:47:18Z",
+      "start_ts": 1798804038.947583
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29632,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:57Z",
+      "start_ts": 1798817397.062265
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29688,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:26:00Z",
+      "start_ts": 1798817160.6941645
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 29904,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:06:50Z",
+      "start_ts": 1798816010.1961896
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 30216,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:53:01Z",
+      "start_ts": 1798804381.8636386
+    },
+    {
+      "exe_name": "RuntimeBroker.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 30268,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T11:31:05Z",
+      "start_ts": 1798803065.3759596
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 30860,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:00Z",
+      "start_ts": 1798817220.5400648
+    },
+    {
+      "exe_name": "python.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 30912,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:46Z",
+      "start_ts": 1798817386.54481
+    },
+    {
+      "exe_name": "Opensky.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31104,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:01Z",
+      "start_ts": 1798817221.413034
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31124,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:30:01Z",
+      "start_ts": 1798817401.4713352
+    },
+    {
+      "exe_name": "msedge.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31284,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T12:14:19Z",
+      "start_ts": 1798805659.805056
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31552,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:26:10Z",
+      "start_ts": 1798817170.1262784
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31568,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:27:51Z",
+      "start_ts": 1798817271.8447454
+    },
+    {
+      "exe_name": "SearchProtocolHost.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31624,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:17:45Z",
+      "start_ts": 1798816665.8219447
+    },
+    {
+      "exe_name": "msedgewebview2.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31684,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:25:59Z",
+      "start_ts": 1798817159.7018015
+    },
+    {
+      "exe_name": "bash.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 31812,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:46Z",
+      "start_ts": 1798817386.460545
+    },
+    {
+      "exe_name": "WmiPrvSE.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 31896,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:28:41Z",
+      "start_ts": 1798817321.9049418
+    },
+    {
+      "exe_name": "bash.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 32296,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:46Z",
+      "start_ts": 1798817386.476906
+    },
+    {
+      "exe_name": "chrome.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": "not_scanned",
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": "not_scanned",
+      "open_files_matches": [],
+      "pid": 32324,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:56Z",
+      "start_ts": 1798817396.9369788
+    },
+    {
+      "exe_name": "bash.exe",
+      "gpu_info": [],
+      "has_gpu": false,
+      "memory_maps_error": null,
+      "memory_maps_matches": [],
+      "model_file_visible": false,
+      "open_files_error": null,
+      "open_files_matches": [],
+      "pid": 32616,
+      "reasons": [
+        "no_model_file_no_gpu"
+      ],
+      "score": 0,
+      "start_time": "2027-01-01T15:29:46Z",
+      "start_ts": 1798817386.5243082
+    }
+  ],
+  "processes_score_4": 0,
+  "processes_with_gpu": 21,
+  "processes_with_model_file": 0,
+  "timestamp": "2027-01-01T15:30:18Z",
+  "total_processes": 329
+}

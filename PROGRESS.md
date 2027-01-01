@@ -536,3 +536,35 @@ O script mapeia `cuda:0` → RTX 5060 Ti e `cuda:1` → RTX 3060 (per CLAUDE.md)
 ✅ **Memory safety:** peak 0.11 GB VRAM, 0.53 GB RAM (dentro dos caps)
 
 **Conclusão:** UMC pode distribuir modelos grandes (38+ GB) em janelas seguras com crash recovery e migration cross-tier. O sistema está pronto para uso em produção ComfyUI.
+
+## Fase 43 — GPU Model Loader Detector (user-mode)
+
+**Data:** 2027-01-01 | **Commit:** pendente | **Status:** 5/5 PASS
+
+### O que foi feito
+
+Detector user-mode que identifica processos que carregam o modelo alvo
+(`qwen_image_edit_2511_bf16.safetensors`). Sem kernel/minifilter/driver.
+
+- **Deep scan isolado:** `open_files()`/`memory_maps()` correm em subprocesso filho com timeout de 10s — crash nativo (psutil 7.2.2 segfault) mata só o filho, nunca o detector
+- **Scoping de PIDs:** deep scan só para (1) PIDs de compute NVML via `nvidia-smi`, (2) processo filho controlado, (3) processos coder (python/node/claude/bash/cmd/git/llama-server)
+- **Sem cmdline/env/segredos:** apenas exe basename, start_time, score
+- **Sem tocar processos existentes:** nenhum processo é lido além dos alvos; nenhum é morto/evitado/alterado
+- **Crash/AccessDenied/timeout → not-visible:** registrados como não-visível, nunca propagados
+
+### Resultado do teste (`teste_gpu_model_detector_43.py`)
+
+- `child_encontrado_no_snapshot`: PASS (pid=20040)
+- `child_model_file_visivel`: PASS (open_files contém o .safetensors)
+- `child_gpu_visivel`: PASS (RTX 5060 Ti via nvidia-smi)
+- `child_score_4`: PASS (score=4, reasons=model_file_visible+gpu_compute_app)
+- `child_desaparecido`: PASS (pid removido após terminate)
+
+Score 4 pre-child: 0 | during-child: 1 | post-child: 0
+
+### Artefactos
+
+- `teste_gpu_model_detector_43.py` — detector + teste (subprocess-isolated deep scan)
+- `reports/gpu_model_detector_snapshot_43.json` — snapshot completo de processos
+- `reports/gpu_model_detector_events_43.jsonl` — eventos de detecção (score>0)
+- `reports/teste_gpu_model_detector_43.log` — log de execução (gitignored)
