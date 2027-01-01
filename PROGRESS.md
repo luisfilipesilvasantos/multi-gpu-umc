@@ -325,3 +325,44 @@ teste_corruption_3060.py.
 - Overflow/reject sob pressao real de budget neste harness (coberto nos testes 3060)
 - KMDF / test-signing
 - App real ComfyUI com allocator activo
+
+---
+
+## Fase 40 — ComfyUI Node Pack (stubbed, sem instalacao)
+
+**Data:** 2027-01-01
+
+**O que foi feito:**
+- `ComfyUI-UMC/umc_nodes_pack.py`: 3 nodes (UMCActivateShim, UMCPlacementPlan,
+  UMCPoolState) com resolucao lazy de torch/shim/ComfyUI — sem side-effects no
+  import, cada dependencia ausente degrada para string limpa.
+- `ComfyUI-UMC/__init__.py`: exporta o pack novo; `nodes.py` (UMCWanDistribute
+  legado, paths hard-coded) mantido como referencia mas nao exportado.
+- `ComfyUI-UMC/README.md`: documentacao dos nodes, inputs, dependencias e teste.
+- `ComfyUI-UMC/teste_comfyui_pack.py`: 32 checks isolados (python -I), sem GPU,
+  sem ComfyUI, sem instalacao em custom_nodes.
+
+**Bug corrigido:** `umc_nodes_pack.plan()` retornava string nua (sem virgula
+trailing) em dois caminhos de erro (`"umc_model_loader not importable"` e
+`"plan failed: %r" % e`), quebrando o contrato RETURN_TYPES=(STRING,). Corrigido
+para tuplos de 1 elemento.
+
+**Resultado do teste (stdout bruto, 32 checks):**
+```
+=== ALL CHECKS PASSED ===
+EXIT=0
+```
+- Test 1: import + mappings — 9 PASS
+- Test 2: INPUT_TYPES / RETURN_TYPES / CATEGORY — 16 PASS
+- Test 3: dry-run placement plan — 6 PASS (total_mb=12.25, n_tensors=6,
+  gpu0=0.25MB, ram=12.0MB; invalid path e non-safetensors retornam strings
+  de erro corretas)
+- Test 4: pool state — shim DLL ausente neste ambiente, degrada limpo
+  ("shim unavailable: umc_torch_alloc.dll not found") — 1 PASS
+- Test 5: activate fallback — DLL ausente, retorna (False, "shim DLL missing")
+  — 1 PASS
+
+**Risk category 2:** processo isolado, sem GPU, sem efeitos de sistema.
+
+**Nao instalado:** nenhuma copia em ComfyUI/custom_nodes/ foi criada. A
+instalacao e um passo futuro separado.
