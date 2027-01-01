@@ -568,3 +568,37 @@ Score 4 pre-child: 0 | during-child: 1 | post-child: 0
 - `reports/gpu_model_detector_snapshot_43.json` — snapshot completo de processos
 - `reports/gpu_model_detector_events_43.jsonl` — eventos de detecção (score>0)
 - `reports/teste_gpu_model_detector_43.log` — log de execução (gitignored)
+
+## Fase 15 — Inventory recursivo read-only de models/
+
+**Data:** 2027-01-01 | **Commit:** pendente | **Status:** OK
+
+### Resultado
+
+- **Total model files:** 433
+- **Total size:** 1506.94 GB
+
+**Por extensão:**
+| Extensão | Ficheiros | Tamanho | Pickle risk |
+|----------|-----------|---------|-------------|
+| .safetensors | 293 | 1240.98 GB | none |
+| .gguf | 27 | 212.56 GB | none |
+| .pth | 41 | 26.82 GB | HIGH |
+| .pt | 24 | 13.30 GB | HIGH |
+| .bin | 9 | 6.72 GB | HIGH |
+| .onnx | 22 | 4.51 GB | none |
+| .ckpt | 17 | 2.04 GB | HIGH |
+
+**Top subdirectories por tamanho:**
+- diffusion_models: 41 ficheiros, 557.46 GB
+- text_encoders: 27 ficheiros, 246.01 GB
+- checkpoints: 30 ficheiros, 224.76 GB
+- unet: 15 ficheiros, 136.61 GB
+- LLM: 16 ficheiros, 77.71 GB
+- loras: 76 ficheiros, 75.75 GB
+
+**Regras cumpridas:**
+- Sem escrever em D:\ (read-only)
+- Sem carregar/unpickle .ckpt/.pt/.pth/.bin
+- .safetensors: apenas header JSON lido
+- Paths relativos a models/ no relatório
