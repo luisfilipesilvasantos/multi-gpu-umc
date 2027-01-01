@@ -1,0 +1,49 @@
+=== UMC TIER PLAN — LIVE SAFETY CHECK (pre-allocation) ===
+timestamp: 2027-01-01T13:37:49
+model: qwen_image_edit_2511_bf16.safetensors
+path: D:\ComfyUI_windows_portable_nvidia_cu126\ComfyUI_windows_portable\ComfyUI\models\diffusion_models\qwen_image_edit_2511_bf16.safetensors
+
+--- INVENTORY (read-only, header only) ---
+file_bytes:        40,860,802,176  =  38.055 GB
+n_tensors:         1934  (1933 BF16 + 1 F32)
+by_dtype:          BF16 38.055 GB, F32 0.000 GB
+by_class:          transformer_blocks 37.979 GB (99.8%), norm_out 0.035 GB, txt_in 0.021 GB, time_text_embed 0.019 GB, rest <0.01 GB
+largest_tensor:    transformer_blocks.N.img_mod.1.weight  BF16 [18432,3072]  0.105 GB
+
+--- BEFORE (occupancy snapshot) ---
+GPU0 (RTX 3060):    total=12288 MB  free=6487 MB  used=5801 MB  util=28%
+GPU1 (RTX 5060 Ti): total=16311 MB  free=4890 MB  used=11421 MB  util=27%
+RAM:                total=63.91 GB  free=10.33 GB  used=53.58 GB
+PageFile:           total=98.62 GB  free=16.47 GB  [OBSERVED ONLY, NEVER FORCED]
+
+--- SAFETY CEILINGS ---
+GPU0 cap:           (6487 - 512 extra_reserve) * 70% = 4182 MB
+GPU1 cap:           (4890 - 512 extra_reserve) * 70% = 3064 MB
+RAM cap:            10.33 GB * 50% = 5289 MB
+total_safe_capacity: 12535 MB = 12.241 GB
+
+--- SHORTFALL ---
+model - capacity = 38.055 - 12.241 = 25.814 GB  (26433 MB)  SHORTFALL
+
+=== DECISION: ABORT BEFORE ALLOCATION ===
+Reason: model (38.055 GB) exceeds safe tier capacity (12.241 GB) by 25.814 GB.
+No GPU allocation, no RAM allocation, no file read beyond header.
+Source file UNTOUCHED (read-only header parse only).
+No rollback needed — nothing was allocated.
+Coder process NOT killed, NOT evicted, NOT touched.
+PageFile: observed, never forced.
+
+--- AFTER (post-abort confirmation) ---
+GPU0 (RTX 3060):    free=6487 MB  (unchanged)
+GPU1 (RTX 5060 Ti): free=4897 MB  (within normal variance)
+RAM free:           10.37 GB      (unchanged)
+PF free:            16.55 GB      (unchanged)
+
+Risk category 2: isolated process, read-only, no system effects.
+This ABORT is a safety SUCCESS, not a failure.
+
+--- CHECKSUM/INTEGRITY NOTE ---
+No bytes were copied or moved. No CRC/SHA-256 verification step was reached
+because the plan aborted before tier assignment. The checksum-per-chunk protocol
+(described in the task spec) would apply only if a load had proceeded. Source file
+was opened read-only for header parse only; it was not modified, locked, or freed.

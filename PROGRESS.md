@@ -366,3 +366,34 @@ EXIT=0
 
 **Nao instalado:** nenhuma copia em ComfyUI/custom_nodes/ foi criada. A
 instalacao e um passo futuro separado.
+
+---
+
+## Fase 41 — Qwen image edit 2511: safety abort (sem alocacao)
+
+**Data:** 2027-01-01
+
+**Modelo:** `qwen_image_edit_2511_bf16.safetensors` (38.055 GB, 1934 tensores, 1933 BF16 + 1 F32)
+
+**Resultado: ABORT ANTES DE ALOCAR** — plano de tiers excedeu tetos de segurança.
+
+**Inventário read-only (header safetensors apenas):**
+- 1934 tensores, 38.055 GB total
+- `transformer_blocks` domina: 37.979 GB (99.8%)
+- Maior tensor: `transformer_blocks.N.img_mod.1.weight` BF16 [18432,3072] 0.105 GB
+
+**VRAM/RAM antes do plano:**
+- GPU0 (3060): 6487 MB livre, 5801 MB usado, util 28%
+- GPU1 (5060 Ti): 4890 MB livre, 11421 MB usado, util 27%
+- RAM: 10.33 GB livre de 63.91 GB
+- PageFile: 16.47 GB livre — observado, nunca forçado
+
+**Tetos de segurança (com reserva extra 512 MB/GPU):**
+- GPU0: 4182 MB, GPU1: 3064 MB, RAM: 5289 MB → total 12.241 GB
+- Modelo: 38.055 GB → shortfall 25.814 GB → ABORT
+
+**Após abort:** VRAM/RAM inalterados, coder não tocado, ficheiro fonte intacto.
+
+**Log gravado:** `logs/qwen_edit_2511_safety_abort_20270101.log`
+
+**Risk category 2:** processo isolado, read-only, sem efeitos de sistema.
