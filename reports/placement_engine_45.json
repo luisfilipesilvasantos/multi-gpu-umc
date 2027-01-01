@@ -1,0 +1,32 @@
+{
+  "fase": 45,
+  "ts": 1798822736.6173508,
+  "tests": {
+    "T1_header": {
+      "bytes": 40860802176,
+      "tensors": 1934
+    },
+    "T2_plan": {
+      "tier_bytes": {
+        "gpu0": 10734165120,
+        "gpu1": 6436159488,
+        "ram": 23690477568
+      },
+      "total": 40860802176
+    },
+    "T3_abort": {
+      "aborted": true
+    },
+    "T4_hysteresis": {
+      "d1": 0,
+      "d2": 1,
+      "d3": 0,
+      "first": 1,
+      "second": 0
+    },
+    "T5_migration": {
+      "bytes": 3145728,
+      "sha": "152ddc1876e43b7d90ecf304eef13137c17d85765d6eaf2eed58aafc5ac465d8"
+    }
+  }
+}
