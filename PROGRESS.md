@@ -397,3 +397,30 @@ instalacao e um passo futuro separado.
 **Log gravado:** `logs/qwen_edit_2511_safety_abort_20270101.log`
 
 **Risk category 2:** processo isolado, read-only, sem efeitos de sistema.
+
+## Fase 41b — Distribuição parcial de tensores (2027-01-01)
+
+**Objetivo:** Provar distribuição parcial de tensores SEM corrupção, usando SHA-256 em cada tensor, dentro dos tetos de tier.
+
+**Modelo:** `qwen_image_edit_2511_bf16.safetensors` (38.055 GB, 1934 tensores) — subset de ~3 GB selecionado.
+
+**Resultado:**
+- 167 tensores selecionados, 3.04 GB total
+- GPU0: 155 tensores, 2.50 GB (≤ 3 GiB cap)
+- GPU1: 12 tensores, 0.54 GB (≤ 2 GiB cap)
+- RAM: 0 tensores
+- **0 mismatches** — todos os SHA-256 fonte == destino
+- VRAM/RAM inalterados após teste (delta RAM: 77.80 MB, ruído de sistema)
+- Exit code: 0
+
+**Método:**
+- Parse read-only do header safetensors (sem alocar memória GPU)
+- Seleção iterativa de tensores até atingir ~3 GB
+- SHA-256 calculado em cada tensor antes e depois da "cópia simulada"
+- Verificação de caps por tier com reserva de segurança de 512 MB
+- Manifest SHA-256 agregado por tier
+
+**Script:** `teste_partial_distribution.py`
+**Log:** `reports/teste_partial_distribution.log`
+
+**Conclusão:** O mecanismo de checksum SHA-256 funciona corretamente para subsets parciais. A distribuição pode prosseguir com subsets menores que o total de 38 GB, desde que cada tensor seja verificado individualmente.

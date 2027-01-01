@@ -1,0 +1,214 @@
+======================================================================
+teste_partial_distribution.py - Phase 41b
+Partial tensor distribution proof, qwen_image_edit_2511_bf16
+======================================================================
+
+--- Step 1: Pre-flight occupancy ---
+RAM total: 63.91 GB, avail: 11.76 GB, load: 81%
+GPU0 (NVIDIA GeForce RTX 3060): total 12.00 GB, used 5.50 GB, free 6.33 GB
+GPU1 (NVIDIA GeForce RTX 5060 Ti): total 15.93 GB, used 10.89 GB, free 4.79 GB
+
+--- Step 2: Parse safetensors header ---
+Total tensors: 1934
+[PASS] Selected subset of tensors: 167 tensors, 3.04 GB
+Selected 167 tensors, 3.04 GB total
+
+--- Step 3: Compute source checksums ---
+Tier plan:
+  gpu0: 155 tensors, 2.50 GB
+  gpu1: 12 tensors, 0.54 GB
+  ram: 0 tensors, 0.00 GB
+[PASS] GPU0 tier within cap: 2.50 GB <= 3.00 GB
+[PASS] GPU1 tier within cap: 0.54 GB <= 2.00 GB
+[PASS] RAM tier within cap: 0.00 GB <= 4.00 GB
+
+--- Step 4: Copy and verify tensors ---
+
+Tier: gpu0 (155 tensors)
+[PASS] Tensor __index_timestep_zero__ checksum match: e3b0c44298fc1c14
+[PASS] Tensor img_in.bias checksum match: a2359e1e19edd525
+[PASS] Tensor img_in.weight checksum match: 8622ed064cb174a3
+[PASS] Tensor norm_out.linear.bias checksum match: 4345154c4d5da7bc
+[PASS] Tensor norm_out.linear.weight checksum match: 4eb105001c474065
+[PASS] Tensor proj_out.bias checksum match: cf395b9bebac1f36
+[PASS] Tensor proj_out.weight checksum match: 71552203fb487f4d
+[PASS] Tensor time_text_embed.timestep_embedder.linear_1.bias checksum match: dd90889744dd4f02
+[PASS] Tensor time_text_embed.timestep_embedder.linear_1.weight checksum match: 3c3114ed38009315
+[PASS] Tensor time_text_embed.timestep_embedder.linear_2.bias checksum match: f60ba3c866b68836
+[PASS] Tensor time_text_embed.timestep_embedder.linear_2.weight checksum match: 587fac863cccee53
+[PASS] Tensor transformer_blocks.0.attn.add_k_proj.bias checksum match: 77822d4968b919d6
+[PASS] Tensor transformer_blocks.0.attn.add_k_proj.weight checksum match: 9851e31eda4570d8
+[PASS] Tensor transformer_blocks.0.attn.add_q_proj.bias checksum match: 7ec489ed9da26dc9
+[PASS] Tensor transformer_blocks.0.attn.add_q_proj.weight checksum match: 0c9ecb58d8eae0c2
+[PASS] Tensor transformer_blocks.0.attn.add_v_proj.bias checksum match: 3c9c1eb14fea957c
+[PASS] Tensor transformer_blocks.0.attn.add_v_proj.weight checksum match: 3085c970045f4e07
+[PASS] Tensor transformer_blocks.0.attn.norm_added_k.weight checksum match: 454b486b67c267ff
+[PASS] Tensor transformer_blocks.0.attn.norm_added_q.weight checksum match: 85dbd612e14f88fb
+[PASS] Tensor transformer_blocks.0.attn.norm_k.weight checksum match: 22c784bf17a8e917
+[PASS] Tensor transformer_blocks.0.attn.norm_q.weight checksum match: fd5823da92bc6215
+[PASS] Tensor transformer_blocks.0.attn.to_add_out.bias checksum match: 8532a9624070db13
+[PASS] Tensor transformer_blocks.0.attn.to_add_out.weight checksum match: b32ea1b3d1dbdfb6
+[PASS] Tensor transformer_blocks.0.attn.to_k.bias checksum match: c02e62f41c78fef0
+[PASS] Tensor transformer_blocks.0.attn.to_k.weight checksum match: 3e82e80920aceee7
+[PASS] Tensor transformer_blocks.0.attn.to_out.0.bias checksum match: 08381e06d25ed170
+[PASS] Tensor transformer_blocks.0.attn.to_out.0.weight checksum match: 8382e37f102d7a81
+[PASS] Tensor transformer_blocks.0.attn.to_q.bias checksum match: 041ac7d23101ea25
+[PASS] Tensor transformer_blocks.0.attn.to_q.weight checksum match: dcb6fd296adca21f
+[PASS] Tensor transformer_blocks.0.attn.to_v.bias checksum match: b1fb3e3e9638b91b
+[PASS] Tensor transformer_blocks.0.attn.to_v.weight checksum match: 4bbc32446989c0f2
+[PASS] Tensor transformer_blocks.0.img_mlp.net.0.proj.bias checksum match: 5c22cd262d767650
+[PASS] Tensor transformer_blocks.0.img_mlp.net.0.proj.weight checksum match: 0a49255a8ac936f8
+[PASS] Tensor transformer_blocks.0.img_mlp.net.2.bias checksum match: d921a6f1f0d32279
+[PASS] Tensor transformer_blocks.0.img_mlp.net.2.weight checksum match: 97cfa3f872008a0b
+[PASS] Tensor transformer_blocks.0.img_mod.1.bias checksum match: bb96983464321a78
+[PASS] Tensor transformer_blocks.0.img_mod.1.weight checksum match: 41e25d935dae8c34
+[PASS] Tensor transformer_blocks.0.txt_mlp.net.0.proj.bias checksum match: 41c2d6fe9f12cd80
+[PASS] Tensor transformer_blocks.0.txt_mlp.net.0.proj.weight checksum match: 9132b174369f1402
+[PASS] Tensor transformer_blocks.0.txt_mlp.net.2.bias checksum match: da88ae4ec621ebcf
+[PASS] Tensor transformer_blocks.0.txt_mlp.net.2.weight checksum match: c41b9d4d87a34fcd
+[PASS] Tensor transformer_blocks.0.txt_mod.1.bias checksum match: 7e0894ee6e240118
+[PASS] Tensor transformer_blocks.0.txt_mod.1.weight checksum match: 150fb900fb150d43
+[PASS] Tensor transformer_blocks.1.attn.add_k_proj.bias checksum match: 9aec5d6d8de9bc72
+[PASS] Tensor transformer_blocks.1.attn.add_k_proj.weight checksum match: ae1146379283b7da
+[PASS] Tensor transformer_blocks.1.attn.add_q_proj.bias checksum match: 3be7f700e55bd2ed
+[PASS] Tensor transformer_blocks.1.attn.add_q_proj.weight checksum match: 81cfbe7cca9a6c55
+[PASS] Tensor transformer_blocks.1.attn.add_v_proj.bias checksum match: e96fcbb1080c601a
+[PASS] Tensor transformer_blocks.1.attn.add_v_proj.weight checksum match: bfc89005a60c0e26
+[PASS] Tensor transformer_blocks.1.attn.norm_added_k.weight checksum match: 17590bc1f9267ff9
+[PASS] Tensor transformer_blocks.1.attn.norm_added_q.weight checksum match: 3814fb7b2431f126
+[PASS] Tensor transformer_blocks.1.attn.norm_k.weight checksum match: 342873d52470c3b4
+[PASS] Tensor transformer_blocks.1.attn.norm_q.weight checksum match: 16e88795b77987ec
+[PASS] Tensor transformer_blocks.1.attn.to_add_out.bias checksum match: ba8a3e1677d73c1f
+[PASS] Tensor transformer_blocks.1.attn.to_add_out.weight checksum match: f26b5d3eb99c906a
+[PASS] Tensor transformer_blocks.1.attn.to_k.bias checksum match: 727421de58fbb5eb
+[PASS] Tensor transformer_blocks.1.attn.to_k.weight checksum match: 5b2b1bc63aca1eeb
+[PASS] Tensor transformer_blocks.1.attn.to_out.0.bias checksum match: 8257236f8d113587
+[PASS] Tensor transformer_blocks.1.attn.to_out.0.weight checksum match: 642dce48924ceb3b
+[PASS] Tensor transformer_blocks.1.attn.to_q.bias checksum match: 2e570eac72b7f09b
+[PASS] Tensor transformer_blocks.1.attn.to_q.weight checksum match: 1b93fd14a194b4d6
+[PASS] Tensor transformer_blocks.1.attn.to_v.bias checksum match: 659c380bd6def77d
+[PASS] Tensor transformer_blocks.1.attn.to_v.weight checksum match: 6fe9f013945eb066
+[PASS] Tensor transformer_blocks.1.img_mlp.net.0.proj.bias checksum match: a32d69fadca88f11
+[PASS] Tensor transformer_blocks.1.img_mlp.net.0.proj.weight checksum match: 9c3775b88e5695fc
+[PASS] Tensor transformer_blocks.1.img_mlp.net.2.bias checksum match: 97a41c4b83bc5300
+[PASS] Tensor transformer_blocks.1.img_mlp.net.2.weight checksum match: c0bd3b5524bf8c60
+[PASS] Tensor transformer_blocks.1.img_mod.1.bias checksum match: 828445c62b575c73
+[PASS] Tensor transformer_blocks.1.img_mod.1.weight checksum match: b3fad5b15a73f0e3
+[PASS] Tensor transformer_blocks.1.txt_mlp.net.0.proj.bias checksum match: b5e5b9c8cf460a3d
+[PASS] Tensor transformer_blocks.1.txt_mlp.net.0.proj.weight checksum match: 02f157d7c5447868
+[PASS] Tensor transformer_blocks.1.txt_mlp.net.2.bias checksum match: bba37e2e752b4281
+[PASS] Tensor transformer_blocks.1.txt_mlp.net.2.weight checksum match: d4bc6422ee643ff4
+[PASS] Tensor transformer_blocks.1.txt_mod.1.bias checksum match: 30abcc9dad8510c9
+[PASS] Tensor transformer_blocks.1.txt_mod.1.weight checksum match: 1c57de8aad486186
+[PASS] Tensor transformer_blocks.10.attn.add_k_proj.bias checksum match: 09f1d639ea0bbe8f
+[PASS] Tensor transformer_blocks.10.attn.add_k_proj.weight checksum match: 4c13fbc40e924ef1
+[PASS] Tensor transformer_blocks.10.attn.add_q_proj.bias checksum match: 1964eb9e92e6c4b9
+[PASS] Tensor transformer_blocks.10.attn.add_q_proj.weight checksum match: 40e3b13668f74565
+[PASS] Tensor transformer_blocks.10.attn.add_v_proj.bias checksum match: 5729d0a7bf889906
+[PASS] Tensor transformer_blocks.10.attn.add_v_proj.weight checksum match: b7f0eb4b7955a488
+[PASS] Tensor transformer_blocks.10.attn.norm_added_k.weight checksum match: e1894dd75d512a51
+[PASS] Tensor transformer_blocks.10.attn.norm_added_q.weight checksum match: a26fa1614ed45d55
+[PASS] Tensor transformer_blocks.10.attn.norm_k.weight checksum match: 0efd8a67e52d9503
+[PASS] Tensor transformer_blocks.10.attn.norm_q.weight checksum match: e8cadbee4661bfa0
+[PASS] Tensor transformer_blocks.10.attn.to_add_out.bias checksum match: 8d99a96f00d6781b
+[PASS] Tensor transformer_blocks.10.attn.to_add_out.weight checksum match: 421478648853f164
+[PASS] Tensor transformer_blocks.10.attn.to_k.bias checksum match: 40aa6e53e69e6fb8
+[PASS] Tensor transformer_blocks.10.attn.to_k.weight checksum match: 8b5c689b4071ea17
+[PASS] Tensor transformer_blocks.10.attn.to_out.0.bias checksum match: 5146c55604e6be0d
+[PASS] Tensor transformer_blocks.10.attn.to_out.0.weight checksum match: 7ca25206880b59fa
+[PASS] Tensor transformer_blocks.10.attn.to_q.bias checksum match: 4d3e801885cd50ad
+[PASS] Tensor transformer_blocks.10.attn.to_q.weight checksum match: 030407ef2e74f8d9
+[PASS] Tensor transformer_blocks.10.attn.to_v.bias checksum match: f9492cbb31c9117d
+[PASS] Tensor transformer_blocks.10.attn.to_v.weight checksum match: ff24a036dc607498
+[PASS] Tensor transformer_blocks.10.img_mlp.net.0.proj.bias checksum match: 03e75e14ea5a053a
+[PASS] Tensor transformer_blocks.10.img_mlp.net.0.proj.weight checksum match: 3a70e5d9dd92544b
+[PASS] Tensor transformer_blocks.10.img_mlp.net.2.bias checksum match: 44b4c223b09f9c76
+[PASS] Tensor transformer_blocks.10.img_mlp.net.2.weight checksum match: 96c941dd1c982033
+[PASS] Tensor transformer_blocks.10.img_mod.1.bias checksum match: e76da1a10dadf879
+[PASS] Tensor transformer_blocks.10.img_mod.1.weight checksum match: 540b60bdb9d16c34
+[PASS] Tensor transformer_blocks.10.txt_mlp.net.0.proj.bias checksum match: 5160d9c87271d905
+[PASS] Tensor transformer_blocks.10.txt_mlp.net.0.proj.weight checksum match: 7967b84520f60e0a
+[PASS] Tensor transformer_blocks.10.txt_mlp.net.2.bias checksum match: 376c52c7d157a27c
+[PASS] Tensor transformer_blocks.10.txt_mlp.net.2.weight checksum match: 50ca4ea7ff362662
+[PASS] Tensor transformer_blocks.10.txt_mod.1.bias checksum match: 4913cf3a94ee2b40
+[PASS] Tensor transformer_blocks.10.txt_mod.1.weight checksum match: 049caa68fc68c38b
+[PASS] Tensor transformer_blocks.11.attn.add_k_proj.bias checksum match: f5692686b55adbc3
+[PASS] Tensor transformer_blocks.11.attn.add_k_proj.weight checksum match: b50a13a01c01fab5
+[PASS] Tensor transformer_blocks.11.attn.add_q_proj.bias checksum match: 5591e054fdb70c80
+[PASS] Tensor transformer_blocks.11.attn.add_q_proj.weight checksum match: d25be94e79d08003
+[PASS] Tensor transformer_blocks.11.attn.add_v_proj.bias checksum match: c983cabd8c91a821
+[PASS] Tensor transformer_blocks.11.attn.add_v_proj.weight checksum match: 26bfb9a7675b0afe
+[PASS] Tensor transformer_blocks.11.attn.norm_added_k.weight checksum match: 98167dd189cba8ea
+[PASS] Tensor transformer_blocks.11.attn.norm_added_q.weight checksum match: 2cf68263a8f0355b
+[PASS] Tensor transformer_blocks.11.attn.norm_k.weight checksum match: 9ef7bb51299cf974
+[PASS] Tensor transformer_blocks.11.attn.norm_q.weight checksum match: ab0e38d33b71a984
+[PASS] Tensor transformer_blocks.11.attn.to_add_out.bias checksum match: b7460be3c130a65c
+[PASS] Tensor transformer_blocks.11.attn.to_add_out.weight checksum match: 4a93a7d0e8226ba5
+[PASS] Tensor transformer_blocks.11.attn.to_k.bias checksum match: 895f0ead7887570e
+[PASS] Tensor transformer_blocks.11.attn.to_k.weight checksum match: 58b28dee8392eb29
+[PASS] Tensor transformer_blocks.11.attn.to_out.0.bias checksum match: 87f32ab7921f3d4b
+[PASS] Tensor transformer_blocks.11.attn.to_out.0.weight checksum match: 847394dc27d0ba6f
+[PASS] Tensor transformer_blocks.11.attn.to_q.bias checksum match: 41a273d696cecd5b
+[PASS] Tensor transformer_blocks.11.attn.to_q.weight checksum match: 876ee84a8265135b
+[PASS] Tensor transformer_blocks.11.attn.to_v.bias checksum match: cdb9dd4da886fa7b
+[PASS] Tensor transformer_blocks.11.attn.to_v.weight checksum match: 6ae658a6fb1f0a44
+[PASS] Tensor transformer_blocks.11.img_mlp.net.0.proj.bias checksum match: 7e3cb0b700a473d9
+[PASS] Tensor transformer_blocks.11.img_mlp.net.0.proj.weight checksum match: 1687ef02b193cce1
+[PASS] Tensor transformer_blocks.11.img_mlp.net.2.bias checksum match: 83f4c4eec1c37aed
+[PASS] Tensor transformer_blocks.11.img_mlp.net.2.weight checksum match: 55f83d4e24cf0a37
+[PASS] Tensor transformer_blocks.11.img_mod.1.bias checksum match: 84f49420dac099fd
+[PASS] Tensor transformer_blocks.11.img_mod.1.weight checksum match: 7478377163f34ab4
+[PASS] Tensor transformer_blocks.11.txt_mlp.net.0.proj.bias checksum match: 07fc9165099b0e7a
+[PASS] Tensor transformer_blocks.11.txt_mlp.net.0.proj.weight checksum match: 107ddde8c66fed8b
+[PASS] Tensor transformer_blocks.11.txt_mlp.net.2.bias checksum match: 0188c735f2161ad0
+[PASS] Tensor transformer_blocks.11.txt_mlp.net.2.weight checksum match: fea7f03b874a37ad
+[PASS] Tensor transformer_blocks.11.txt_mod.1.bias checksum match: ba237e08583cd57f
+[PASS] Tensor transformer_blocks.12.attn.add_k_proj.bias checksum match: 52e16025597afd41
+[PASS] Tensor transformer_blocks.12.attn.add_k_proj.weight checksum match: 21ffd967df312a4f
+[PASS] Tensor transformer_blocks.12.attn.add_q_proj.bias checksum match: 3d2ce4efa9d252ea
+[PASS] Tensor transformer_blocks.12.attn.add_v_proj.bias checksum match: 337253446b67d0d7
+[PASS] Tensor transformer_blocks.12.attn.norm_added_k.weight checksum match: 8c8e3a277fa8e35c
+[PASS] Tensor transformer_blocks.12.attn.norm_added_q.weight checksum match: f6587663d3b7a4f4
+[PASS] Tensor transformer_blocks.12.attn.norm_k.weight checksum match: c7a1934aaf0e1705
+[PASS] Tensor transformer_blocks.12.attn.norm_q.weight checksum match: ce1d60551a4ea987
+[PASS] Tensor transformer_blocks.12.attn.to_add_out.bias checksum match: f1294c5d35e7dec5
+[PASS] Tensor transformer_blocks.12.attn.to_k.bias checksum match: 751017def909b552
+[PASS] Tensor transformer_blocks.12.attn.to_out.0.bias checksum match: eee4c54815bb0346
+[PASS] Tensor transformer_blocks.12.attn.to_q.bias checksum match: d7adf5eb41fbca02
+[PASS] Tensor transformer_blocks.12.attn.to_v.bias checksum match: 827bc7fa7d99c8ee
+[PASS] Tensor transformer_blocks.12.img_mlp.net.0.proj.bias checksum match: efc90bc96d82f0f0
+[PASS] Tensor transformer_blocks.12.img_mlp.net.2.bias checksum match: b244ccec4ec48d7d
+[PASS] Tensor transformer_blocks.12.img_mod.1.bias checksum match: 06c8ced964c3b438
+[PASS] Tensor transformer_blocks.12.txt_mlp.net.0.proj.bias checksum match: b5ca12debf266510
+  Manifest SHA-256: 6f0eafd32d1564e31b0f2fe679e99045
+
+Tier: gpu1 (12 tensors)
+[PASS] Tensor transformer_blocks.11.txt_mod.1.weight checksum match: 40ed646ad8778512
+[PASS] Tensor transformer_blocks.12.attn.add_q_proj.weight checksum match: 915cac0ee367c7f1
+[PASS] Tensor transformer_blocks.12.attn.add_v_proj.weight checksum match: 29f357732550a174
+[PASS] Tensor transformer_blocks.12.attn.to_add_out.weight checksum match: 6fd64ab79a8ca74b
+[PASS] Tensor transformer_blocks.12.attn.to_k.weight checksum match: 6a654d04f135b52d
+[PASS] Tensor transformer_blocks.12.attn.to_out.0.weight checksum match: 926192967fd60d11
+[PASS] Tensor transformer_blocks.12.attn.to_q.weight checksum match: 33f5f5fbfd338425
+[PASS] Tensor transformer_blocks.12.attn.to_v.weight checksum match: 2fe6bbf39631dfe7
+[PASS] Tensor transformer_blocks.12.img_mlp.net.0.proj.weight checksum match: 442be0d4024582e9
+[PASS] Tensor transformer_blocks.12.img_mlp.net.2.weight checksum match: 146e10edd7094ff4
+[PASS] Tensor transformer_blocks.12.img_mod.1.weight checksum match: f9629e9b5dc012fd
+[PASS] Tensor transformer_blocks.12.txt_mlp.net.0.proj.weight checksum match: ab1f907bfbe32de0
+  Manifest SHA-256: c8a75eca23fcc37e9e94d6ea2ccd8183
+
+Tier: ram (0 tensors)
+  Manifest SHA-256: 4f53cda18c2baa0c0354bb5f9a3ecbe5
+[PASS] All tensors checksum match (mismatches=0): 0 mismatches
+
+--- Step 5: Free-all and confirm baseline ---
+RAM after: 11.68 GB avail (was 11.76 GB)
+GPU0 free: 6.33 GB (was 6.33 GB)
+GPU1 free: 4.79 GB (was 4.79 GB)
+[PASS] RAM occupancy unchanged: delta 77.80 MB
+
+--- Summary ---
+Tensors verified: 167
+Total bytes: 3.04 GB
+Mismatches: 0
+Exit code: 0
