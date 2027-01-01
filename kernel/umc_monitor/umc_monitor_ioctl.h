@@ -9,9 +9,11 @@
  * access is FILE_ANY_ACCESS so an elevated client can query without a
  * special ACL dance.
  *
- * IOCTL codes use FILE_DEVICE_UNKNOWN 0x80000000 with function codes
- * starting at 0x900 so they cannot collide with the UMDF vGPU driver
- * (0x800-0x802) or the old umc_km driver (0x800/0x801).
+ * IOCTL codes use FILE_DEVICE_UNKNOWN (0x22, winioctl.h:202) with function
+ * codes starting at 0x900 so they cannot collide with the UMDF vGPU driver
+ * (0x800-0x802) or the old umc_km driver (0x800/0x801).  The CTL_CODE macro
+ * from winioctl.h:271 computes ((DeviceType<<16)|(Access<<14)|(Function<<2)|Method),
+ * producing well-defined 32-bit codes such as 0x00222404 for QUERY_CAPS.
  */
 
 #pragma once
@@ -20,7 +22,7 @@
 #include <devioctl.h>
 #endif
 
-#define UMC_MONITOR_FILE_DEVICE            0x80000000
+#define UMC_MONITOR_FILE_DEVICE            FILE_DEVICE_UNKNOWN  /* 0x22 — winioctl.h:202 */
 
 #define UMC_MONITOR_IOCTL_QUERY_CAPS      CTL_CODE(UMC_MONITOR_FILE_DEVICE, 0x901, METHOD_BUFFERED, FILE_ANY_ACCESS)
 #define UMC_MONITOR_IOCTL_QUERY_EVENTS    CTL_CODE(UMC_MONITOR_FILE_DEVICE, 0x902, METHOD_BUFFERED, FILE_ANY_ACCESS)

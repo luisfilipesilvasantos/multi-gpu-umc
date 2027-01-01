@@ -23,7 +23,7 @@ $inc = @(
     (Join-Path $wdk "Include\10.0.28000.0\km"),
     (Join-Path $wdk "Include\10.0.28000.0\shared"),
     (Join-Path $wdk "Include\10.0.28000.0\um"),
-    (Join-Path $wdk "Include\wdf\kmdf\1.33"),
+    (Join-Path $wdk "Include\wdf\kmdf\1.35"),
     $projdir
 )
 
@@ -41,7 +41,7 @@ if ($LASTEXITCODE -ne 0) { Write-Host "COMPILE FAILED"; exit 1 }
 Write-Host "[2/3] Linking umc_monitor.sys ..."
 $libdir = @(
     (Join-Path $wdk "Lib\10.0.28000.0\km\x64"),
-    (Join-Path $wdk "Lib\wdf\kmdf\x64\1.33")
+    (Join-Path $wdk "Lib\wdf\kmdf\x64\1.35")
 )
 $libs = @(
     "ntoskrnl.lib", "hal.lib", "bufferoverflowfastfailk.lib",

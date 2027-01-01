@@ -37,10 +37,11 @@ static WDFDEVICE                         g_Device;
 static WDFQUEUE                           g_IoQueue;
 static PFLT_FILTER                      g_Filter;
 static BOOLEAN                          g_FilterStarted;
-static KSPIN_LOCK                       g_SpinLock;
+static KSPIN_LOCK                       g_EventLock;
 static UMC_MONITOR_EVENT                g_EventRing[UMC_MONITOR_MAX_EVENTS];
+static ULONG                            g_EventWriteIdx;
+static ULONG                            g_EventReadIdx;
 static ULONG                            g_EventCount;
-static ULONG                            g_EventWriteIndex;
 static ULONG                            g_EventDroppedCount;
 static ULONG                            g_ProcessNotifyCount;
 static ULONG                            g_TicksPerSecond;
@@ -57,9 +58,12 @@ static const WCHAR *g_ModelExtensions[] = {
 /* ------------------------------------------------------------------ */
 
 /*
- * Write one event into the ring buffer under the spin lock.
- * If the ring is full, the oldest record is overwritten so the newest
- * event always gets in. Never blocks: file I/O callbacks must not wait.
+ * Write one event into the ring buffer under g_EventLock (a spin lock, valid
+ * because all callers — minifilter pre/post-op callbacks, process-create
+ * notification — run at PASSIVE_LEVEL; spin-lock acquisition only elevates to
+ * DISPATCH_LEVEL inside the critical section and does not violate any IRQL
+ * contract).  If the ring is full the oldest record is dropped and its slot
+ * overwritten, so the newest event always gets in.
  */
 static BOOLEAN
 UmcMonitorWriteEvent(
@@ -75,18 +79,23 @@ UmcMonitorWriteEvent(
     ULONG64                Timestamp;
     ULONG                  chars;
     BOOLEAN                WasFull;
+    ULONG                  WriteIndex;
     KIRQL                  OldIrql;
 
     Timestamp = KeQueryInterruptTimePrecise(NULL);
 
-    KeAcquireSpinLock(&g_SpinLock, &OldIrql);
+    KeAcquireSpinLock(&g_EventLock, &OldIrql);
 
-    WasFull = (g_EventCount >= UMC_MONITOR_MAX_EVENTS);
-    if (WasFull) {
-        g_EventDroppedCount++;
+    WriteIndex = g_EventWriteIdx;
+    Event = &g_EventRing[WriteIndex];
+
+    if (g_EventCount >= UMC_MONITOR_MAX_EVENTS) {
+        WasFull = TRUE;
+        InterlockedIncrement((PLONG)&g_EventDroppedCount);
+        g_EventReadIdx = (g_EventReadIdx + 1) % UMC_MONITOR_MAX_EVENTS;
+    } else {
+        WasFull = FALSE;
     }
-
-    Event = &g_EventRing[g_EventWriteIndex];
 
     Event->Timestamp  = Timestamp;
     Event->ProcessId  = ProcessId;
@@ -110,12 +119,13 @@ UmcMonitorWriteEvent(
         Event->FilePath[chars] = 0;
     }
 
-    g_EventWriteIndex = (g_EventWriteIndex + 1) % UMC_MONITOR_MAX_EVENTS;
+    g_EventWriteIdx = (WriteIndex + 1) % UMC_MONITOR_MAX_EVENTS;
     if (!WasFull) {
         g_EventCount++;
     }
 
-    KeReleaseSpinLock(&g_SpinLock, OldIrql);
+    KeReleaseSpinLock(&g_EventLock, OldIrql);
+
     return TRUE;
 }
 
@@ -246,11 +256,15 @@ UmcMonitorPostRead(
     }
 
     if (UmcMonitorMatchExtension(&NameInfo->Name) >= 0) {
+        ULONG Pid = 0;
         BytesRead = (ULONG)Data->IoStatus.Information;
+        if (Data->Thread != NULL) {
+            Pid = FltGetRequestorProcessId(Data);
+        }
         UmcMonitorWriteEvent(
             UMC_MONITOR_OP_READ,
             UMC_MONITOR_EVENT_FILE_READ,
-            0,
+            Pid,
             BytesRead,
             NULL,
             &NameInfo->Name
@@ -378,8 +392,12 @@ static void
 UmcMonitorUnregisterFilter(VOID)
 {
     if (g_Filter != NULL) {
+        /* FltUnregisterFilter is the only teardown primitive; it also
+         * detaches any started filtering. Only valid when FltRegisterFilter
+         * succeeded, which g_Filter guards. */
         FltUnregisterFilter(g_Filter);
         g_Filter = NULL;
+        g_FilterStarted = FALSE;
     }
     g_FilterStarted = FALSE;
 }
@@ -464,17 +482,20 @@ EvtIoControl(
         }
         QueryOut = (UMC_MONITOR_EVENTS_QUERY *)OutBuf;
 
+        /* Snapshot the ring under g_EventLock to avoid torn reads while
+         * writers are active.  All kernel paths run at PASSIVE_LEVEL, so
+         * spin-lock acquisition is valid here. */
         {
             KIRQL OldIrql;
 
-            KeAcquireSpinLock(&g_SpinLock, &OldIrql);
+            KeAcquireSpinLock(&g_EventLock, &OldIrql);
 
             EventsToReturn = QueryIn->MaxEvents;
             if (EventsToReturn > g_EventCount) {
                 EventsToReturn = g_EventCount;
             }
 
-            BaseIndex = g_EventWriteIndex;
+            BaseIndex = g_EventReadIdx;
             if (g_EventCount < UMC_MONITOR_MAX_EVENTS) {
                 BaseIndex = 0;
             }
@@ -483,18 +504,23 @@ EvtIoControl(
             QueryOut->PendingCount = g_EventCount;
             QueryOut->DroppedCount = g_EventDroppedCount;
 
-            KeReleaseSpinLock(&g_SpinLock, OldIrql);
+            /* Consume up to MaxEvents slots (ring semantics: oldest-first). */
+            g_EventReadIdx = (BaseIndex + EventsToReturn) % UMC_MONITOR_MAX_EVENTS;
+            g_EventCount -= EventsToReturn;
+
+            KeReleaseSpinLock(&g_EventLock, OldIrql);
         }
 
-        /* Copy events one by one (outside lock, safe for ring reads). */
+        /* Copy events outside the lock (snapshot taken above). */
         {
             UMC_MONITOR_EVENT *EvPtr;
             ULONG EventsCopied = 0;
             PUCHAR OutPtr = OutBuf + sizeof(UMC_MONITOR_EVENTS_QUERY);
             ULONG AvailOut = (ULONG)(OutputBufferLength - sizeof(UMC_MONITOR_EVENTS_QUERY));
+            ULONG SnapshotBase = BaseIndex;
 
-            for (i = 0; i < g_EventCount && EventsCopied < QueryIn->MaxEvents; i++) {
-                ULONG RingIdx = (BaseIndex + i) % UMC_MONITOR_MAX_EVENTS;
+            for (i = 0; i < EventsToReturn; i++) {
+                ULONG RingIdx = (SnapshotBase + i) % UMC_MONITOR_MAX_EVENTS;
                 ULONG EvSize  = sizeof(UMC_MONITOR_EVENT);
                 if (AvailOut < EvSize) break;
 
@@ -604,7 +630,7 @@ DriverEntry(
     g_TicksPerSecond = KeQueryTimeIncrement();
 
     /* Initialise the spin lock that protects the event ring. */
-    KeInitializeSpinLock(&g_SpinLock);
+    KeInitializeSpinLock(&g_EventLock);
 
     WDF_DRIVER_CONFIG_INIT(&DriverConfig, EvtDeviceAdd);
 

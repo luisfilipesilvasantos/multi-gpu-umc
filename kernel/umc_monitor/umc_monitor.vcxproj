@@ -24,8 +24,8 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <DriverType>KMDF</DriverType>
     <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
-    <KMDF_VERSION_MINOR>33</KMDF_VERSION_MINOR>
-    <DriverSupportVersion>1.33</DriverSupportVersion>
+    <KMDF_VERSION_MINOR>35</KMDF_VERSION_MINOR>
+    <DriverSupportVersion>1.35</DriverSupportVersion>
     <EntryPointSymbol>FxDriverEntry</EntryPointSymbol>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
@@ -35,8 +35,8 @@
     <WholeProgramOptimization>false</WholeProgramOptimization>
     <DriverType>KMDF</DriverType>
     <KMDF_VERSION_MAJOR>1</KMDF_VERSION_MAJOR>
-    <KMDF_VERSION_MINOR>33</KMDF_VERSION_MINOR>
-    <DriverSupportVersion>1.33</DriverSupportVersion>
+    <KMDF_VERSION_MINOR>35</KMDF_VERSION_MINOR>
+    <DriverSupportVersion>1.35</DriverSupportVersion>
     <EntryPointSymbol>FxDriverEntry</EntryPointSymbol>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />

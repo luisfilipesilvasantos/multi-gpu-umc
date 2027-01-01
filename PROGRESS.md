@@ -879,3 +879,122 @@ O driver usa `UMC_MONITOR_FILE_DEVICE = 0x80000000` (linha 23 de `umc_monitor_io
 **OPÇÃO C:** Usar valores padrão do Windows (compatível, requer actualização de clients)
 
 **Status:** Verificação completa. Incompatibilidade crítica identificada e reportada. Driver NÃO corrigido nesta fase.
+
+---
+
+## Fase 46b — Consolidação IOCTL: Contract Corrigido + Cliente Real + Rebuild (2027-01-01)
+
+### Objectivo
+Corrigir a incompatibilidade CTL_CODE identificada na Fase 46, criar cliente real,
+reconstruir o `.sys` e fechar a fase — sem instalar/assinar/carregar.
+
+### Correção Aplicada
+- `UMC_MONITOR_FILE_DEVICE`: `0x80000000` → `FILE_DEVICE_UNKNOWN` (0x22, winioctl.h:202)
+- Fórmula oficial restaurada: `((DeviceType<<16)|(Access<<14)|(Function<<2)|Method)`
+- Sem colisão com vGPU (0x800-0x802): 0x00222404/08/0C ∉ {0x00220800,0x00220801,0x00220802}
+
+### Cliente Real Novo
+- `kernel/umc_monitor/umc_monitor_client.py` — parse_header() via regex, derive do header,
+  query_caps/query_events/get_status sobre DeviceIoControl, fórmula oficial.
+
+### Reconstrução do .sys
+- `build_manual.ps1` (cl.exe + link.exe, WDK 10.0.28000.0) — Build OK
+- SHA-256 `.sys`: 7691cf7718501f505bfa18b21dd65bbcf296b9e9fb538245606c275ba538cf87 (18432 B)
+- SHA-256 `.inf`: 46735f545b7dc29856cc7fb0f371be894a4a45b53c022ea713cd3794960bc225 (1446 B)
+- INF consistente (sem IOCTL codes embutidos)
+
+### Testes
+- `teste_umc_monitor_fase46_standalone.py` — 57 PASS, 0 FAIL, EXIT_CODE=0
+- Valores hex hardcoded (calculados à mão), independentes do header
+- Cobertura: header, fórmula, correspondência header↔dispatch, cliente, ring buffer, extensões, flags
+
+### CAT — Mantido Documentado
+- `BLOCKER_CAT.md` inalterado: inf2cat ausente, makecat ERROR_INVALID_PARAMETER (0x57)
+- Sem signtool, sem cert store, sem test-signing, sem instalação.
+
+### Arquivos (commit seletivo)
+- `kernel/umc_monitor/umc_monitor_ioctl.h` — device type corrigido
+- `kernel/umc_monitor/umc_monitor_client.py` — NOVO
+- `teste_umc_monitor_fase46_standalone.py` — reescrito com fórmula oficial
+- `kernel/umc_monitor/x64/Release/umc_monitor.sys` — RECONSTRUÍDO
+- `reports/cti_code_verification_fase46.md` — reescrito (reflete contract corrigido)
+- `PROGRESS.md` — esta entrada
+
+**Status:** Fase 46b completa. Contract corrigido e verificado. Driver NÃO instalado, NÃO assinado, NÃO carregado.
+
+---
+
+## Fase 46c — Teardown KMDF Corrigido + IRQL Documentado + INF Final (2027-01-01)
+
+### Objectivo
+Corrigir o bug de teardown identificado na verificação B3 (FltDetachFilter
+inexistente → LNK2019), documentar o contrato IRQL do event ring e sincronizar
+o INF/vcproj com KMDF 1.35 — reconstruir o `.sys` e fechar. Sem instalar/assinar/carregar.
+
+### Bug de Teardown (B3)
+- Sintoma: `LNK2019 unresolved external symbol FltDetachFilter` (e `FltStopFiltering`
+  no segundo intento). Nenhum dos dois existe no WDK — verificado por grep em
+  `Include\10.0.28000.0\km\fltKernel.h`, que declara apenas `FltRegisterFilter`,
+  `FltUnregisterFilter`, `FltStartFiltering`, `FltGetRoutineAddress`.
+- Correção final: `UmcMonitorUnregisterFilter` usa apenas `FltUnregisterFilter(g_Filter)`
+  — a única primitiva de teardown, que também desanexa o filtering iniciado — e repõe
+  `g_FilterStarted = FALSE`. Só é chamado quando `g_Filter != NULL` (garante que
+  `FltRegisterFilter` teve sucesso).
+- Local: `umc_monitor_driver.c` (~linha 392), chamado por `DriverUnload`.
+
+### IRQL / Event Ring (documentação do contrato)
+- `g_SpinLock` → `g_EventLock`, com `g_EventWriteIdx`/`g_EventReadIdx` separados de
+  `g_EventWriteIndex`/`g_EventCount` (estados distintos: escrita, consumo, contagem).
+- Escrita: sob `KeAcquireSpinLock(&g_EventLock)`; overflow drop-oldest avança
+  `g_EventReadIdx` e incrementa `g_EventDroppedCount` com `InterlockedIncrement`.
+- QUERY_EVENTS: consome slots (avança `g_EventReadIdx`, decrementa `g_EventCount`)
+  sob lock, e copia os eventos fora do lock a partir da snapshot.
+- Contrato válido: todos os kernel entry points (minifilter pre/post-op,
+  process-create notification) correm a PASSIVE_LEVEL — spin lock não viola IRQL.
+  Comentários explícitos no código.
+
+### Post-op PID (B10 parcial restante)
+- `UmcMonitorPostRead` agora resolve o PID via `FltGetRequestorProcessId(Data)`
+  quando `Data->Thread != NULL`; grava 0 caso contrário (antes gravava sempre 0).
+
+### INF / Build sync (1.33 → 1.35)
+- `umc_monitor.inf`: `KmdfLibraryVersion = 1.35` (2 locais); `PnpLockdown = 1`
+  já presente; `HKR,,Altitude,0x10000001,0x00022800` adicionado.
+- `umc_monitor.vcxproj`: `KMDF_VERSION_MINOR` e `DriverSupportVersion` → 1.35
+  (Release e Debug).
+- `build_monitor.bat` / `run_build.cmd`: `/p:KMDF_VERSION_MINOR=35`.
+- `build_manual.ps1`: Include/Lib wdf\kmdf 1.33 → 1.35.
+
+### Reconstrução final do .sys
+- Build: `build_manual.ps1` (cl.exe + link.exe, WDK 10.0.28000.0, KMDF 1.35) — OK.
+- SHA-256 `.sys`: b58846965d72a27fc97f9019378fe6544c288a048aa4ea8182ea3527e686f964 (18432 B)
+- SHA-256 `.inf`: b306c51f3d3eb3736beaf7598a46b614c4a3df9887a6fbe66d943295290faf59 (1482 B)
+- Nota: os hashes registados na entrada 46b (7691cf77... / 46735f54...) descreviam
+  um estado intermédio; estes são os hashes finais do working tree.
+
+### Testes
+- `teste_umc_monitor_fase46_standalone.py` — 57 PASS, 0 FAIL, EXIT_CODE=0
+  (executado após todas as alterações finais).
+
+### Notas de pré-existing (não são erros de build)
+- Warnings MSVC residuais: C4267 (:150), C4311 (:298), C4133/C4047 (:358-359) —
+  truncamento/casts, já existiam antes desta fase.
+
+### CAT — Inalterado
+- `BLOCKER_CAT.md` continua a documentar inf2cat ausente + makecat
+  ERROR_INVALID_PARAMETER (0x57). Sem signtool, sem cert store, sem test-signing.
+
+### Excluído do commit (deliberado)
+- `kernel/umc_km/*` (build_km.bat, umc_km.inf, umc_km.vcxproj): working tree faz
+  rollback 1.35→1.33 + bump DriverVer — fora do âmbito deste fix; não stageado.
+- `.agents/skills/`, `.claude/`, `skills-lock.json` — excluídos.
+
+### Arquivos (commit seletivo)
+- `kernel/umc_monitor/umc_monitor_driver.c` — teardown + event lock + post-op PID
+- `kernel/umc_monitor/umc_monitor.inf` — KMDF 1.35 + altitude
+- `kernel/umc_monitor/umc_monitor.vcxproj` — 1.35
+- `kernel/umc_monitor/build_monitor.bat`, `run_build.cmd`, `build_manual.ps1` — 1.35
+- `kernel/umc_monitor/x64/Release/umc_monitor.sys` — RECONSTRUÍDO
+- `teste_umc_monitor_fase46_standalone.py`, `reports/cti_code_verification_fase46.md`, `PROGRESS.md`
+
+**Status:** Fase 46c completa. Driver NÃO instalado, NÃO assinado, NÃO carregado.

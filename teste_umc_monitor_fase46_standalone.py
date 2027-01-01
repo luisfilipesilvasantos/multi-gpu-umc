@@ -37,8 +37,13 @@ def read_header(path):
 hdr = read_header(HDR_PATH)
 
 def define_int(name):
-    m = re.search(rf'#define\s+{re.escape(name)}\s+(0x[0-9A-Fa-f]+|\d+)', hdr)
-    return int(m.group(1), 0) if m else None
+    m = re.search(rf'#define\s+{re.escape(name)}\s+(0x[0-9A-Fa-f]+|\d+|FILE_DEVICE_UNKNOWN)', hdr)
+    if m:
+        val = m.group(1)
+        if val == "FILE_DEVICE_UNKNOWN":
+            return 0x00000022  # winioctl.h:202
+        return int(val, 0)
+    return None
 
 FILE_DEVICE   = define_int("UMC_MONITOR_FILE_DEVICE")
 MAX_PATH      = define_int("UMC_MONITOR_MAX_PATH")
@@ -49,7 +54,7 @@ EVENT_FILE_OPEN = define_int("UMC_MONITOR_EVENT_FILE_OPEN")
 EVENT_FILE_READ = define_int("UMC_MONITOR_EVENT_FILE_READ")
 EVENT_PROC_CREATE = define_int("UMC_MONITOR_EVENT_PROCESS_CREATE")
 
-check("header: FILE_DEVICE == 0x80000000", FILE_DEVICE == 0x80000000, f"got {FILE_DEVICE!r}")
+check("header: FILE_DEVICE == FILE_DEVICE_UNKNOWN (0x22)", FILE_DEVICE == 0x00000022, f"got {FILE_DEVICE!r}")
 check("header: MAX_EVENTS == 4096", MAX_EVENTS == 4096, f"got {MAX_EVENTS!r}")
 check("header: MAX_PATH == 512", MAX_PATH == 512, f"got {MAX_PATH!r}")
 check("header: MAX_EXTENSION == 16", MAX_EXT == 16, f"got {MAX_EXT!r}")
@@ -68,10 +73,6 @@ check("header: EVENT_PROCESS_CREATE bit 0x4", EVENT_PROC_CREATE == 0x00000004)
 #   FILE_DEVICE_UNKNOWN = 0x00000022 (winioctl.h:202)
 #   FILE_ANY_ACCESS = 0 (wdm.h:7553)
 #   METHOD_BUFFERED = 0 (winioctl.h:289)
-#
-# CRITICAL: The driver's UMC_MONITOR_FILE_DEVICE is 0x80000000, which is NOT
-# the standard FILE_DEVICE_UNKNOWN. This appears to be a pre-shifted value or
-# custom constant. We will verify compatibility with the official formula.
 
 METHOD_BUFFERED = 0
 FILE_ANY_ACCESS = 0
@@ -82,42 +83,38 @@ def CTL_CODE(device_type, function, method, access):
     return (device_type << 16) | (access << 14) | (function << 2) | method
 
 # Expected values using official constants (hardcoded, independent)
-EXPECTED_QUERY_CAPS  = CTL_CODE(FILE_DEVICE_UNKNOWN, 0x901, METHOD_BUFFERED, FILE_ANY_ACCESS)
+EXPECTED_QUERY_CAPS   = CTL_CODE(FILE_DEVICE_UNKNOWN, 0x901, METHOD_BUFFERED, FILE_ANY_ACCESS)
 EXPECTED_QUERY_EVENTS = CTL_CODE(FILE_DEVICE_UNKNOWN, 0x902, METHOD_BUFFERED, FILE_ANY_ACCESS)
 EXPECTED_GET_STATUS   = CTL_CODE(FILE_DEVICE_UNKNOWN, 0x903, METHOD_BUFFERED, FILE_ANY_ACCESS)
 
-# Current test formula (what the test currently uses - WRONG)
-CURRENT_TEST_QUERY_CAPS  = FILE_DEVICE | (0x901 << 14) | 0 | 0
-CURRENT_TEST_QUERY_EVENTS = FILE_DEVICE | (0x902 << 14) | 0 | 0
-CURRENT_TEST_GET_STATUS   = FILE_DEVICE | (0x903 << 14) | 0 | 0
-
-# Values from header (what the driver would compute with its constants)
-# CTL_CODE(0x80000000, 0x901, 0, 0) = (0x80000000 << 16) | (0 << 14) | (0x901 << 2) | 0
-# This overflows to 0x00000000 | 0x00002404 = 0x2404
-HEADER_QUERY_CAPS  = CTL_CODE(FILE_DEVICE, 0x901, METHOD_BUFFERED, FILE_ANY_ACCESS)
+# Values computed from header constants (driver would compute these)
+HEADER_QUERY_CAPS   = CTL_CODE(FILE_DEVICE, 0x901, METHOD_BUFFERED, FILE_ANY_ACCESS)
 HEADER_QUERY_EVENTS = CTL_CODE(FILE_DEVICE, 0x902, METHOD_BUFFERED, FILE_ANY_ACCESS)
 HEADER_GET_STATUS   = CTL_CODE(FILE_DEVICE, 0x903, METHOD_BUFFERED, FILE_ANY_ACCESS)
 
-# Verify test values match header (they currently do, but formula is wrong)
-check("ioctl: test QUERY_CAPS matches header", CURRENT_TEST_QUERY_CAPS == HEADER_QUERY_CAPS,
-      f"test={hex(CURRENT_TEST_QUERY_CAPS)}, header={hex(HEADER_QUERY_CAPS)}")
-check("ioctl: test QUERY_EVENTS matches header", CURRENT_TEST_QUERY_EVENTS == HEADER_QUERY_EVENTS,
-      f"test={hex(CURRENT_TEST_QUERY_EVENTS)}, header={hex(HEADER_QUERY_EVENTS)}")
-check("ioctl: test GET_STATUS matches header", CURRENT_TEST_GET_STATUS == HEADER_GET_STATUS,
-      f"test={hex(CURRENT_TEST_GET_STATUS)}, header={hex(HEADER_GET_STATUS)}")
-
-# CRITICAL INCOMPATIBILITY: Header uses non-standard device type
-check("ioctl: INCOMPATIBLE - header device type != FILE_DEVICE_UNKNOWN",
-      HEADER_QUERY_CAPS != EXPECTED_QUERY_CAPS,
+# Verify header values match official expected values
+check("ioctl: header QUERY_CAPS == official 0x00222404",
+      HEADER_QUERY_CAPS == EXPECTED_QUERY_CAPS,
       f"header={hex(HEADER_QUERY_CAPS)}, official={hex(EXPECTED_QUERY_CAPS)}")
+check("ioctl: header QUERY_EVENTS == official 0x00222408",
+      HEADER_QUERY_EVENTS == EXPECTED_QUERY_EVENTS,
+      f"header={hex(HEADER_QUERY_EVENTS)}, official={hex(EXPECTED_QUERY_EVENTS)}")
+check("ioctl: header GET_STATUS == official 0x0022240C",
+      HEADER_GET_STATUS == EXPECTED_GET_STATUS,
+      f"header={hex(HEADER_GET_STATUS)}, official={hex(EXPECTED_GET_STATUS)}")
 
-# Check no collision with vGPU (using same formula as header)
+# Verify hardcoded hex values match (hand-computed)
+check("ioctl: hardcoded QUERY_CAPS = 0x00222404", EXPECTED_QUERY_CAPS == 0x00222404, f"got {hex(EXPECTED_QUERY_CAPS)}")
+check("ioctl: hardcoded QUERY_EVENTS = 0x00222408", EXPECTED_QUERY_EVENTS == 0x00222408, f"got {hex(EXPECTED_QUERY_EVENTS)}")
+check("ioctl: hardcoded GET_STATUS = 0x0022240C", EXPECTED_GET_STATUS == 0x0022240C, f"got {hex(EXPECTED_GET_STATUS)}")
+
+# Check no collision with vGPU function range (same device type, different functions)
 VGPU_CODES = {
-    CTL_CODE(FILE_DEVICE, 0x800, METHOD_BUFFERED, FILE_ANY_ACCESS),
-    CTL_CODE(FILE_DEVICE, 0x801, METHOD_BUFFERED, FILE_ANY_ACCESS),
-    CTL_CODE(FILE_DEVICE, 0x802, METHOD_BUFFERED, FILE_ANY_ACCESS)
+    CTL_CODE(FILE_DEVICE_UNKNOWN, 0x800, METHOD_BUFFERED, FILE_ANY_ACCESS),
+    CTL_CODE(FILE_DEVICE_UNKNOWN, 0x801, METHOD_BUFFERED, FILE_ANY_ACCESS),
+    CTL_CODE(FILE_DEVICE_UNKNOWN, 0x802, METHOD_BUFFERED, FILE_ANY_ACCESS)
 }
-check("ioctl: no collision with vGPU range", HEADER_QUERY_CAPS not in VGPU_CODES)
+check("ioctl: no collision with vGPU range 0x800-0x802", HEADER_QUERY_CAPS not in VGPU_CODES)
 
 # ── ctypes struct definitions ──────────────────────────────────────────────
 
@@ -336,60 +333,43 @@ for name, (dev, fn, method, access) in ioctl_defs.items():
     check(f"correspondence: {name} uses METHOD_BUFFERED", method == "METHOD_BUFFERED")
     check(f"correspondence: {name} uses FILE_ANY_ACCESS", access == "FILE_ANY_ACCESS")
 
-# ── Incompatibility Report ───────────────────────────────────────────────────
+# ── Client consistency verification ──────────────────────────────────────────
 
+CLIENT_PATH = os.path.join(os.path.dirname(__file__), "kernel", "umc_monitor", "umc_monitor_client.py")
 print("\n" + "="*60)
-print("CRITICAL FINDING: CTL_CODE INCOMPATIBILITY")
+print("CLIENT CONSISTENCY TESTS")
 print("="*60)
-print(f"""
-HEADER FILE:     {os.path.relpath(HDR_PATH)}
-  Line 23:       #define UMC_MONITOR_FILE_DEVICE 0x80000000
-  Lines 25-27:   CTL_CODE(UMC_MONITOR_FILE_DEVICE, 0x901/0x902/0x903, METHOD_BUFFERED, FILE_ANY_ACCESS)
 
-OFFICIAL SDK:    winioctl.h:271-273
-  Formula:       ((DeviceType << 16) | (Access << 14) | (Function << 2) | Method)
-  FILE_DEVICE_UNKNOWN = 0x00000022 (winioctl.h:202)
+with open(CLIENT_PATH, encoding="utf-8") as f:
+    client_src = f.read()
 
-COMPUTED VALUES:
-  Official (FILE_DEVICE_UNKNOWN=0x22):
-    QUERY_CAPS:  0x{(EXPECTED_QUERY_CAPS):08X}
-    QUERY_EVENTS: 0x{(EXPECTED_QUERY_EVENTS):08X}
-    GET_STATUS:  0x{(EXPECTED_GET_STATUS):08X}
+# Verify client references the shared header
+check("client: references umc_monitor_ioctl.h", "umc_monitor_ioctl.h" in client_src)
 
-  Header (UMC_MONITOR_FILE_DEVICE=0x80000000):
-    QUERY_CAPS:  0x{(HEADER_QUERY_CAPS):08X}
-    QUERY_EVENTS: 0x{(HEADER_QUERY_EVENTS):08X}
-    GET_STATUS:  0x{(HEADER_GET_STATUS):08X}
+# Verify client does NOT hardcode the wrong device type as a value
+# (0x80000000 is a legitimate GENERIC_READ access flag value, only the device-type
+#  define is what we are guarding against)
+check("client: no device-type literal 0x80000000", "UMC_MONITOR_FILE_DEVICE = 0x80000000" not in client_src
+      and "FILE_DEVICE = 0x80000000" not in client_src)
 
-  Current test (uses header constant but wrong formula):
-    QUERY_CAPS:  0x{(CURRENT_TEST_QUERY_CAPS):08X}
-    QUERY_EVENTS: 0x{(CURRENT_TEST_QUERY_EVENTS):08X}
-    GET_STATUS:  0x{(CURRENT_TEST_GET_STATUS):08X}
+# Verify client uses FILE_DEVICE_UNKNOWN
+check("client: uses FILE_DEVICE_UNKNOWN", "FILE_DEVICE_UNKNOWN" in client_src)
 
-ANALYSIS:
-  - The header uses 0x80000000 as device type, which is NOT FILE_DEVICE_UNKNOWN (0x22)
-  - 0x80000000 appears to be a pre-shifted value or custom convention
-  - Applying the official formula to 0x80000000 causes overflow:
-    (0x80000000 << 16) = 0x0000000000000000 (64-bit wrap to 32-bit)
-    Result = 0x00000000 | (Access<<14) | (Function<<2) | Method
-    = 0 | 0 | (0x901 << 2) | 0 = 0x2404
+# Verify client uses the official CTL_CODE formula
+check("client: implements official CTL_CODE formula",
+      "<< 16" in client_src and "<< 14" in client_src and "<< 2" in client_src,
+      "Expected ((device_type << 16) | (access << 14) | (function << 2) | method)")
 
-  - The test currently matches the header's broken values (0x82404000 etc.)
-  - These values are INCOMPATIBLE with standard Windows IOCTL conventions
-  - User-mode clients using standard FILE_DEVICE_UNKNOWN will fail to communicate
+# Verify client derives IOCTL codes from header parsing
+check("client: parses header constants", "parse_header" in client_src)
 
-IMPACT:
-  - If driver is loaded as-is, IOCTLs will use non-standard codes
-  - Standard user-mode clients (DeviceIoControl with FILE_DEVICE_UNKNOWN) will NOT work
-  - Custom client must know to use 0x82404000 instead of 0x2404
+# Verify client exposes the three IOCTL wrappers
+check("client: exposes query_caps", "def query_caps" in client_src)
+check("client: exposes query_events", "def query_events" in client_src)
+check("client: exposes get_status", "def get_status" in client_src)
 
-RECOMMENDATION:
-  - This is a DRIVER/CLIENT CONTRACT BUG, not a test bug
-  - Test correctly identifies the incompatibility
-  - Driver should be fixed to use FILE_DEVICE_UNKNOWN or documented custom protocol
-  - Per instructions: NOT FIXING DRIVER in this phase
-
-""")
+# Verify client uses DeviceIoControl (real client, not mock)
+check("client: uses DeviceIoControl", "DeviceIoControl" in client_src)
 
 print(f"\n{'='*60}")
 print(f"Results: {PASS} PASS, {FAIL} FAIL")
