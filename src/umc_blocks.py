@@ -39,6 +39,7 @@ def register(id, size_mb, tier, checksum=None, pinned=False,
         "pinned": bool(pinned),
         "fase": fase,
         "expert": expert,
+        "destinos_validos": set(),
     }
     _blocks[id] = bloco
     return dict(bloco)
@@ -51,6 +52,27 @@ def touch(id, peso=1.0):
     bloco["heat"] += float(peso)
     bloco["ultimo_acesso"] = time.time()
     return dict(bloco)
+
+
+def marcar_destino_valido(id, destino):
+    """Marca que o bloco tem dados validos no pool destino."""
+    if id not in _blocks:
+        raise KeyError("bloco nao registado: %r" % (id,))
+    _blocks[id].setdefault("destinos_validos", set()).add(destino)
+
+
+def desmarcar_destino_valido(id, destino):
+    """Remove a marca de que o bloco tem dados validos no pool destino."""
+    if id not in _blocks:
+        raise KeyError("bloco nao registado: %r" % (id,))
+    _blocks[id].get("destinos_validos", set()).discard(destino)
+
+
+def tem_destino_valido(id, destino):
+    """Verifica se o bloco tem dados validos no pool destino."""
+    if id not in _blocks:
+        raise KeyError("bloco nao registado: %r" % (id,))
+    return destino in _blocks[id].get("destinos_validos", set())
 
 
 def decay(fator=0.5):
@@ -74,14 +96,47 @@ def remove(id):
     del _blocks[id]
 
 
-def set_tier(id, tier):
+def set_tier(id, tier, invalidar_anterior=None):
     """Muda o tier atual de um bloco depois de uma migracao real.
-    Recusa id inexistente e tier invalido. Devolve copia do bloco."""
+    Recusa id inexistente e tier invalido. Devolve copia do bloco.
+
+    invalidar_anterior: se fornecido (True), remove o tier anterior de
+    destinos_validos para evitar cache hits falsos apos movimento.
+    """
     if id not in _blocks:
         raise KeyError("bloco nao registado: %r" % (id,))
     if tier not in TIERS:
         raise ValueError("tier invalido: %r (validos: %s)" % (tier, TIERS))
+
+    anterior = _blocks[id]["tier"]
     _blocks[id]["tier"] = tier
+
+    # Invalidar o tier anterior se pedido
+    if invalidar_anterior and anterior != tier:
+        _blocks[id].get("destinos_validos", set()).discard(anterior)
+
+    return dict(_blocks[id])
+
+
+def atualizar_tier(id, tier, destino_valido=None):
+    """Muda o tier e opcionalmente marca/desmarca destino valido.
+
+    Args:
+        destino_valido: None (nao mexe), pool (marca), ou False (desmarca).
+    """
+    if id not in _blocks:
+        raise KeyError("bloco nao registado: %r" % (id,))
+    if tier not in TIERS:
+        raise ValueError("tier invalido: %r (validos: %s)" % (tier, TIERS))
+
+    _blocks[id]["tier"] = tier
+
+    if destino_valido is not None:
+        if destino_valido is False:
+            desmarcar_destino_valido(id, tier)
+        else:
+            marcar_destino_valido(id, destino_valido)
+
     return dict(_blocks[id])
 
 

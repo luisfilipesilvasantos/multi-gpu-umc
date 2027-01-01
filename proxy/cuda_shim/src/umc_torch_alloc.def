@@ -1,9 +1,23 @@
 ; UMC Torch Allocator - export definitions for CUDAPluggableAllocator
 ; PyTorch loads this DLL and calls alloc/free by name.
+;
+; Ordinals 1-4 are preserved for backward compatibility.
+; umc_inject_corruption is NOT a public export -- it is compiled only
+; when UMC_TEST_HOOKS is defined and linked internally by test builds.
 
 LIBRARY umc_torch_alloc
 EXPORTS
-    alloc
-    umc_free
-    umc_alloc_stats
-    umc_alloc_get_error_count
+    ; preserved ordinals 1-4 (match previous build exactly)
+    alloc                    @1
+    umc_alloc_get_error_count @2
+    umc_alloc_stats          @3
+    umc_free                 @4
+    ; new symbols appended -- ordinals continue from 5
+    umc_alloc_stats_compat   @5
+    umc_set_budget           @6
+    umc_set_host_budget      @7
+    umc_prefetch             @8
+    umc_verify               @9
+    umc_set_crc              @10
+    umc_enable_shadow        @11
+    umc_repair               @12

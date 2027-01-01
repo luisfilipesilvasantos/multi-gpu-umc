@@ -197,3 +197,59 @@ STATUS: DONE - Flag `--aimdo-force` implementada e testada com sucesso. Para ver
 - KMDF beside = PAUSADO (focus no shim CUDA primeiro).
 
 **Proximo passo:** Skills pequenas oficiais + app real (sem UMF por agora).
+
+---
+
+## 2026-12-31 — Corruption, model fmt/loader, full test suite
+
+**Fixes aplicados:**
+
+1. `src/umc_torch_alloc.c` — `umc_enable_shadow` segfault corrigido (cudaPointerGetAttributes linha 62, probe_attr exit 139 → agora exit 0).
+2. `src/umc_model_fmt.py` — `struct.unpack` TypeError corrigido nas linhas 163 e 251 (unpacking de int simples).
+3. `src/umc_model_loader.py` — `classify_tensor` corrigido: nomes `k_cache`/`v_cache` agora classificam como KV_CACHE (condicao `"kv" in name_lower` era demasiado restritiva).
+4. `proxy/cuda_shim/teste_model_fmt.py` — Test 12 corrigido: `has_actual_call()` ignora comentarios/docstrings antes de procurar `torch.load(` real.
+5. `proxy/cuda_shim/teste_corruption_3060.py` — Test 2 corrigido: usa `cudaMemcpy` H2D para escrevia em memoria pinned (fill_ via kernel GPU nao e visivel a umc_verify).
+
+**Testes — todos PASS, exit 0:**
+
+| Teste | Checks | Exit |
+|-------|--------|------|
+| `teste_overflow_3060.py` | ALL PASS | 0 |
+| `teste_corruption_3060.py` | ALL PASS | 0 |
+| `teste_model_fmt.py` | 24/24 PASS | 0 |
+
+**Benchmark — overflow (teste_overflow_3060.py):**
+- 1 MiB x 20: 8.9 ms, 2251.0 MiB/s
+- 4 MiB x 20: 71.5 ms, 1119.1 MiB/s
+- 16 MiB x 20: 263.5 ms, 1214.4 MiB/s
+- Cumulativo: alloc=68, free=68, overflow=44, reject=1, errors=0
+
+**Benchmark — corruption (teste_corruption_3060.py):**
+- 1 MiB x 20: 9.8 ms, 2044.2 MiB/s
+- 4 MiB x 20: 72.0 ms, 1110.8 MiB/s
+- 16 MiB x 10: 135.7 ms, 1179.4 MiB/s
+- 64 MiB x 5: 258.2 ms, 1239.3 MiB/s
+- Cumulativo: alloc=291, free=291, overflow=269, reject=0, errors=0, evict=30
+
+**Provado nesta sessao:**
+- `umc_enable_shadow` em bloco device E em bloco pinned — sem segfault
+- CRC32 detecta corrupcao em device-backed e pinned blocks
+- `umc_repair` restaura bytes correctamente (byte[0] e byte[199/511])
+- Anti-thrash: 200 ciclos alloc/free sem leak nem errors
+- Mirror eviction LRU sob pressao de promocao (evict=30)
+- `umc_model_fmt.detect()` — safetensors, GGUF, ONNX, H5, torch .pt/.pth, random
+- `umc_model_loader.load_plan()` — header-only, nunca toca em dados de tensor
+- `classify_tensor` — WEIGHT/KV_CACHE/WORKSPACE/PINNED_STAGING/PROMPT
+- Sem `import pickle`, sem `torch.load` em fmt e loader
+
+**Nao provado / falta:**
+- Integracao ComfyUI node pack (nao testado em app real)
+- App real ComfyUI com allocator activo em geracao
+- KMDF / test-signing
+- Pool real multi-GPU em carga
+- Calibracao dinamica de tiers
+
+**Riscos mantidos:**
+- Contextos CUDA (shim activo apenas durante teste, nao em sessao ComfyUI)
+- PCIe 3060 Gen2x4 (throughput 1.1-2.2 GiB/s confirmado — abaixo do Gen3 teorico)
+- CRT/env no PyInstaller (DLL compilada manualmente, nao testada em exe empacotado)

@@ -16,7 +16,7 @@ a ser recusado limpo.
 """
 
 import umc_transport
-from umc_blocks import TIERS, set_tier
+from umc_blocks import TIERS, set_tier, tem_destino_valido, marcar_destino_valido, desmarcar_destino_valido
 
 
 def _pre_validar(plano, tensores):
@@ -77,6 +77,25 @@ def execute_plan(blocos, plano, tensores):
             continue
 
         tensor = tensores[id]
+
+        # Cache-aware: se destino ja tem dados validos, evitar transferencia.
+        # Nota: verificamos destinos_validos, mas se o tensor atual NAO esta
+        # no destino, ainda precisamos mover (o cache diz que HAVIA dados la,
+        # mas podem ter sido apagados ou o tensor pode ter sido movido).
+        # Para ser seguro, so usamos cache quando o tensor atual JA esta no
+        # destino E destinos_validos indica que esta pool tem copia valida.
+        if destino != "frozen" and destino in umc_transport.POOLS:
+            device = tensor.device
+            device_str = umc_transport.POOLS[destino]
+            # Se o tensor ja esta no device de destino E destinos_validos
+            # marca essa pool, nao precisa mover.
+            if str(device) == device_str and tem_destino_valido(id, destino):
+                relatorio["ok"] = True
+                relatorio["mib_s"] = 0
+                relatorio["cache_hit"] = True
+                movidos.append(relatorio)
+                continue
+
         try:
             if destino == "frozen":
                 # Escrever no ficheiro, verificar, so depois libertar.
@@ -108,8 +127,14 @@ def execute_plan(blocos, plano, tensores):
         else:
             del tensor
             tensores[id] = novo_tensor
-        set_tier(id, destino)
+        set_tier(id, destino, invalidar_anterior=True)
+
+        # Marcar destino como tendo dados validos.
+        if destino != "frozen":
+            marcar_destino_valido(id, destino)
+
         relatorio["mib_s"] = rel["mib_s"]
+        relatorio["cache_hit"] = False
         movidos.append(relatorio)
 
     return {"movidos": movidos, "falhou": falhou,

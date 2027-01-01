@@ -16,7 +16,7 @@ import torch
 
 DLL_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
-    "proxy", "cuda_shim", "build", "umc_torch_alloc.dll"
+    "build", "umc_torch_alloc.dll"
 )
 
 def check_dll():
@@ -82,8 +82,8 @@ def test_allocator():
     # Try to get DLL stats via ctypes (diagnostics export)
     try:
         lib = ctypes.CDLL(DLL_PATH)
-        lib.umc_alloc_stats.restype = None
-        lib.umc_alloc_stats.argtypes = [
+        lib.umc_alloc_stats_compat.restype = None
+        lib.umc_alloc_stats_compat.argtypes = [
             ctypes.POINTER(ctypes.c_int64),
             ctypes.POINTER(ctypes.c_int64),
             ctypes.POINTER(ctypes.c_int64),
@@ -98,7 +98,7 @@ def test_allocator():
         sync_count = ctypes.c_int64()
         error_count = ctypes.c_int64()
 
-        lib.umc_alloc_stats(
+        lib.umc_alloc_stats_compat(
             ctypes.byref(alloc_count),
             ctypes.byref(free_count),
             ctypes.byref(alloc_bytes),
