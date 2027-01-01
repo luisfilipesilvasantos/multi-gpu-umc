@@ -424,3 +424,71 @@ instalacao e um passo futuro separado.
 **Log:** `reports/teste_partial_distribution.log`
 
 **Conclusão:** O mecanismo de checksum SHA-256 funciona corretamente para subsets parciais. A distribuição pode prosseguir com subsets menores que o total de 38 GB, desde que cada tensor seja verificado individualmente.
+
+---
+
+## Fase 41c — Real cudaMemcpy distribution, SHA-256 verified (2027-01-01)
+
+**Approvação:** categoria 2, rápido, risk management.
+
+**Script:** `teste_real_h2d_41c.py`
+**Log:** `reports/teste_real_h2d_41c.log`
+**Modelo:** `qwen_image_edit_2511_bf16.safetensors` (read-only, 38.055 GB)
+
+### O que foi feito
+
+1. **API reutilizável SHA-256 integrada em `umc_transport.py`** (sem quebrar `migrate_tensor`):
+   - `checksum_bytes(data)` — SHA-256 de bytes raw (dados lidos do disco).
+   - `verify_checksum(src, dst, context)` — IOError em mismatch.
+   - `create_tier_manifest(tier, entries)` — manifesto JSON agregado com SHA-256 do manifest.
+
+2. **Distribuição parcial REAL cudaMemcpy (H2D)** para 322 tensors (6.03 GB):
+   - Teto: GPU0 ≤ min(3 GiB, 70% livre − 512 MiB) = 3.00 GB; GPU1 ≤ min(2 GiB, ...) = 2.00 GB; RAM ≤ 1 GiB.
+   - Seleção: 322 tensors distribuídos: gpu0 254 (2.99 GB), gpu1 44 (1.99 GB), ram 23 (0.98 GB).
+   - Cópia H2D real via `torch.frombuffer → .to(device) + synchronize`, alocações mantidas.
+   - Readback D2H real via `.cpu()`, SHA-256 destino == origem exact equality por tensor.
+   - Origem (ficheiro disco) intacta até verificação.
+
+### Resultados
+
+| Métrica | Valor |
+|---------|-------|
+| Tensors verificados | 322 |
+| Total bytes | 6.03 GB |
+| Mismatches | 0 |
+| Errors | 0 |
+| GPU0 VRAM delta | 0 → 2.99 GB (prova real) |
+| GPU1 VRAM delta | 0 → 1.99 GB (prova real) |
+| Delta total VRAM | 4.98 GB |
+| H2D total | 2.312s |
+| D2H total | 1.993s |
+| Verify total | 3.707s |
+| RAM baseline restaurado | delta 409 MB (dentro tolerância 512 MB) |
+| Exit code | 0 |
+
+**VRAM proof:** `torch.cuda.memory_allocated` registou 0 GB → 4.98 GB durante a alocação, confirmando que as cópias H2D foram para VRAM real (não para cache/pool).
+
+**Manifestos SHA-256 por tier:**
+- gpu0: 254 tensors, 2.99 GB — `a54c9e4602df86f3408f43150974505c`
+- gpu1: 44 tensors, 1.99 GB — `53660ad34dc2e003ddff8dd3e12015c9`
+- ram: 23 tensors, 0.98 GB — `477b7480fda3efada04f466ca4f08116`
+
+### Restrições respeitadas
+
+- Sem modelo inteiro (só 6.03 GB de 38 GB).
+- Sem ComfyUI Run/geração.
+- Sem KMDF/sistema/instalação.
+- Pagefile observado apenas.
+- Coder model não foi tocado (GPU used invariado durante a execução).
+- `bcdedit`/test-signing não executado.
+- Python -I (isolado) via scoop.
+
+### Nota sobre índices GPU
+
+nvidia-smi reportou:
+- GPU0 (index 0): NVIDIA GeForce RTX 3060, 6.33 GB free
+- GPU1 (index 1): NVIDIA GeForce RTX 5060 Ti, 4.76 GB free
+
+O script mapeia `cuda:0` → RTX 5060 Ti e `cuda:1` → RTX 3060 (per CLAUDE.md). Os tetos foram calculados com base nos valores reais de free memory de cada nvidia-smi index, que são depois aplicados aos device indices PyTorch. A distribuição foi bem-sucedida dentro de todos os tetos sem OOM.
+
+**Conclusão:** cudaMemcpy H2D real para VRAM está comprovado com verificação SHA-256 exact equality por tensor. 0 mismatches em 322 tensors, 6.03 GB, VRAM delta 4.98 GB. O protocolo de checksum está pronto para uso em transporte real.

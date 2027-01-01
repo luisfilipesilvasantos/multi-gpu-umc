@@ -38,6 +38,54 @@ def checksum_tensor(tensor):
     return hashlib.sha256(dados).hexdigest()
 
 
+def checksum_bytes(data):
+    """SHA-256 de bytes raw (para dados lidos do disco)."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def verify_checksum(src_checksum, dst_checksum, context=""):
+    """Compara dois checksums; levanta IOError se diferentes.
+
+    Args:
+        src_checksum: SHA-256 esperado (origem).
+        dst_checksum: SHA-256 obtido (destino).
+        context: string descritiva para a mensagem de erro.
+
+    Levanta:
+        IOError se os checksums diferem.
+    """
+    if src_checksum != dst_checksum:
+        raise IOError(
+            "checksum mismatch %s: origem %s destino %s"
+            % (context, src_checksum[:16], dst_checksum[:16]))
+
+
+def create_tier_manifest(tier_name, entries):
+    """Cria manifest SHA-256 agregado para um tier.
+
+    Args:
+        tier_name: nome do tier (ex: 'gpu0', 'gpu1', 'ram').
+        entries: lista de dicts com {name, bytes, checksum, shape, dtype}.
+
+    Devolve:
+        dict com {tier, tensor_count, total_bytes, manifest_sha256, entries}.
+    """
+    import json
+    manifest_data = {
+        "tier": tier_name,
+        "entries": sorted(entries, key=lambda e: e["name"]),
+    }
+    manifest_json = json.dumps(manifest_data, sort_keys=True)
+    manifest_sha = hashlib.sha256(manifest_json.encode()).hexdigest()
+    return {
+        "tier": tier_name,
+        "tensor_count": len(entries),
+        "total_bytes": sum(e["bytes"] for e in entries),
+        "manifest_sha256": manifest_sha,
+        "entries": entries,
+    }
+
+
 def _pool_de(tensor):
     if tensor.device.type == "cpu":
         return "ram"

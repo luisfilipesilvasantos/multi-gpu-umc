@@ -1,0 +1,393 @@
+======================================================================
+teste_real_h2d_41c.py - Fase 41c
+Real cudaMemcpy distribution, qwen_image_edit_2511_bf16
+======================================================================
+
+--- Step 1: Pre-flight occupancy ---
+RAM total: 63.91 GB, avail: 12.36 GB, load: 80%
+Page file total: 98.62 GB, avail: 18.82 GB
+GPU0 (NVIDIA GeForce RTX 3060): total 12.00 GB, used 5.50 GB, free 6.33 GB
+GPU1 (NVIDIA GeForce RTX 5060 Ti): total 15.93 GB, used 10.92 GB, free 4.76 GB
+[PASS] CUDA available: 2 devices
+
+Safe ceilings (computed from real free memory):
+  GPU0 cap: 3.00 GB (min of 3 GiB, 70% free - 512 MiB)
+  GPU1 cap: 2.00 GB (min of 2 GiB, 70% free - 512 MiB)
+  RAM cap: 1.00 GB (hard limit)
+
+--- Step 2: Parse safetensors header ---
+Total tensors: 1934
+[PASS] Selected subset of tensors: 322 tensors, 6.03 GB
+Selected 322 tensors, 6.03 GB total
+
+--- Step 3: Compute source checksums ---
+Tier plan:
+  gpu0: 254 tensors, 2.99 GB
+  gpu1: 44 tensors, 1.99 GB
+  ram: 23 tensors, 0.98 GB
+[PASS] GPU0 tier within cap: 2.99 GB <= 3.00 GB
+[PASS] GPU1 tier within cap: 1.99 GB <= 2.00 GB
+[PASS] RAM tier within cap: 0.98 GB <= 1.00 GB
+
+--- Step 4: Real cudaMemcpy H2D distribution ---
+Torch GPU0 before: alloc 0.00 GB, reserved 0.00 GB
+Torch GPU1 before: alloc 0.00 GB, reserved 0.00 GB
+
+Tier: gpu0 (254 tensors)
+  [PASS] img_in.bias (0.01 MB) H2D 0.081s D2H 0.000s verify 0.000s
+  [PASS] img_in.weight (0.38 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] norm_out.linear.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] norm_out.linear.weight (36.00 MB) H2D 0.007s D2H 0.006s verify 0.024s
+  [PASS] proj_out.bias (0.00 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] proj_out.weight (0.38 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] time_text_embed.timestep_embedder.linear_1.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] time_text_embed.timestep_embedder.linear_1.weight (1.50 MB) H2D 0.001s D2H 0.000s verify 0.001s
+  [PASS] time_text_embed.timestep_embedder.linear_2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] time_text_embed.timestep_embedder.linear_2.weight (18.00 MB) H2D 0.003s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.add_k_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.add_q_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.002s verify 0.001s
+  [PASS] transformer_blocks.0.attn.add_v_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.0.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.0.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.0.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.0.attn.to_add_out.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.to_k.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.to_out.0.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.to_q.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.0.attn.to_v.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.0.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.001s verify 0.001s
+  [PASS] transformer_blocks.0.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.0.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.002s
+  [PASS] transformer_blocks.0.img_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.0.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.0.img_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.0.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.004s
+  [PASS] transformer_blocks.0.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.0.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.007s verify 0.003s
+  [PASS] transformer_blocks.0.txt_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.014s verify 0.051s
+  [PASS] transformer_blocks.0.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.003s
+  [PASS] transformer_blocks.0.txt_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.073s
+  [PASS] transformer_blocks.1.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.007s verify 0.003s
+  [PASS] transformer_blocks.1.attn.add_k_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.attn.add_q_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.attn.add_v_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.1.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.1.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.1.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.1.attn.to_add_out.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.attn.to_k.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.attn.to_out.0.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.001s verify 0.001s
+  [PASS] transformer_blocks.1.attn.to_q.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.attn.to_v.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.1.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.1.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.1.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.1.img_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.049s
+  [PASS] transformer_blocks.1.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.003s
+  [PASS] transformer_blocks.1.img_mod.1.weight (108.00 MB) H2D 0.020s D2H 0.017s verify 0.163s
+  [PASS] transformer_blocks.1.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.006s verify 0.003s
+  [PASS] transformer_blocks.1.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.1.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.002s
+  [PASS] transformer_blocks.1.txt_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.1.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.1.txt_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.10.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.004s
+  [PASS] transformer_blocks.10.attn.add_k_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.10.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.attn.add_q_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.10.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.attn.add_v_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.10.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.006s verify 0.001s
+  [PASS] transformer_blocks.10.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.10.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.10.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.10.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.10.attn.to_add_out.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.027s
+  [PASS] transformer_blocks.10.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.attn.to_k.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.10.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.attn.to_out.0.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.027s
+  [PASS] transformer_blocks.10.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.attn.to_q.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.10.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.attn.to_v.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.10.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.10.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.10.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.10.img_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.012s verify 0.048s
+  [PASS] transformer_blocks.10.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.002s
+  [PASS] transformer_blocks.10.img_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.10.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.005s verify 0.003s
+  [PASS] transformer_blocks.10.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.10.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.003s
+  [PASS] transformer_blocks.10.txt_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.049s
+  [PASS] transformer_blocks.10.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.10.txt_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.11.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.004s
+  [PASS] transformer_blocks.11.attn.add_k_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.attn.add_q_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.attn.add_v_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.006s verify 0.001s
+  [PASS] transformer_blocks.11.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.11.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.11.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.11.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.11.attn.to_add_out.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.attn.to_k.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.attn.to_out.0.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.attn.to_q.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.attn.to_v.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.11.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.11.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.11.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.11.img_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.11.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.003s
+  [PASS] transformer_blocks.11.img_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.11.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.006s verify 0.003s
+  [PASS] transformer_blocks.11.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.11.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.002s
+  [PASS] transformer_blocks.11.txt_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.11.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.11.txt_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.12.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.004s
+  [PASS] transformer_blocks.12.attn.add_k_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.attn.add_q_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.attn.add_v_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.006s verify 0.001s
+  [PASS] transformer_blocks.12.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.12.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.12.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.12.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.12.attn.to_add_out.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.attn.to_k.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.attn.to_out.0.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.attn.to_q.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.attn.to_v.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.12.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.12.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.12.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.004s verify 0.002s
+  [PASS] transformer_blocks.12.img_mlp.net.2.weight (72.00 MB) H2D 0.013s D2H 0.011s verify 0.048s
+  [PASS] transformer_blocks.12.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.003s
+  [PASS] transformer_blocks.12.img_mod.1.weight (108.00 MB) H2D 0.019s D2H 0.017s verify 0.072s
+  [PASS] transformer_blocks.12.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.006s verify 0.003s
+  [PASS] transformer_blocks.12.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.12.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.add_k_proj.weight (18.00 MB) H2D 0.004s D2H 0.003s verify 0.012s
+  [PASS] transformer_blocks.13.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.001s
+  [PASS] transformer_blocks.13.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.13.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.14.txt_mod.1.bias (0.04 MB) H2D 0.001s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.15.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.img_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.txt_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.txt_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.16.txt_mod.1.bias (0.04 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.add_k_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.add_q_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.add_v_proj.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.norm_added_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.norm_added_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.norm_k.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.norm_q.weight (0.00 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.to_add_out.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.to_k.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.to_out.0.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.to_q.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.attn.to_v.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.img_mlp.net.0.proj.bias (0.02 MB) H2D 0.000s D2H 0.000s verify 0.000s
+  [PASS] transformer_blocks.17.img_mlp.net.2.bias (0.01 MB) H2D 0.000s D2H 0.000s verify 0.000s
+
+Tier: gpu1 (44 tensors)
+  [PASS] transformer_blocks.12.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.119s D2H 0.047s verify 0.048s
+  [PASS] transformer_blocks.12.txt_mlp.net.2.weight (72.00 MB) H2D 0.056s D2H 0.051s verify 0.050s
+  [PASS] transformer_blocks.12.txt_mod.1.weight (108.00 MB) H2D 0.083s D2H 0.071s verify 0.077s
+  [PASS] transformer_blocks.13.attn.add_q_proj.weight (18.00 MB) H2D 0.015s D2H 0.022s verify 0.016s
+  [PASS] transformer_blocks.13.attn.add_v_proj.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.13.attn.to_add_out.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.13.attn.to_k.weight (18.00 MB) H2D 0.015s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.13.attn.to_out.0.weight (18.00 MB) H2D 0.014s D2H 0.013s verify 0.013s
+  [PASS] transformer_blocks.13.attn.to_q.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.13.attn.to_v.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.13.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.056s D2H 0.048s verify 0.048s
+  [PASS] transformer_blocks.13.img_mlp.net.2.weight (72.00 MB) H2D 0.056s D2H 0.047s verify 0.050s
+  [PASS] transformer_blocks.13.img_mod.1.weight (108.00 MB) H2D 0.083s D2H 0.075s verify 0.074s
+  [PASS] transformer_blocks.13.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.056s D2H 0.047s verify 0.053s
+  [PASS] transformer_blocks.13.txt_mlp.net.2.weight (72.00 MB) H2D 0.056s D2H 0.053s verify 0.052s
+  [PASS] transformer_blocks.13.txt_mod.1.weight (108.00 MB) H2D 0.083s D2H 0.071s verify 0.080s
+  [PASS] transformer_blocks.14.attn.add_k_proj.weight (18.00 MB) H2D 0.015s D2H 0.026s verify 0.018s
+  [PASS] transformer_blocks.14.attn.add_q_proj.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.014s
+  [PASS] transformer_blocks.14.attn.add_v_proj.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.14.attn.to_add_out.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.14.attn.to_k.weight (18.00 MB) H2D 0.014s D2H 0.013s verify 0.013s
+  [PASS] transformer_blocks.14.attn.to_out.0.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.14.attn.to_q.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.14.attn.to_v.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.14.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.055s D2H 0.050s verify 0.050s
+  [PASS] transformer_blocks.14.img_mlp.net.2.weight (72.00 MB) H2D 0.056s D2H 0.047s verify 0.050s
+  [PASS] transformer_blocks.14.img_mod.1.weight (108.00 MB) H2D 0.083s D2H 0.075s verify 0.075s
+  [PASS] transformer_blocks.14.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.056s D2H 0.047s verify 0.051s
+  [PASS] transformer_blocks.14.txt_mlp.net.2.weight (72.00 MB) H2D 0.056s D2H 0.052s verify 0.050s
+  [PASS] transformer_blocks.14.txt_mod.1.weight (108.00 MB) H2D 0.083s D2H 0.071s verify 0.074s
+  [PASS] transformer_blocks.15.attn.add_k_proj.weight (18.00 MB) H2D 0.015s D2H 0.021s verify 0.016s
+  [PASS] transformer_blocks.15.attn.add_q_proj.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.15.attn.add_v_proj.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.15.attn.to_add_out.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.15.attn.to_k.weight (18.00 MB) H2D 0.014s D2H 0.013s verify 0.013s
+  [PASS] transformer_blocks.15.attn.to_out.0.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.15.attn.to_q.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.15.attn.to_v.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.013s
+  [PASS] transformer_blocks.15.img_mlp.net.0.proj.weight (72.00 MB) H2D 0.055s D2H 0.050s verify 0.049s
+  [PASS] transformer_blocks.15.img_mlp.net.2.weight (72.00 MB) H2D 0.056s D2H 0.047s verify 0.050s
+  [PASS] transformer_blocks.15.img_mod.1.weight (108.00 MB) H2D 0.083s D2H 0.075s verify 0.074s
+  [PASS] transformer_blocks.15.txt_mlp.net.0.proj.weight (72.00 MB) H2D 0.056s D2H 0.047s verify 0.051s
+  [PASS] transformer_blocks.16.attn.add_k_proj.weight (18.00 MB) H2D 0.014s D2H 0.012s verify 0.015s
+  [PASS] transformer_blocks.16.attn.add_q_proj.weight (18.00 MB) H2D 0.014s D2H 0.021s verify 0.013s
+
+Tier: ram (23 tensors)
+  [PASS] transformer_blocks.15.txt_mlp.net.2.weight (72.00 MB)
+  [PASS] transformer_blocks.15.txt_mod.1.weight (108.00 MB)
+  [PASS] transformer_blocks.16.attn.add_v_proj.weight (18.00 MB)
+  [PASS] transformer_blocks.16.attn.to_add_out.weight (18.00 MB)
+  [PASS] transformer_blocks.16.attn.to_k.weight (18.00 MB)
+  [PASS] transformer_blocks.16.attn.to_out.0.weight (18.00 MB)
+  [PASS] transformer_blocks.16.attn.to_q.weight (18.00 MB)
+  [PASS] transformer_blocks.16.attn.to_v.weight (18.00 MB)
+  [PASS] transformer_blocks.16.img_mlp.net.0.proj.weight (72.00 MB)
+  [PASS] transformer_blocks.16.img_mlp.net.2.weight (72.00 MB)
+  [PASS] transformer_blocks.16.img_mod.1.weight (108.00 MB)
+  [PASS] transformer_blocks.16.txt_mlp.net.0.proj.weight (72.00 MB)
+  [PASS] transformer_blocks.16.txt_mlp.net.2.weight (72.00 MB)
+  [PASS] transformer_blocks.16.txt_mod.1.weight (108.00 MB)
+  [PASS] transformer_blocks.17.attn.add_k_proj.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.add_q_proj.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.add_v_proj.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.to_add_out.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.to_k.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.to_out.0.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.to_q.weight (18.00 MB)
+  [PASS] transformer_blocks.17.attn.to_v.weight (18.00 MB)
+  [PASS] transformer_blocks.17.img_mlp.net.0.proj.weight (72.00 MB)
+[PASS] No mismatches: 0 mismatches
+[PASS] No errors: 0 errors
+
+--- Step 5: VRAM occupancy delta ---
+
+Torch VRAM after allocation:
+GPU0: alloc 0.00 GB -> 2.99 GB (delta 2.99 GB), reserved delta 2.99 GB
+GPU1: alloc 0.00 GB -> 1.99 GB (delta 1.99 GB), reserved delta 1.99 GB
+[PASS] VRAM allocation delta proves real GPU memory: delta 4.98 GB
+
+--- Step 6: Free-all and confirm baseline ---
+
+After free-all:
+GPU0: alloc 0.00 GB (was 0.00 GB), reserved 0.00 GB
+GPU1: alloc 0.02 GB (was 0.00 GB), reserved 0.02 GB
+RAM after free: 11.96 GB avail (was 12.36 GB)
+[PASS] RAM baseline restored: delta 409.46 MB
+
+--- Step 7: Tier manifests ---
+gpu0: 254 tensors, 2.99 GB, manifest SHA-256: a54c9e4602df86f3408f43150974505c
+gpu1: 44 tensors, 1.99 GB, manifest SHA-256: 53660ad34dc2e003ddff8dd3e12015c9
+ram: 23 tensors, 0.98 GB, manifest SHA-256: 477b7480fda3efada04f466ca4f08116
+
+--- Summary ---
+Tensors verified: 322
+Total bytes: 6.03 GB
+Mismatches: 0
+Errors: 0
+Total H2D time: 2.312s
+Total D2H time: 1.993s
+Total verify time: 3.707s
+Exit code: 0
