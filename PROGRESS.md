@@ -602,3 +602,65 @@ Score 4 pre-child: 0 | during-child: 1 | post-child: 0
 - Sem carregar/unpickle .ckpt/.pt/.pth/.bin
 - .safetensors: apenas header JSON lido
 - Paths relativos a models/ no relatório
+
+## Fase 16 — Driver audit read-only: KMDF / IddCx / minifilter / ETW (2027-01-01)
+
+### Método
+
+Somente leitura: leitura de fontes do repo, `sc query`, `Get-PnpDevice`,
+`Get-PnpDeviceProperty`. Zero install, zero escrita em D:, zero system change.
+
+### KMDF (kernel/umc_km/)
+
+| Item | Evidencia |
+|------|-----------|
+| DriverEntry → WdfDriverCreate | umc_km_driver.c:139-165 |
+| WdfDeviceCreate + interface GUID {7C2A3E14-F8B3-4A6D-9E1B-3F5A802D4C77} | umc_km_driver.c:108-119 |
+| Nome device / simbolico | umc_km_driver.c:15-16 |
+| Fila I/O paralela | umc_km_driver.c:128 |
+| Logging | KdPrint apenas (umc_km_driver.c:110,119,128,132,159,163) |
+| IOCTL | umc_km_ioctl.h:15 — unico: IOCTL_UMC_KM_QUERY_CAPS (FILE_DEVICE_UNKNOWN, 0x801); handler rejeita o resto com STATUS_INVALID_DEVICE_REQUEST (umc_km_driver.c:30-85) |
+| Build | KMDF 1.33, VS 18 Community, build_km.bat |
+| Artefactos | x64/Release/umc_km.sys 13824 B; package/: sys 21312 B + inf 1420 B + cat 8425 B |
+
+Estado runtime (read-only):
+- Servico umc_km existe: KERNEL_DRIVER, STATE STOPPED, exit code 1077 (nunca iniciado desde registo).
+- Dispositivo ROOT\SYSTEM\0002 "UMC Kernel Memory Manager": Status=Error, Service=umc_km, DriverVersion=1.0.0.3.
+
+### IddCx (wddm/umc_vgpu_driver.cpp)
+
+| Item | Evidencia |
+|------|-----------|
+| IddCx 1.2 presentation-only, ROOT\UMC_VGPU | (sem compute) |
+| IOCTL_UMC_QUERY_POOL 0x800 | umc_vgpu_driver.cpp:45; handler :623-669; interface :826 |
+| Logging | UmcLogW custom (nao ETW) |
+| DLL buildado | wddm/x64/Release/umc_vgpu_driver.dll 690688 B |
+
+Estado runtime (read-only):
+- Dispositivo ROOT\UMC_VGPU\0000 "UMC Virtual GPU": Status=OK, via WUDFRd, DriverVersion=1.0.0.16.
+- Servico umc_vgpu nao existe (esperado: UMDF e servido pelo WUDFRd, sem servico proprio).
+
+### Minifilter / ETW
+
+- Minifilter: ZERO codigo (sem FltRegisterFilter nem FLT_ APIs em todo o repo;
+  unica ocorrencia de "FLT_" e FLT_EPSILON em testes DCGM, sem relacao).
+- ETW/Wpp/TraceLog: ZERO em kernel/ e wddm/ (apenas KdPrint / UmcLogW).
+- Deteccao de processo/ficheiro: NENHUM componente kernel; existe apenas o
+  detector user-mode Fase 43 (teste_gpu_model_detector_43.py, psutil + nvidia-smi,
+  com 2 FAILs conhecidos: model file nao visivel via open_files/memory_maps).
+
+### Gap ledger
+
+1. Sem minifilter → sem deteccao kernel de abertura de ficheiro de modelo (so user-mode Fase 43, que falha a visibilidade de ficheiros — lacuna criticamente confirmada).
+2. Sem ETW → sem telemetria estruturada; so KdPrint/UmcLogW.
+3. umc_km: unico IOCTL caps (0x801), sem transfer/alloc/ioctl de dados; device ROOT\SYSTEM\0002 em Error (1.0.0.3) — o driver kernel atual nao carrega.
+4. umc_km_driver.c:15-16: nome simbolico UMC_KM_SYMBOLIC_NAME definido mas nunca criado — userspace nao tem path de abertura canonico.
+5. umc_vgpu_driver.dll (690688 B) vs device instalado 1.0.0.16 — versoes possivelmente divergentes (device reportado OK, mas via WUDFRd, servico WUDFRd generico).
+6. INF: PnpLockdown=1 em umc_km.inf; sem assinatura test-signing OFF = driver kernel nao arranca (coerente com stop 1077 + Error).
+7. Sem recovery docs nem plano de rollback para falha de carregamento de driver kernel.
+
+### Regras cumpridas
+
+- Sem install, sem reboot, sem testsigning, sem system changes, sem ComfyUI Run.
+- Sem tocar em NVIDIA driver.
+- Leitura de fontes + queries read-only (sc, Get-PnpDevice, Get-PnpDeviceProperty).
