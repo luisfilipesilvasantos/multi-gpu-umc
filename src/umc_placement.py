@@ -102,7 +102,9 @@ def _pick_gpu_for_model(model_type_hint=None):
     - _GPU_PRIORITY[0] is the PRIMARY GPU (where UNet/DiT goes per Strategy B)
     - _GPU_PRIORITY[1] is the SECONDARY GPU (where VAE/text encoders go per Strategy B)
     - RTX 5060 Ti should be cuda:0 (PRIMARY), RTX 3060 should be cuda:1 (SECONDARY)
-    - If UMC_V4_GPU_PRIORITY=[1, 0], this is INVERTED - swap to [0, 1] for correct placement
+    - If UMC_V4_GPU_PRIORITY=[1, 0] with equal VRAM, it is NOT inverted: the
+      user's explicit choice stands (compute/storage inversion only with
+      measured proof, e.g. --umc-gpu-priority from start_umc_v4.py).
 
     """
     global _GPU_PRIORITY, _VRAM_PER_GPU
@@ -113,16 +115,15 @@ def _pick_gpu_for_model(model_type_hint=None):
         log("PLACE", "pick_gpu: SKIP no multi-gpu or no priority")
         return None
 
-    # FIX: Detect and correct inverted GPU priority
-    # If priority is [1, 0] but GPU 0 has more VRAM than GPU 1, it's inverted
-    # We need to swap it to place heavy models (UNet) on the larger GPU
+    # GPU priority is user-owned. start_umc_v4.py logs the measured cuda index
+    # -> name/VRAM mapping at startup and writes the priority list; a static
+    # VRAM heuristic must never silently rewrite it (no measured compute or
+    # storage proof). The only reordering allowed here is the measured usage
+    # balance below, which acts on live readings, not on labels.
     if len(_GPU_PRIORITY) == 2 and len(_VRAM_PER_GPU) == 2:
-        if _VRAM_PER_GPU[0] > _VRAM_PER_GPU[1]:
-            # GPU 0 has more VRAM - priority should be [0, 1] not [1, 0]
-            if _GPU_PRIORITY == [1, 0]:
-                log("PLACE", "pick_gpu: DETECTED INVERTED GPU priority [1,0] -> swapping to [0,1] for correct placement")
-                _GPU_PRIORITY = [0, 1]
-                _VRAM_PER_GPU = [_VRAM_PER_GPU[1], _VRAM_PER_GPU[0]]
+        log("PLACE", "pick_gpu: priority {} respected (cuda0={:.1f}G, cuda1={:.1f}G); "
+            "no auto-swap without measured proof".format(
+                _GPU_PRIORITY, _VRAM_PER_GPU[0], _VRAM_PER_GPU[1]))
 
     # When aimdo is enabled, return None so patched functions fall back
     # to original ComfyUI device selection rather than forcing a specific device.

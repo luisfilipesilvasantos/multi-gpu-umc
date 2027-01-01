@@ -4,7 +4,7 @@ Class       = System
 ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
 Provider    = %ManufacturerName%
 CatalogFile = umc_km.cat
-DriverVer   = 12/28/2026,1.0.0.1
+DriverVer   = 12/28/2026,1.0.0.3
 PnpLockdown = 1
 
 [Manufacturer]
@@ -51,10 +51,10 @@ LoadOrderGroup = Base
 
 [UmcKm_Install.Wdf]
 KmdfService         = umc_km, UmcKm_wdfsect
-KmdfLibraryVersion  = 1.35
+KmdfLibraryVersion  = 1.33
 
 [UmcKm_wdfsect]
-KmdfLibraryVersion = 1.35
+KmdfLibraryVersion = 1.33
 
 [Strings]
 ManufacturerName       = "UMC Project"
