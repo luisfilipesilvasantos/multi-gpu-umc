@@ -738,3 +738,53 @@ inviabilidade de 1-byte chunks sobre 16 MB).
 - Sem quantizar/alterar modelo (apenas leitura do header + blob de teste em temp).
 - Commit seletivo: apenas ficheiros da Fase 45 (skills-lock excluído).
 
+
+## Fase 46 — umc_monitor.sys: build manual KMDF+minifilter (2027-01-01)
+
+### Entregue (build only, sem install/assinatura/load)
+
+- `kernel/umc_monitor/umc_monitor_driver.c` — driver KMDF + minifilter (fltMgr),
+  events ring buffer, IOCTL QUERY_EVENTS, process-create callback.
+- `kernel/umc_monitor/umc_monitor_ioctl.h` — interface IOCTL/struct partilhada.
+- `kernel/umc_monitor/umc_monitor.inf` — INF de instalação (ROOT\UMC_MONITOR, KMDF 1.33).
+- `kernel/umc_monitor/build_manual.ps1` — build canónico cl.exe/link.exe VS 18 + WDK 28000.0.
+- `kernel/umc_monitor/x64/Release/umc_monitor.sys` — binário build OK (18432 bytes).
+
+### Build
+
+- Toolchain: VS 18 Community (cl 19.52.37032, MSVC 14.52.37025) + WDK 10.0.28000.0,
+  KMDF 1.33. MSBuild falha (MSB8020, PlatformToolset não registado) → build manual.
+- Compila `/c /kernel /O2 /W3 /Zl` + defs NATIVE_KERNEL/POINTER_SIZE=8/NDEBUG.
+- Liga ntoskrnl/hal/bufferoverflowfastfailk/wdfdriverentry/wdfldr/fltMgr,
+  /SUBSYSTEM:NATIVE /DRIVER /ENTRY:FxDriverEntry.
+- 13 erros de compilação corrigidos in place (ordem includes ntifs/fltKernel,
+  WdfRequestRetrieveInputBuffer, WdfDriverWdmGetDriverObject, WDFQUEUE, scope de
+  BaseIndex, KeQueryInterruptTimePrecise→ULONG64, casts truncation).
+- Resultado: 0 erros, avisos benignos (truncation size_t→ULONG, HANDLE→ULONG).
+
+### Hashes SHA-256
+
+| Ficheiro | SHA-256 | Bytes |
+|----------|---------|-------|
+| umc_monitor_driver.c | 8ad1f631fbecd52c228abc7d40f9adefddb26c49c7d8d794b87819c63e07485b | 21480 |
+| umc_monitor_ioctl.h | caba2ec51ff23f33cea452d6b4622207a47adbeb486b7a1b1ba6a72642be574f | 3511 |
+| umc_monitor.inf | c711ff28e7a09147fbbe4362e507717de83a8d2a56d7034bd21610211ac8e417 | 1476 |
+| build_manual.ps1 | e05e09032947783ab8a1e578511f330a592e35fd063e10db7bafa631eadc8043 | 2227 |
+| umc_monitor.sys | 3870ac0abf6fb0bcf6815dc8aac1384519ad54f5494837158a30fbb5e08d37df | 18432 |
+
+### Ausências / blockers registados (não inventados)
+
+- **umc_monitor.cat: AUSENTE.** O .inf referencia CatalogFile=umc_monitor.cat mas
+  não existe .cat para este driver (só build manual, sem sign). Blocker para install
+  assinado — fora do scope da Fase B (build only).
+- **Tests do driver: AUSENTES.** Não existem testes estáticos/unitários específicos
+  para umc_monitor_driver.c (nenhum ficheiro test_* em kernel/). O build é a única
+  verificação nesta fase.
+- **Recovery docs: AUSENTES para o driver.** Só existe create_restore_point.ps1
+  (system-level, não driver). Sem docs de rollback/uninstall específicos do monitor.
+
+### Regras cumpridas
+
+- Sem install, sem assinar, sem carregar, sem tocar cert store/bcdedit/testsigning.
+- Commit seletivo: apenas kernel/umc_monitor/ (skills-lock, .agents/skills excluídos).
+- .obj excluído via .gitignore; .sys trackeado (precedente: binários nativos).
