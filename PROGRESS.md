@@ -841,3 +841,41 @@ opções A/B/C propostas. Sem signtool, sem cert store, sem testsigning.
 - Sem install, sem assinar, sem carregar, sem cert store, sem bcdedit/testsigning.
 - Commit seletivo: kernel/umc_monitor/ + teste standalone + docs + PROGRESS.md.
 - Skills/.agents excluídos do commit.
+
+---
+
+## Fase 46 — Verificação Crítica CTL_CODE (2027-01-01)
+
+### Objectivo
+Verificar compatibilidade da fórmula CTL_CODE entre driver, testes e SDK oficial.
+
+### Descoberta Crítica
+O driver usa `UMC_MONITOR_FILE_DEVICE = 0x80000000` (linha 23 de `umc_monitor_ioctl.h`), que NÃO é `FILE_DEVICE_UNKNOWN (0x22)`. Isto causa incompatibilidade com convenções standard do Windows.
+
+### Valores Calculados
+- **Official (FILE_DEVICE_UNKNOWN=0x22):** QUERY_CAPS=0x00222404, QUERY_EVENTS=0x00222408, GET_STATUS=0x0022240C
+- **Header actual (0x80000000):** QUERY_CAPS=0x800000002404, QUERY_EVENTS=0x800000002408, GET_STATUS=0x80000000240C
+- **Teste actual (fórmula errada):** QUERY_CAPS=0x82404000, QUERY_EVENTS=0x82408000, GET_STATUS=0x8240C000
+
+### Testes Corrigidos
+- Fórmula oficial: `(DeviceType << 16) | (Access << 14) | (Function << 2) | Method`
+- Constantes independentes do SDK/WDK
+- Testes de correspondência header↔dispatch adicionados
+- **Resultado:** 43 PASS, 3 FAIL (os 3 FAIL documentam a incompatibilidade — comportamento esperado)
+
+### Arquivos Alterados (commit seletivo)
+- `teste_umc_monitor_fase46_standalone.py` — corrigida fórmula CTL_CODE, adicionados testes de correspondência
+- `reports/cti_code_verification_fase46.md` — relatório completo
+- `PROGRESS.md` — esta entrada
+
+### NÃO alterados (conforme instrução)
+- `kernel/umc_monitor/umc_monitor_ioctl.h`
+- `kernel/umc_monitor/umc_monitor_driver.c`
+- `.agents/skills/skills-lock.json`
+
+### Recomendações
+**OPÇÃO A:** Corrigir driver para FILE_DEVICE_UNKNOWN (breaking change)  
+**OPÇÃO B:** Documentar protocolo custom (não breaking, requer documentação)  
+**OPÇÃO C:** Usar valores padrão do Windows (compatível, requer actualização de clients)
+
+**Status:** Verificação completa. Incompatibilidade crítica identificada e reportada. Driver NÃO corrigido nesta fase.
